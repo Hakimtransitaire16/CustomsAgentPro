@@ -87,7 +87,13 @@ def analyse(d: dict) -> dict:
     if bl and acc:
         log.append(("Transit maritime", f"{(acc - bl).days} jours", f"B/L {bl:%d/%m/%Y} → accostage {acc:%d/%m/%Y}"))
     if acc and d10:
-        log.append(("Séjour avant déclaration", f"{(d10 - acc).days} jours", f"accostage {acc:%d/%m/%Y} → D10 {d10:%d/%m/%Y}"))
+        pr = dec.get("premiere_declaration")
+        if pr and _date(pr.get("date", "")):
+            p1 = _date(pr["date"])
+            log.append(("Séjour en dépôt temporaire", f"{(p1 - acc).days} jours", f"arrivée {acc:%d/%m/%Y} → {pr.get('regime', '')} {p1:%d/%m/%Y}"))
+            log.append(("Sous régime suspensif avant le D10", f"{(d10 - p1).days} jours", f"{pr.get('regime', '')} {p1:%d/%m/%Y} → D10 {d10:%d/%m/%Y}"))
+        else:
+            log.append(("Séjour avant déclaration", f"{(d10 - acc).days} jours", f"accostage {acc:%d/%m/%Y} → D10 {d10:%d/%m/%Y}"))
     if s:
         log.append(("Hors franchise conteneur", f"{max(0, s['jours'] - s['franchise'])} jours", f"franchise {s['franchise']} jours ({s['categorie']})"))
         for debut, fin, taux, nb, m in s["lignes"]:

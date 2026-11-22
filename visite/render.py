@@ -54,6 +54,8 @@ def checklist(d):
         out = [f"<b>{c['numero']}</b> · scellé <b>{c.get('scelle', '—')}</b> intact"
                + (f" · {n(c['palettes'])} palettes" if c.get("palettes") else "") + (f" · {n(c['brut'])} kg" if c.get("brut") else "") + "."
                for c in tcs]
+    elif t.get("_aerien"):
+        out = [f"Colis identifiés par la LTA <b>{t.get('bl', '')[4:]}</b> : marques, emballages intacts, aucune trace d'ouverture."]
     else:
         out = [f"Scellé <b>{t.get('scelle')}</b> intact et conforme au connaissement.",
                f"Conteneur <b>{t.get('conteneur')}</b> ({t.get('type_conteneur', '')}" + (f", tare {n(t.get('tare'))} kg" if t.get("tare") else "") + ")."]
@@ -63,9 +65,9 @@ def checklist(d):
     for a in d["articles"]:
         q = a.get("quantite", {})
         nb = n(q["nombre"]) if isinstance(q.get("nombre"), (int, float)) else q.get("nombre", "")
-        out.append(f"<b>{nb} {q.get('unite', '')}</b> de {a['designation']} ({n(a['poids_net'])} kg net).")
+        out.append(f"<b>{nb} {q.get('unite', '')}</b> de {a['designation']} ({n(a['poids_net'], 3 if a['poids_net'] < 10 else 0)} kg net).")
     out += ["Étiquettes : produit, fabricant, lot, dates, poids net, pays d'origine.",
-            "Photos : porte, scellé, chargement, étiquettes."]
+            "Photos : " + ("colis fermés, marques, contenu ouvert, étiquettes." if t.get("_aerien") else "porte, scellé, chargement, étiquettes.")]
     return out
 
 

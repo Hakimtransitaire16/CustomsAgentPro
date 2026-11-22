@@ -33,6 +33,8 @@ def relire(pdf_path, d, corpus=None):
     # totaux calculés par le moteur (somme des taxes de chaque article)
     from .data import n
     calcules = "".join(NORM(n(sum(t["montant"] for t in a["taxes"]), 2)) for a in d["articles"])
+    # chaque montant de taxe tel qu'il est imprimé (3330.6 → « 3 330,60 » : le zéro final n'est pas dans le JSON)
+    calcules += "".join(NORM(n(t["montant"], 2)) for a in d["articles"] for t in a["taxes"])
     sources = (corpus or "") + donnees + calcules
     inconnus = sorted(x for x in nb if x not in sources and x not in connus)
     return {"references": len(refs), "references_presentes": len(refs) - len(manquantes),

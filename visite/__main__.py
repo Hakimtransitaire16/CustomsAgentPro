@@ -34,6 +34,15 @@ def _sortie(d):
 def _pages(d):
     s = _sortie(d) / "pages"
     existing = {int(p.stem[4:]): p for p in s.glob("page*.png")} if s.exists() else {}
+    # cache invalide si le scan a changé (pages ajoutées) ou est plus récent que les images
+    scan = Path(d["scan"]["fichier"])
+    if existing and scan.exists():
+        from pypdf import PdfReader
+        if len(PdfReader(str(scan)).pages) != len(existing) or scan.stat().st_mtime > min(p.stat().st_mtime for p in existing.values()):
+            for p in existing.values():
+                p.unlink()
+            (s.parent / "ocr_corpus.json").unlink(missing_ok=True)
+            existing = {}
     return existing or ocr.pages(d, s)
 
 

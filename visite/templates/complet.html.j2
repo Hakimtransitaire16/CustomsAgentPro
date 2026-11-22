@@ -8,7 +8,7 @@
 {%- set n8 = [lots8|length + seul8, 1]|max -%}
 {%- macro head(section, conf=False) -%}
 <div class="hd"><div class="brand"><div class="mono">{{ initiales }}</div><div><div class="t1">{{ d.meta.declarant.nom }}</div><div class="t2">{{ d.meta.declarant.qualite }} · {{ d.parties.declarant_societe.nom }}</div></div></div>
-<div class="ref">D10 n° <b>{{ dec.numero }}</b> · {{ dec.date_heure }}<br>MRN <b>{{ dec.mrn }}</b> · conteneur <b>{{ tr.conteneur }}</b> · {{ section }}</div></div>
+<div class="ref">D10 n° <b>{{ dec.numero }}</b> · {{ dec.date_heure }}<br>MRN <b>{{ dec.mrn }}</b> · {{ ('LTA <b>' ~ tr.bl[4:] ~ '</b>') if tr._aerien else ('conteneur <b>' ~ tr.conteneur ~ '</b>') }} · {{ section }}</div></div>
 {% if conf %}<div class="conf">NOTE INTERNE · CONFIDENTIELLE · RÉSERVÉE AU DÉCLARANT — À RETIRER AVANT TOUTE REMISE AU SERVICE</div>{% endif %}
 {%- endmacro -%}
 {%- macro foot(lib, p) -%}<div class="ft"><span><b>{{ marque.nom or 'Dossier de visite' }}</b>{{ (' · ' ~ marque.signature) if marque.nom and marque.signature else '' }} — {{ d.meta.declarant.nom }}, déclarant en douane · {{ lib }}</span><span>page {{ p }}</span></div>{%- endmacro -%}
@@ -40,17 +40,22 @@ ul.ckl{list-style:none;padding:0;margin:1mm 0}ul.ckl li{font-size:8pt;padding:1.
 <section class="page">{{ head('Couverture') }}
   <div class="hero"><div><div class="hk">DOSSIER DE VISITE · DÉCLARATION EN DÉTAIL · CIRCUIT {{ dec.circuit|upper }}</div>
     <div class="hn">{{ d.meta.produit_titre }} <span>{{ d.meta.produit_sous_titre }}</span></div>
-    <div class="hs">{{ imp.nom }} · origine {{ orig.pays }} ({{ orig.code }}) · {{ a0.code_sh|sh }}</div></div></div>
+    <div class="hs">{{ imp.nom }} · origine {{ orig.pays }} ({{ orig.code }}){{ (" · " ~ a0.code_sh|sh) if d.articles|length == 1 else " · " ~ d.articles|length ~ " articles" }}</div></div></div>
 
   <div class="kg">
     <div class="kt"><div class="l">Valeur en douane</div><div class="v">{{ dec.valeur_da|n }} <small>DA</small></div><div class="s">{{ dec.montant_facture|n(2) }} {{ dec.devise }} {{ dec.incoterm }} × {{ dec.taux_change|n(4) }}</div></div>
-    <div class="kt"><div class="l">Droits et taxes payés</div><div class="v">{{ d.liquidation.total|n }} <small>DA</small></div><div class="s">CS 3 % + redevance informatique</div></div>
-    <div class="kt"><div class="l">Exonérés (DD + TVA)</div><div class="v">{{ enjeux[1][1]|n(2) if enjeux|length > 1 else '—' }} <small>DA</small></div><div class="s">régime fiscal {{ dec.regime_fiscal }}{{ (' · ' ~ d.exoneration.textes[0][0]) if (d.exoneration or {}).textes else '' }}</div></div>
-    <div class="kt"><div class="l">Espèce tarifaire</div><div class="v">{{ a0.code_sh|sh }}</div><div class="s">DD {{ (a0.taxes|selectattr('code','equalto','DD')|first).quotite|n }} % · {{ a0.designation }}</div></div>
-    <div class="kt"><div class="l">Quantité</div><div class="v">{{ a0.quantite.nombre|n }} <small>{{ a0.quantite.unite }}</small></div><div class="s">{{ a0.quantite_detail }}</div></div>
+    <div class="kt"><div class="l">Droits et taxes payés</div><div class="v">{{ d.liquidation.total|n }} <small>DA</small></div><div class="s">{% if enjeux|length > 1 %}CS 3 % + redevance informatique{% else %}DD {{ d.liquidation.DD|n }} · TVA {{ d.liquidation.TVA|n }} · CS {{ d.liquidation.CS|n }}{% endif %}</div></div>
+    {% set nart = d.articles|length %}{% set dds = d.articles|map(attribute='taxes')|map('selectattr', 'code', 'equalto', 'DD')|map('first')|map(attribute='quotite')|list %}
+    {% if enjeux|length > 1 %}<div class="kt"><div class="l">Exonérés (DD + TVA)</div><div class="v">{{ enjeux[1][1]|n(2) }} <small>DA</small></div><div class="s">régime fiscal {{ dec.regime_fiscal }}{{ (' · ' ~ d.exoneration.textes[0][0]) if (d.exoneration or {}).textes else '' }}</div></div>
+    {% else %}<div class="kt"><div class="l">Régime</div><div class="v">{{ dec.regime[:4] }} <small>RF {{ dec.regime_fiscal }}</small></div><div class="s">{{ dec.regime[7:] }}</div></div>{% endif %}
+    {% if nart > 1 %}<div class="kt"><div class="l">Espèce tarifaire</div><div class="v">{{ d.articles|map(attribute='code_sh')|unique|list|length }} <small>lignes · {{ nart }} articles</small></div><div class="s">DD de {{ dds|min|n }} % à {{ dds|max|n }} %</div></div>
+    {% else %}<div class="kt"><div class="l">Espèce tarifaire</div><div class="v">{{ a0.code_sh|sh }}</div><div class="s">DD {{ (a0.taxes|selectattr('code','equalto','DD')|first).quotite|n }} % · {{ a0.designation }}</div></div>{% endif %}
+    {% if nart > 1 %}<div class="kt"><div class="l">Origines</div><div class="v">{{ d.articles|map(attribute='origine')|unique|join(' · ') }}</div><div class="s">provenance {{ orig.pays }}</div></div>
+    {% else %}<div class="kt"><div class="l">Quantité</div><div class="v">{{ a0.quantite.nombre|n }} <small>{{ a0.quantite.unite }}</small></div><div class="s">{{ a0.quantite_detail }}</div></div>{% endif %}
     <div class="kt"><div class="l">Colis</div><div class="v">{{ dec.nb_colis|n }} <small>{{ d.colisage[0].unite if d.colisage and d.colisage[0].unite else 'colis' }}</small></div><div class="s">{{ d.colisage[0].contenu if d.colisage else '' }}</div></div>
-    <div class="kt"><div class="l">Poids</div><div class="v">{{ dec.poids_brut|n }} <small>kg brut</small></div><div class="s">{{ a0.poids_net|n }} kg net</div></div>
-    <div class="kt"><div class="l">Conteneur · scellé</div><div class="v" style="font-size:10pt">{{ tr.conteneur }}</div><div class="s">{{ tr.type_conteneur }} · scellé {{ tr.scelle }}</div></div>
+    <div class="kt"><div class="l">Poids</div><div class="v">{{ dec.poids_brut|n(2) }} <small>kg brut</small></div><div class="s">{{ d.articles|sum(attribute='poids_net')|n(3) }} kg net</div></div>
+    {% if tr._aerien %}<div class="kt"><div class="l">Transport</div><div class="v" style="font-size:10pt">Fret aérien</div><div class="s">{{ tr.bl }} · {{ tr.navire }}</div></div>
+    {% else %}<div class="kt"><div class="l">Conteneur · scellé</div><div class="v" style="font-size:10pt">{{ tr.conteneur }}</div><div class="s">{{ tr.type_conteneur }} · scellé {{ tr.scelle }}</div></div>{% endif %}
   </div>
 
   {{ sec('', 'Visite') }}

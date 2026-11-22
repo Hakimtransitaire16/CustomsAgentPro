@@ -72,7 +72,7 @@
   </div>
   {{ pdsh('DONNÉES TECHNIQUES') }}
   <table class="ab">{{ abhead() }}{% for r in tech.donnees %}<tr><td class="p">{{ r.propriete }}{% if r.indicatif %}<sup class="dag">†</sup>{% endif %}</td>{% for v in r.valeurs %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</table>
-  {% if tech.performance %}{{ pdsh('PERFORMANCE — COMPARAISON AVEC UNE RÉFÉRENCE EUROPÉENNE') }}
+  {% if tech.performance %}{{ pdsh('PERFORMANCE — COMPARAISON AVEC UNE RÉFÉRENCE DU MARCHÉ') }}
   <table class="ab perf"><tr><th>Critère</th><th>{{ d.meta.produit_titre }}</th><th>Référence UE — {{ tech.performance.reference }}</th></tr>
   {% for a, b, c in tech.performance.lignes %}<tr><td class="p">{{ a }}</td><td>{{ b }}</td><td>{{ c }}</td></tr>{% endfor %}</table>{% endif %}
   <p class="dagn">† Valeur type de la famille de produits ; la fiche technique et la FDS du fabricant font foi.{% if tech.performance %} Référence : {{ tech.performance.source }}, à titre de comparaison · « — » : non fourni par le fabricant.{% endif %}</p>
@@ -81,7 +81,7 @@
 {% endif %}
 
 <section class="page">{{ head('Description de la marchandise') }}
-  {{ sec('', 'Description de la marchandise — modèle européen') }}
+  {{ sec('', 'Description de la marchandise') }}
   {% for a in arts %}{% set ds = a.description or {} %}
   <div class="art"><div class="ah"><span class="anum">ARTICLE {{ a.num }}</span> {{ a.designation }} <span class="acode">{{ a.code_sh|sh }}</span></div>
     <div class="dsc" style="padding:0 3mm 1mm">

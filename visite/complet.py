@@ -64,8 +64,9 @@ def chronologie(d: dict) -> list[tuple[str, str, str]]:
 
 def delais(d: dict) -> list[tuple[str, str, str, str]]:
     """Délais légaux calculés depuis l'accostage (art. 71, 74, 209 du code des douanes)."""
+    from .data import date_premiere_declaration
     acc = _date(d.get("arrivee", {}).get("accostage", ""))
-    d10 = _date(d["declaration"].get("date_heure", ""))
+    d10 = _date(date_premiere_declaration(d))
     if not (acc and d10):
         return []
     fin71 = acc + dt.timedelta(days=21)

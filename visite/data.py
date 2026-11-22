@@ -27,6 +27,13 @@ def conteneurs(d):
     return []
 
 
+def date_premiere_declaration(d):
+    """Date à laquelle la marchandise a quitté le dépôt temporaire : la première déclaration
+    (transit, entrée en entrepôt) si le D10 en suite d'un autre régime la renseigne, sinon le D10 lui-même."""
+    dec = d["declaration"]
+    return (dec.get("premiere_declaration") or {}).get("date") or dec.get("date_heure", "")
+
+
 def normaliser(d):
     """Complète le dossier chargé pour que les modèles n'aient qu'une forme à lire.
 
@@ -43,6 +50,11 @@ def normaliser(d):
             t["scelle"] = " · ".join(c.get("scelle", "—") for c in lst)
         types = sorted({c["type"] for c in lst if c.get("type")})
         t.setdefault("type_conteneur", f"{len(lst)} × {types[0]}" if len(types) == 1 else f"{len(lst)} conteneurs")
+    if not t.get("conteneur") and not lst and str(t.get("bl", "")).upper().startswith("LTA"):
+        # fret aérien : ni conteneur ni scellé ; les modèles affichent le mode de transport à leur place
+        t["_aerien"] = True
+        t["conteneur"], t["scelle"] = "fret aérien (LTA)", "—"
+        t.setdefault("type_conteneur", "colis aériens")
     t.setdefault("bad", {})
     for k in ("reference", "date", "gros", "agent"):
         t["bad"].setdefault(k, "")
@@ -58,6 +70,10 @@ def save(d, path):
     tr = dict(out.get("transport", {}))
     if tr.pop("_conteneurs", None):     # valeurs déduites au chargement : on ne les réécrit pas
         tr.pop("conteneur", None), tr.pop("scelle", None)
+    if tr.pop("_aerien", None):         # fret aérien : libellés d'affichage, pas des données
+        tr.pop("conteneur", None), tr.pop("scelle", None)
+        if tr.get("type_conteneur") == "colis aériens":
+            tr.pop("type_conteneur")
     out["transport"] = tr
     Path(path).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 

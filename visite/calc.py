@@ -2,6 +2,7 @@
 
 Chaque contrôle renvoie un constat : {"id", "titre", "statut": ok|alerte|erreur, "detail"}.
 """
+import math
 from .data import conteneurs, date, n
 
 TOL_DA = 1.0          # tolérance d'arrondi en dinars
@@ -76,7 +77,8 @@ def controles(d):
         if "TVA" in t:
             dd_base = 0 if t.get("DD", {}).get("exonere") else t.get("DD", {}).get("montant", 0)
             base = a["valeur_da"] + dd_base + t.get("CS", {}).get("montant", 0)
-            calc_ = t["TVA"]["assiette"] * t["TVA"]["quotite"] / 100
+            # règle ALCES : TVA = troncature au centime de (valeur + CS + DD, non arrondis) × quotité ; assiette imprimée arrondie
+            calc_ = math.floor(round(base * t["TVA"]["quotite"], 6)) / 100
             ok &= abs(base - t["TVA"]["assiette"]) <= TOL_DA and abs(calc_ - t["TVA"]["montant"]) <= TOL_DA
             det.append(f"assiette TVA {n(base, 2)} (déclarée {n(t['TVA']['assiette'])}) → TVA {n(calc_, 2)}")
         out.append(_c(f"LIQ-{a['num']}", f"Liquidation article {a['num']}", ok, " · ".join(det)))
@@ -121,7 +123,9 @@ def controles(d):
     bl = date(t.get("date_bl"))
     if dom and bl:
         out.append(_c("DAT-1", "Domiciliation avant expédition", dom <= bl, f"domiciliation {dom:%d/%m/%Y} · B/L {bl:%d/%m/%Y}"))
-    acc, d10 = date(t.get("date_accostage")), date(dec.get("date_heure"))
+    from .data import date_premiere_declaration
+    acc, d10 = date(t.get("date_accostage")), date(date_premiere_declaration(d))
+    lib_d10 = ("la " + dec["premiere_declaration"].get("regime", "première déclaration")) if dec.get("premiere_declaration") else "le D10"
     if acc and d10:
         j = (d10 - acc).days
         fr = t.get("franchise_jours")
@@ -129,7 +133,7 @@ def controles(d):
 
         # Code des douanes : 21 jours en dépôt temporaire (art. 71), puis dépôt de douane 2 mois (art. 209)
         out.append(_c("DAT-3", "Séjour en dépôt temporaire (art. 71 : 21 jours)", j <= 21,
-                      f"{j} jours entre l'accostage et le D10" + (
+                      f"{j} jours entre l'accostage et {lib_d10}" + (
                           "" if j <= 21 else " : au-delà, constitution d'office en dépôt de douane (art. 74)"
                           + (" ; délai de 2 mois du dépôt (art. 209) dépassé : vente aux enchères possible (art. 210)"
                              if j > 21 + 60 else "")), "alerte"))
