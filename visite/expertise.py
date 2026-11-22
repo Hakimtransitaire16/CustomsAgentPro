@@ -85,7 +85,9 @@ def analyse(d: dict) -> dict:
     log = []
     bl, acc, d10 = _date(d.get("transport", {}).get("date_bl", "")), _date(d.get("transport", {}).get("date_accostage", "")), _date(dec.get("date_heure", ""))
     if bl and acc:
-        log.append(("Transit maritime", f"{(acc - bl).days} jours", f"B/L {bl:%d/%m/%Y} → accostage {acc:%d/%m/%Y}"))
+        aerien = str(d.get("transport", {}).get("bl", "")).upper().startswith("LTA")
+        log.append(("Transport aérien" if aerien else "Transit maritime", f"{(acc - bl).days} jours",
+                    f"{'LTA' if aerien else 'B/L'} {bl:%d/%m/%Y} → {'arrivée' if aerien else 'accostage'} {acc:%d/%m/%Y}"))
     if acc and d10:
         pr = dec.get("premiere_declaration")
         if pr and _date(pr.get("date", "")):
