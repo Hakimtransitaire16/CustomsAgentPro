@@ -122,9 +122,14 @@ def veille_dossier(d: dict) -> list[dict]:
             continue
         y = dict(x)
         if x.get("chapitres") is not None:
+            from .calc import sh2028
+            corr = [(a.get("code_sh"), sh2028(a.get("code_sh"))) for a in d.get("articles", [])]
+            chg = [f"{c[:4]}.{c[4:6]} → {r['sh2028']}" for c, r in corr if r]
             touches = sorted(chap & set(x["chapitres"]))
-            y["effet"] = (f"chapitre(s) {', '.join(touches)} du dossier cité(s) : vérifier la table de corrélation"
-                          if touches else f"chapitre(s) {', '.join(sorted(chap))} du dossier non cité(s) dans l'annonce")
+            if chg:
+                y["effet"] = "sous-position(s) modifiée(s) au 01/01/2028 (table II OMD, juillet 2026) : " + " ; ".join(chg)
+            else:
+                y["effet"] = "aucune sous-position du dossier n'est modifiée par le SH 2028 (table II OMD, juillet 2026)"
         out.append(y)
     return out
 

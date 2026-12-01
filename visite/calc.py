@@ -35,6 +35,26 @@ def designation_generique(des: str) -> list[str]:
     return mots if all(m in TERMES_GENERIQUES for m in mots) else []
 
 
+_SH2028 = None
+
+
+def sh2028(code: str) -> dict | None:
+    """Correspondance SH 2028 d'un code (SH 2022, 6 chiffres ou plus) selon la table II de l'OMD (juillet 2026).
+
+    Renvoie {"sh2022", "sh2028", "remarques", "source", "url"} si la sous-position change au 01/01/2028, sinon None.
+    """
+    import json
+    import re
+    from pathlib import Path
+    global _SH2028
+    if _SH2028 is None:
+        f = Path(__file__).resolve().parent.parent / "knowledge-base" / "data" / "sh2028_correlation.json"
+        t = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"lignes": []}
+        _SH2028 = {x["sh2022"]: dict(x, source=t.get("source"), url=t.get("url")) for x in t["lignes"]}
+    c = re.sub(r"\D", "", str(code or ""))
+    return _SH2028.get(f"{c[:4]}.{c[4:6]}") if len(c) >= 6 else None
+
+
 def _c(cid, titre, ok, detail, niveau="erreur"):
     return {"id": cid, "titre": titre, "statut": "ok" if ok else niveau, "detail": detail}
 
@@ -137,6 +157,15 @@ def controles(d):
                           "" if j <= 21 else " : au-delà, constitution d'office en dépôt de douane (art. 74)"
                           + (" ; délai de 2 mois du dépôt (art. 209) dépassé : vente aux enchères possible (art. 210)"
                              if j > 21 + 60 else "")), "alerte"))
+
+    # BAD avant le D10 : avis n° 7078 du 21/09/2026, inspection divisionnaire d'Alger Commerce (presse, à confirmer)
+    bad = date((t.get("bad") or {}).get("date"))
+    d10_enr = date(dec.get("date_heure"))
+    if bad and d10_enr:
+        out.append(_c("DAT-4", "Bon à délivrer (BAD) obtenu avant l'enregistrement du D10", bad <= d10_enr,
+                      f"BAD {bad:%d/%m/%Y} · D10 {d10_enr:%d/%m/%Y}" + ("" if bad <= d10_enr else
+                      " : à Alger Commerce, déclaration interdite avant le BAD (avis n° 7078 du 21/09/2026), sous peine de suspension de l'accès ALCES"),
+                      "alerte"))
 
     # Origine : preuve
     o = d.get("origine") or {}

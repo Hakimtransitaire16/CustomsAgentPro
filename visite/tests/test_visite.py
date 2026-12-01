@@ -156,6 +156,30 @@ class TestVisite(unittest.TestCase):
         self.assertFalse(g("AMP 10 ML VERRE TRANSPARENTE"))
         self.assertFalse(g("Colle polyuréthane bicomposant"))
 
+    def test_bad_avant_d10(self):
+        d = copy.deepcopy(self.d)
+        d["declaration"]["date_heure"] = "05/11/2026 10:11:09"
+        d["transport"]["bad"] = {"date": "06/11/2026"}
+        c = next(x for x in calc.controles(d) if x["id"] == "DAT-4")
+        self.assertEqual(c["statut"], "alerte")
+        d["transport"]["bad"] = {"date": "04/11/2026"}
+        c = next(x for x in calc.controles(d) if x["id"] == "DAT-4")
+        self.assertEqual(c["statut"], "ok")
+        d["transport"].pop("bad")
+        self.assertFalse(any(x["id"] == "DAT-4" for x in calc.controles(d)))
+
+    def test_sh2028_correlation(self):
+        from visite.calc import sh2028
+        r = sh2028("8703800000")
+        self.assertEqual(r["sh2028"], "ex8703.12, 8703.81, 8703.89")
+        self.assertEqual(sh2028("3923.21")["sh2028"], "3923.22, 3923.24")
+        self.assertIsNone(sh2028("3506999000"))  # inchangée
+        self.assertIsNone(sh2028("35"))
+        from visite.complet import veille_dossier
+        v = [x for x in veille_dossier(self.d) if x.get("chapitres") is not None]
+        if v:  # l'exemple contient 3824.99, modifiée en 2028
+            self.assertIn("3824.99", v[0]["effet"])
+
     def test_empreinte_change_si_donnees_changent(self):
         d = copy.deepcopy(self.d)
         e1 = render.empreinte(d)

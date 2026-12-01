@@ -1,6 +1,6 @@
 {
  "_notice": "Faits relevés dans des sources secondaires (presse, cabinets, administrations étrangères) en attendant le texte officiel. Chaque fait porte sa source et sa date ; il doit être confirmé au Journal officiel ou au texte DGD avant d'être appliqué.",
- "releve_le": "2026-11-16",
+ "releve_le": "2026-12-01",
  "faits": [
   {
    "sujet": "DAPS — base légale",
@@ -68,7 +68,7 @@
   },
   {
    "sujet": "SH 2028 — amendements de l'OMD",
-   "fait": "L'OMD a publié 299 séries d'amendements du Système harmonisé, en vigueur le 1er janvier 2028 : 1 229 positions et 5 852 sous-positions. Principaux changements : vaccins de la position 30.02 déplacés vers les nouvelles positions 30.07 (usage humain) et 30.08 (autres) ; nouvelle position 21.07 pour les compléments alimentaires ; déchets plastiques alignés sur la Convention de Bâle ; nouvelles sous-positions pour les fournitures d'urgence sanitaire. Le chapitre 70 n'est pas cité dans l'annonce.",
+   "fait": "L'OMD a publié 299 séries d'amendements du Système harmonisé, en vigueur le 1er janvier 2028 : 1 229 positions et 5 852 sous-positions. Principaux changements : vaccins de la position 30.02 déplacés vers les nouvelles positions 30.07 (usage humain) et 30.08 (autres) ; nouvelle position 21.07 pour les compléments alimentaires ; déchets plastiques alignés sur la Convention de Bâle ; nouvelles sous-positions pour les fournitures d'urgence sanitaire. Le chapitre 70 n'est pas cité dans l'annonce. Mise à jour 01/12/2026 : la table II de l'OMD (SH 2022 → SH 2028, corrigendum de juillet 2026 inclus) liste 321 sous-positions SH 2022 modifiées ; elle est en base (data/sh2028_correlation.json) et la page de veille du dossier dit si les sous-positions du dossier changent.",
    "source": "OMD, communiqué de janvier 2026",
    "url": "https://www.wcoomd.org/en/media/newsroom/2026/january/hs-2028-amendments-adapting-the-harmonized-system-to-global-priorities-and-trade-evolution.aspx",
    "date": "2026-01",
@@ -223,6 +223,67 @@
    "date": "2023-11-05",
    "portee": "veille",
    "officiel_a_verifier": "JO n° 70 de 2023 : texte de la loi 23-15 (PDF à fournir par le déclarant)"
+  },
+  {
+   "sujet": "SH 2028 — table de corrélation II (OMD)",
+   "fait": "L'OMD publie la table II de correspondance SH 2022 → SH 2028 (juillet 2026, corrigendum inclus) : 321 sous-positions SH 2022 et 2 lignes génériques (compléments alimentaires, nouvelle position 21.07) ; 674 codes 2028 de destination. Exemples : 3002.41 (vaccins) → 3007.11 à 3007.90 ; 2202.99 → 2202.21 à 2202.29 (boissons végétales) ; 3923.21 → 3923.22 / 3923.24 (usage unique) ; 8703.80 → ex8703.12, 8703.81, 8703.89. Le corrigendum corrige notamment 7108.11 (→ 7108.15) et 8509.80 (→ 8509.50).",
+   "source": "OMD, Table II et Corrigendum to the Correlation Tables HS 2022-2028, juillet 2026",
+   "url": "https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2028/tables-ii-correlating-the-hs-2022-version-to-the-hs-2028-version.pdf?la=en",
+   "date": "2026-07",
+   "portee": "veille",
+   "officiel_a_verifier": "tarif national algérien SH 2028 (non publié au 01/12/2026)"
+  },
+  {
+   "sujet": "BAD avant la déclaration — Alger Commerce",
+   "fait": "Avis n° 7078 de l'inspection divisionnaire des douanes d'Alger Commerce (direction régionale du port d'Alger) : aucune déclaration en détail ne peut être enregistrée avant l'obtention du bon à délivrer (BAD) auprès de la compagnie maritime ; tout manquement expose le commissionnaire à la suspension de son accès à ALCES. Contrôle DAT-4 du moteur.",
+   "source": "Maghreb Émergent (arabe), 22/09/2026",
+   "url": "https://maghrebemergent.news/ar/جمارك-ميناء-الجزائر-تصريح-جمركي-بون-آ-د/",
+   "date": "2026-09-21",
+   "portee": "tous",
+   "officiel_a_verifier": "texte de l'avis n° 7078 (à demander à l'inspection divisionnaire d'Alger Commerce)"
+  },
+  {
+   "sujet": "Importation pour revente en l'état — instruction Banque d'Algérie n° 05-2026",
+   "fait": "Instruction n° 05-2026 du 19/05/2026 (art. 42 du règlement 07-01) : pour domicilier une importation de biens destinés à la revente en l'état, l'actif net de l'opérateur doit être au moins égal à son capital social, et l'encours des importations non apurées ne doit pas dépasser 100 % de ses fonds propres. En vigueur à la signature.",
+   "source": "Echorouk Online, 19/05/2026",
+   "url": "https://www.echoroukonline.com/%D9%84%D8%A7-%D8%A7%D8%B3%D8%AA%D9%8A%D8%B1%D8%A7%D8%AF-%D8%AF%D9%88%D9%86-%D8%A3%D9%85%D9%88%D8%A7%D9%84-%D8%AE%D8%A7%D8%B5%D8%A9-%D9%83%D8%A7%D9%81%D9%8A%D8%A9-%D9%82%D9%88%D8%A7%D8%B9%D8%AF",
+   "date": "2026-05-19",
+   "portee": "veille",
+   "officiel_a_verifier": "texte de l'instruction 05-2026 (site de la Banque d'Algérie)"
+  },
+  {
+   "sujet": "DGD — Centre opérationnel de suivi en temps réel",
+   "fait": "La DGD a inauguré le 14/11/2026 un Centre opérationnel qui suit en temps réel (24 h/24) les activités douanières et exploite les données, en présence du ministre des Finances.",
+   "source": "Algérie Eco, 14/11/2026",
+   "url": "https://algerie-eco.com/2026/11/14/les-douanes-algeriennes-se-dotent-dun-nouveau-centre-operationnel-pour-suivre-les-activites-en-temps-reel/",
+   "date": "2026-11-14",
+   "portee": "veille"
+  },
+  {
+   "sujet": "LF 2027 — Conseil de la nation",
+   "fait": "Après l'adoption par l'APN (16/11/2026), le Conseil de la nation tient le 01/12/2026 une séance plénière de présentation et de discussion du texte de la LF 2027. Date de vote non annoncée ; loi non publiée au JO à cette date.",
+   "source": "Algérie Brèves News (ABNews), 30/11/2026",
+   "url": "https://algeriebrevesnews.dz/conseil-de-la-nation-seance-pleniere-mardi-consacree-a-la-presentation-et-a-la-discussion-du-texte-de-loi-de-finances-2027/",
+   "date": "2026-11-30",
+   "portee": "veille",
+   "officiel_a_verifier": "LF 2027 au Journal officiel"
+  },
+  {
+   "sujet": "Véhicules — port de Djen Djen",
+   "fait": "Instruction du ministre de l'Intérieur et des Transports (12/10/2026) : l'importation de véhicules destinée aux opérateurs privés passe du port de Mostaganem à celui de Djen Djen avant le 31/12/2026 ; Mostaganem est réservé aux importations des entreprises publiques.",
+   "source": "APS, 12/10/2026",
+   "url": "https://www.aps.dz/fr/economie/commerce-et-service/mv5qjthr-transfert-de-l-activite-d-importation-de-vehicules-destinee-aux-operateurs-prives-vers-le-port-de-djen-djen-avant-fin-2026",
+   "date": "2026-10-12",
+   "portee": "veille"
+  },
+  {
+   "sujet": "Origine UE — règles PEM révisées",
+   "fait": "Depuis le 01/01/2026, les règles d'origine PEM révisées s'appliquent seules entre l'UE et la plupart des pays partenaires ; l'Algérie applique temporairement les règles de 2012 : pas de cumul diagonal avec les pays sous règles révisées ou transitoires, codes documents spécifiques à l'importation dans l'UE.",
+   "source": "SGS e-Customs, 12/02/2026",
+   "url": "https://ecustoms.sgs.com/2026/02/12/trade-with-pem-countries-as-of-1-january-2026-under-revised-rules-of-origin/",
+   "date": "2026-01-01",
+   "portee": "veille",
+   "officiel_a_verifier": "protocole d'origine de l'accord d'association UE-Algérie"
   }
  ]
 }
