@@ -9,9 +9,13 @@ conclure est listé à part. Réservé au déclarant : jamais dans la fiche remi
 from __future__ import annotations
 
 import datetime as dt
+import json
 import re
+from pathlib import Path
 
 from .data import conteneurs, n
+
+RADAR = Path(__file__).resolve().parent.parent / "knowledge-base" / "data" / "radar_rentes.json"
 
 
 def _date(s: str) -> dt.date | None:
@@ -46,6 +50,45 @@ def surestaries(d: dict, au: dt.date | None = None) -> dict | None:
                 au_dela=max(0, jours - dernier), dernier=dernier, hypothese=bar.get("hypothese", ""),
                 gestion_da=bar.get("frais_gestion_da") if jours > bar.get("seuil_gestion_jours", 10 ** 6) else 0,
                 source=bar.get("source", ""), categorie=bar.get("categorie", ""), au=au)
+
+
+def radar(d: dict) -> tuple[list, list]:
+    """Radar des rentes (Leçon 1, knowledge-base/data/radar_rentes.json) : rentes que le dossier touche
+    et contrôle de cohérence du prix unitaire (règle R3). Renvoie (lignes, données à obtenir)."""
+    from . import gestion
+    if not RADAR.exists():
+        return [], []
+    ref = json.loads(RADAR.read_text(encoding="utf-8"))
+    arts = d["articles"]
+    texte = " ".join(f"{a.get('designation', '')} {a.get('designation_claire', '')} {json.dumps(a.get('description', ''), ensure_ascii=False)}"
+                     for a in arts).lower() + " " + json.dumps(d.get("parties", {}), ensure_ascii=False).lower()
+    lignes, manque = [], []
+    for x in ref.get("rentes", []):
+        for sig in x.get("signal_dossier", []):
+            if sig == "champ:programme" and d.get("programme"):
+                lignes.append((f"Rente indirecte — {x['nom']}", "le dossier en dépend", x["risque"]))
+            elif sig == "champ:taxes.exonere" and any(t.get("exonere") for a in arts for t in a.get("taxes", [])):
+                lignes.append((f"Rente indirecte — {x['nom']}", "le dossier en bénéficie", x["risque"]))
+            elif not sig.startswith(("champ:", "controle:")) and sig in texte:
+                lignes.append((f"Rente {x['famille']} — {x['nom']}", f"mot-clé « {sig} »", x.get("opportunite") or x["fait"]))
+                break
+    for a in arts:
+        poids, val = a.get("poids_net"), a.get("valeur_facture")
+        if not (poids and val):
+            continue
+        pu = val / poids
+        dev = d["declaration"].get("devise", "")
+        pr = a.get("prix_reference")
+        if pr and pr.get("min"):
+            c = gestion.controle_coherence(val, poids, pr["min"], pr.get("max"))
+            lignes.append((f"Prix unitaire, article {a.get('num', '')} (règle R3)", f"{n(pu, 2)} {dev}/kg — {c['verdict']}",
+                           f"référence {n(pr['min'], 2)} à {n(pr.get('max') or pr['min'], 2)} {dev}/kg · {pr.get('source', 'source à citer')}"))
+        else:
+            lignes.append((f"Prix unitaire, article {a.get('num', '')} (règle R3)", f"{n(pu, 2)} {dev}/kg", "à comparer au prix de marché"))
+            manque.append(f"prix de marché de référence de l'article {a.get('num', '')} ({a.get('designation', '')}) pour le contrôle de cohérence (règle R3)")
+    if not any(l[0].startswith("Rente") for l in lignes):
+        lignes.insert(0, ("Rente détectée", "aucune", "ni programme, ni exonération, ni secteur du radar : la valeur du dossier tient à la compétence (règle R2)"))
+    return lignes, manque
 
 
 def analyse(d: dict) -> dict:
@@ -159,6 +202,11 @@ def analyse(d: dict) -> dict:
                         "identiques" if abs(pu - p["prix_unitaire"]) < 5e-6 else f"écart {n((pu / p['prix_unitaire'] - 1) * 100, 2)} %"))
         manque.append("imputations antérieures sur le programme (feuille d'imputation)")
     sec["Commerce et programme"] = com
+
+    # 6. Radar des rentes (Leçon 1) : rentes touchées par le dossier, cohérence du prix unitaire
+    rad, mq = radar(d)
+    sec["Radar des rentes"] = rad
+    manque += mq
     return dict(sections=sec, manque=manque, surestaries=s)
 
 

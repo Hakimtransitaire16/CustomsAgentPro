@@ -69,5 +69,52 @@ class TestGestion(unittest.TestCase):
         self.assertAlmostEqual(g.valeur_actuelle([110], 0.10), 100)
 
 
+class TestLecon1Rente(unittest.TestCase):
+    """Leçon 1 — la rente (Norvège × Algérie) : chaque cas reprend un exercice corrigé de la leçon."""
+
+    def test_rente_economique_notion1(self):
+        self.assertAlmostEqual(g.rente_economique(160, 100, 15, 1000), 45000)
+        self.assertAlmostEqual(g.rente_economique(30000, 18000, 4000, 400), 3_200_000)
+
+    def test_retrait_soutenable_notion2(self):
+        self.assertAlmostEqual(g.retrait_soutenable(10_000_000, 0.03), 300_000)
+        self.assertAlmostEqual(g.capital_necessaire(48_000, 0.03), 1_600_000)
+        self.assertAlmostEqual(579.4 / 21268, 0.0272, places=4)  # Norvège, budget 2026
+        with self.assertRaises(ValueError):
+            g.retrait_soutenable(1_000_000, g.rendement_reel(0.03, 0.096))
+
+    def test_rendement_reel_notion2(self):
+        self.assertAlmostEqual(g.rendement_reel(0.03, 0.096), -0.0602, places=4)  # exact ; ≈ −6,6 % en approché
+        self.assertAlmostEqual(g.rendement_reel(0.04, 0.06), -0.0189, places=4)
+
+    def test_duree_epuisement_notion2(self):
+        self.assertAlmostEqual(g.duree_epuisement(1_600_000, 80_000, 0.03), 31.0, places=1)
+        self.assertAlmostEqual(g.duree_epuisement(4408.5, 1232.5), 3.58, places=2)  # FRR
+        self.assertTrue(g.duree_epuisement(1000, 30, 0.03) == float("inf"))
+
+    def test_taux_change_reel_notion3(self):
+        self.assertAlmostEqual(g.taux_change_reel(1, 100, 120), 0.8333, places=4)
+        self.assertAlmostEqual(g.taux_change_reel(1.05, 1.02, 1.10), 0.9736, places=4)
+
+    def test_esperance_notion4(self):
+        self.assertAlmostEqual(g.esperance([(0.3, 5_000_000), (0.7, 400_000)]), 1_780_000)
+
+    def test_loi_de_puissance_notion5(self):
+        self.assertAlmostEqual(g.proba_au_moins_un(0.01, 100), 0.634, places=3)
+        self.assertAlmostEqual(g.proba_au_moins_un(0.01, 33), 0.282, places=3)
+        self.assertAlmostEqual(g.proba_au_moins_un(0.10, 7), 0.522, places=3)
+        self.assertEqual(g.tentatives_pour(0.02), 35)
+        self.assertEqual(g.tentatives_pour(0.05), 14)
+
+    def test_controle_coherence_notion6(self):
+        self.assertAlmostEqual(g.taux_implicite(1.55, 70), 0.0221, places=4)       # phosphate
+        r = g.controle_coherence(500, 4000, 0.011)                                   # exode : 12,5 % contre 1,1 %
+        self.assertEqual(r["verdict"], "anormalement élevé")
+        v = g.controle_coherence(6000, 12000, 2.5, 4.0)                              # colle à 0,50 €/kg
+        self.assertEqual(v["verdict"], "anormalement bas")
+        self.assertAlmostEqual(v["ecart"], 0.2)
+        self.assertEqual(g.controle_coherence(3, 1, 2.5, 4)["verdict"], "cohérent")
+
+
 if __name__ == "__main__":
     unittest.main()

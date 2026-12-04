@@ -488,6 +488,20 @@ def referentiel_sources():
                                                  f"Outil : visite/gestion.py {n['outil']}" if n["outil"] else "") if x)}
                    for i, n in enumerate(ns)]
         rapport.append(f"notions de gestion: {len(ns)} notions")
+    radar = DATA / "radar_rentes.json"
+    if radar.exists():
+        rr = json.loads(radar.read_text(encoding="utf-8"))
+        chunks += [{"source": "Radar des rentes — règles (Leçon 1)", "chunk": i,
+                    "text": f"{r['id']} {r['fr']} {r['ar']} Application : {r['application']}" + (f" Outil : visite/gestion.py {r['outil']}" if r["outil"] else "")}
+                   for i, r in enumerate(rr["regles"])]
+        chunks += [{"source": f"Radar des rentes — {x['nom']}", "chunk": i,
+                    "text": f"Rente {x['famille']}. {x['fait']} Risque : {x['risque']}" + (f" Opportunité : {x['opportunite']}" if x.get("opportunite") else "")
+                            + (f" Sources : {'; '.join(x['sources'])}." if x.get("sources") else "")}
+                   for i, x in enumerate(rr["rentes"])]
+        nv = rr.get("reference_etrangere", {}).get("norvege_fonds")
+        if nv:
+            chunks.append({"source": "Radar des rentes — référence : fonds souverain norvégien", "chunk": 0, "text": " ".join(f"{k} : {v}." for k, v in nv.items())})
+        rapport.append(f"radar des rentes: {len(rr['regles'])} règles, {len(rr['rentes'])} rentes")
     veille = DATA / "veille_secondaire.json"
     if veille.exists():
         faits = json.loads(veille.read_text(encoding="utf-8"))["faits"]

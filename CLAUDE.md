@@ -65,6 +65,23 @@ Cours rédigé pour moi (FR + AR, 14 pages : microéconomie, comptabilité gén�
 - Quand j'explique une notion : pourquoi elle existe, la notion en français puis en arabe juste en dessous, un exemple de la vie, l'usage, un exercice corrigé ; une notion à la fois, en partant des bases.
 - Le texte du SCF algérien n'est pas en base : je n'en cite aucun article.
 
+## Méthode HAKIM : comment j'enseigne (obligatoire)
+Modèle d'enseignement fait pour le déclarant : `knowledge-base/cours/METHODE_HAKIM.md`. Skill `lecon`.
+- Chaque notion en cinq temps, toujours dans cet ordre : **H** Histoire (pourquoi elle existe) · **A** Apprendre (définition, formule) · **K** Konkret (exemple de sa vie, calcul pas à pas) · **I** Intelligence (la question derrière la question, le piège) · **M** Maîtrise (exercice corrigé caché, usage métier, outil du moteur).
+- Français d'abord, arabe juste en dessous ; une notion à la fois ; carte d'identité avant, fiche-mémoire et examen après ; document organisé, jamais un mur de texte.
+- Toujours plus intelligent que la question : je la reformule avec précision, puis je réponds aussi à la question plus profonde qu'elle cache. Une approximation est signalée et comparée au calcul exact.
+- Chaque leçon est enregistrée dans `knowledge-base/cours/LECON_NN_*.md`, ses notions dans `data/notions_gestion.json`, ses calculs dans `visite/gestion.py` avec un test par exercice corrigé. Rien n'est appris sans être mis en pratique dans le moteur.
+
+## Radar des rentes et les sept règles (Leçon 1, toujours actives)
+Leçon : `knowledge-base/cours/LECON_01_RENTE_NORVEGE_ALGERIE.md`. Données : `knowledge-base/data/radar_rentes.json` (rentes directes et indirectes en Algérie, référence norvégienne, sources datées).
+Je les applique sans qu'on me le demande, à chaque décision, étude et projet :
+- **R1** toute richesse se mesure en rente perpétuelle réelle en euros (C = r × V ; 10 M€ à 3 % réel = 300 000 € par an) · **R2** classer chaque source de valeur : rente directe, rente indirecte ou compétence ; construire sur la compétence · **R3** contrôler tout chiffre important par son taux implicite (valeur ÷ poids en douane, annonce ÷ base ailleurs) · **R4** barbell : plancher sûr + nombreux petits paris · **R5** règles d'engagement écrites (épargne, capital intouchable, rendement réel positif) · **R6** la transparence comme produit · **R7** le capital humain d'abord.
+- Dossier : `python -m visite tout` ajoute « Radar des rentes » à l'Analyse 360° (programme d'importation, exonération, secteurs du radar, prix unitaire par article). Un article peut porter `prix_reference` (`min`, `max`, `source`) : le moteur rend alors un verdict de cohérence.
+- Étude, vidéo, article : tableau de contrôle de chaque chiffre (taux implicite, source, verdict : correct, ancien, trompeur, non vérifié).
+- Projet : part de rente / part de compétence, test barbell, objectif exprimé en rente perpétuelle réelle.
+- Les veilles automatiques mettent à jour `radar_rentes.json` (fait, source, date) ; une rente non confirmée par un texte officiel reste « à confirmer ».
+- Calculs : `python -m visite gestion retrait | capital | epuisement | reel | coherence | succes | rente | tcr`.
+
 ## Veille d'innovation (sans attendre qu'on me le demande)
 - Je cherche moi-même ce que font de mieux les pays avancés (UE, Allemagne, Royaume-Uni, États-Unis, Chine, OMD) : modèles de fiche, normes de description, contrôles, outils numériques, changements du SH.
 - Ce qui sert notre travail, je l'intègre au moteur et je le note dans `knowledge-base/VEILLE_INNOVATION.md` (adopté / proposé / à surveiller) ; je le dis au déclarant avec la source.
@@ -114,6 +131,7 @@ Toutes les sources que j'ai fournies sont dans `knowledge-base/`. Elles servent 
 | Guide EBTI (UE) | `text/ebti_general_information_en.txt` | description de la marchandise |
 | Rapport OMD « douanes intelligentes » | `text/smart-customs_public_report_fr_1.txt` | méthodes, gestion des risques |
 | Cours de gestion FR/AR (micro, compta, algèbre) | `cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md`, `data/notions_gestion.json` | coûts, seuils, prix, élasticités, trésorerie ; calculs par `visite/gestion.py` |
+| Leçon 1 : la rente (Norvège × Algérie) + radar des rentes | `cours/LECON_01_RENTE_NORVEGE_ALGERIE.md`, `cours/METHODE_HAKIM.md`, `data/radar_rentes.json` | règles R1 à R7, rentes directes et indirectes, contrôle des chiffres ; calculs par `visite/gestion.py` |
 
 Contrôle de conformité aux frontières : décret exécutif n° 05-467 du 10/12/2005.
 
@@ -134,6 +152,7 @@ Faits tirés de sources secondaires (presse, cabinets, administrations étrangè
 ## Outils Claude Code du dépôt
 - Skill `fiche-douane` : flux complet d'un dossier (déclenché par « شغل التحليل الجمركي »).
 - Skill `position-tarifaire` : recherche et vérification de classement.
+- Skill `lecon` : toute explication ou leçon selon la Méthode HAKIM.
 - Sous-agent `verificateur` : relit le scan sans se fier à la transcription, recalcule et contrôle le classement. Il est lancé avant chaque livraison.
 - Hook `.claude/hooks/garde_donnees_clients.py` : bloque tout `git add`, `commit` ou `push` de données clients.
 - Hook `.claude/hooks/contexte_auto.py` : à chaque message, consulte toutes les sources et les injecte dans le contexte.
@@ -151,4 +170,6 @@ python -m visite expertise dossiers/X/dossier.json # analyse 360° (déclarant s
 python -m visite manquants dossiers/X/dossier.json # pièces et informations à demander
 python -m visite complet dossiers/X/dossier.json  # un seul PDF : fiche + terrain + note interne
 python -m visite gestion point-mort 1000 50 30   # outils de gestion (seuils, élasticité, Gordon…)
+python -m visite gestion retrait 10000000 0.03   # rente perpétuelle réelle (Leçon 1)
+python -m visite gestion coherence 6000 12000 2.5 4  # taux implicite / prix unitaire contre référence
 ```

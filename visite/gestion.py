@@ -9,6 +9,15 @@ Usage en ligne de commande :
   python -m visite gestion elasticite  P0 P1 Q0 Q1
   python -m visite gestion seuils      CF A B [PRIX]        # CT = CF + A·y + B·y²
   python -m visite gestion gordon      DIVIDENDE TAUX CROISSANCE
+  Leçon 1 (rente) :
+  python -m visite gestion retrait     VALEUR TAUX_REEL           # 10000000 0.03 → 300 000 par an
+  python -m visite gestion capital     REVENU_ANNUEL TAUX_REEL
+  python -m visite gestion epuisement  STOCK RETRAIT [RENDEMENT]
+  python -m visite gestion reel        NOMINAL INFLATION          # 0.03 0.096
+  python -m visite gestion coherence   MONTANT BASE REF_MIN [REF_MAX]   # 6000 12000 2.5 4
+  python -m visite gestion succes      P N                        # 0.01 100
+  python -m visite gestion rente       PRIX COUT MARGE [QUANTITE]
+  python -m visite gestion tcr         E PRIX_ETRANGERS PRIX_INTERIEURS
 """
 from __future__ import annotations
 
@@ -148,6 +157,84 @@ def gordon(dividende: float, taux: float, croissance: float) -> float:
     return dividende / (taux - croissance)
 
 
+# ------------------------------------------------------------------ rente (Leçon 1 — knowledge-base/cours/LECON_01_RENTE_NORVEGE_ALGERIE.md)
+def rente_economique(prix: float, cout_complet: float, marge_normale: float, quantite: float = 1) -> float:
+    """Notion 1 : rente = (prix − coût complet − marge normale) × quantité. Ce qui reste ne paie aucun effort."""
+    return (prix - cout_complet - marge_normale) * quantite
+
+
+def rendement_reel(nominal: float, inflation: float) -> float:
+    """Notion 2 : rendement réel exact (Fisher) = (1 + nominal) / (1 + inflation) − 1 ; ≈ nominal − inflation."""
+    return (1 + nominal) / (1 + inflation) - 1
+
+
+def retrait_soutenable(valeur: float, taux_reel: float) -> float:
+    """Notion 2 : retrait annuel qui laisse le capital intact pour toujours (règle norvégienne : 3 %)."""
+    if taux_reel <= 0:
+        raise ValueError("rendement réel ≤ 0 : aucun retrait n'est soutenable, il faut changer d'actif")
+    return valeur * taux_reel
+
+
+def capital_necessaire(revenu_annuel: float, taux_reel: float) -> float:
+    """Notion 2 : capital qui verse un revenu donné pour toujours, V = C / r."""
+    return rente_perpetuelle(revenu_annuel, taux_reel)
+
+
+def duree_epuisement(stock: float, retrait_annuel: float, rendement: float = 0.0) -> float:
+    """Notion 2 : années avant épuisement d'un fonds dont on retire plus que le rendement.
+    n = −ln(1 − r·V / C) / ln(1 + r) ; sans rendement n = V / C ; infini si C ≤ r·V."""
+    if retrait_annuel <= 0:
+        raise ValueError("retrait annuel positif exigé")
+    if retrait_annuel <= rendement * stock:
+        return math.inf
+    if rendement == 0:
+        return stock / retrait_annuel
+    return -math.log(1 - rendement * stock / retrait_annuel) / math.log(1 + rendement)
+
+
+def taux_change_reel(e: float, prix_etrangers: float, prix_interieurs: float) -> float:
+    """Notion 3 : TCR = e × P* / P. S'il baisse, le pays perd en compétitivité (maladie hollandaise)."""
+    return e * prix_etrangers / prix_interieurs
+
+
+def esperance(issues: list[tuple[float, float]]) -> float:
+    """Notion 4 : espérance d'un choix, issues = [(probabilité, gain), …] ; le coût d'opportunité se lit par différence."""
+    if not math.isclose(sum(p for p, _ in issues), 1, abs_tol=1e-9):
+        raise ValueError("les probabilités doivent faire 1")
+    return sum(p * x for p, x in issues)
+
+
+def proba_au_moins_un(p: float, n: int) -> float:
+    """Notion 5 (loi de puissance) : chance d'au moins un succès sur n tentatives = 1 − (1 − p)^n."""
+    return 1 - (1 - p) ** n
+
+
+def tentatives_pour(p: float, cible: float = 0.5) -> int:
+    """Notion 5 : nombre de tentatives pour atteindre une chance donnée d'au moins un succès."""
+    if not 0 < p < 1 or not 0 < cible < 1:
+        raise ValueError("probabilités strictement entre 0 et 1 exigées")
+    return math.ceil(math.log(1 - cible) / math.log(1 - p) - 1e-12)
+
+
+def taux_implicite(montant: float, base: float) -> float:
+    """Notion 6 : rapport entre un chiffre annoncé et la base dont il est censé venir."""
+    if base == 0:
+        raise ValueError("base non nulle exigée")
+    return montant / base
+
+
+def controle_coherence(montant: float, base: float, ref_min: float, ref_max: float | None = None) -> dict:
+    """Notion 6 : compare le taux implicite (ou le prix unitaire) à une fourchette de référence.
+    Exemple douane : valeur ÷ poids comparé au prix de marché au kg. Verdict + écart (taux ÷ borne franchie)."""
+    t = taux_implicite(montant, base)
+    hi = ref_min if ref_max is None else ref_max
+    if t < ref_min:
+        return dict(taux=t, verdict="anormalement bas", ecart=t / ref_min)
+    if t > hi:
+        return dict(taux=t, verdict="anormalement élevé", ecart=t / hi)
+    return dict(taux=t, verdict="cohérent", ecart=1.0)
+
+
 # ------------------------------------------------------------------ ligne de commande
 def main(argv: list[str]) -> int:
     if not argv:
@@ -168,6 +255,25 @@ def main(argv: list[str]) -> int:
             print(f"{k} : {x:,.2f}" if isinstance(x, float) else f"{k} : {x}")
     elif op == "gordon":
         print(f"Valeur de l'action : {gordon(*n):,.2f}")
+    elif op == "retrait":
+        print(f"Retrait soutenable : {retrait_soutenable(n[0], n[1]):,.2f} par an, pour toujours")
+    elif op == "capital":
+        print(f"Capital nécessaire : {capital_necessaire(n[0], n[1]):,.2f}")
+    elif op == "epuisement":
+        d = duree_epuisement(*n)
+        print("Le fonds ne s'épuise jamais (retrait ≤ rendement)" if math.isinf(d) else f"Épuisement en {d:,.1f} ans")
+    elif op == "reel":
+        print(f"Rendement réel : {rendement_reel(n[0], n[1]):.2%}")
+    elif op == "coherence":
+        r = controle_coherence(*n)
+        print(f"Taux implicite : {r['taux']:,.4f} — {r['verdict']} (écart × {r['ecart']:,.2f})")
+    elif op == "succes":
+        print(f"Au moins un succès : {proba_au_moins_un(n[0], int(n[1])):.1%} ; "
+              f"tentatives pour 50 % : {tentatives_pour(n[0])}")
+    elif op == "rente":
+        print(f"Rente : {rente_economique(*n):,.2f}")
+    elif op == "tcr":
+        print(f"Taux de change réel : {taux_change_reel(*n):.4f}")
     else:
         print(__doc__)
         return 1

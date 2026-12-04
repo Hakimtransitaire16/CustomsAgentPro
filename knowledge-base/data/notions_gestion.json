@@ -1,7 +1,7 @@
 {
  "_notice": "Notions tirées du cours « Cours expliqués page par page » (knowledge-base/cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md). Les calculs passent par visite/gestion.py (fonction indiquée dans « outil »).",
  "source": "knowledge-base/cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md",
- "count": 28,
+ "count": 36,
  "notions": [
   {
    "id": "rarete",
@@ -310,6 +310,94 @@
    "regle": "Si g ≥ r la série diverge : pas de prix, signe de bulle.",
    "usage_metier": "Évaluer une action, un fonds de commerce, un projet.",
    "outil": "gordon"
+  },
+  {
+   "id": "rente_economique",
+   "matiere": "economie",
+   "pages": "Leçon 1 — LECON_01_RENTE_NORVEGE_ALGERIE.md",
+   "fr": "Rente : revenu tiré d'une ressource rare ou protégée, au-delà de la rémunération normale du travail et du capital. Directe (nature : pétrole, phosphate) ou indirecte (règle : quota, programme d'importation, agrément, écart de change).",
+   "ar": "الريع: دخل من مورد نادر أو محمي زيادةً على المكافأة العادية للعمل ورأس المال؛ مباشر (طبيعي) أو غير مباشر (تنظيمي).",
+   "formule": "Rente unitaire = prix − coût complet − marge normale",
+   "regle": "Une rente indirecte peut disparaître par décret : on construit sur la compétence, pas sur la rente (R2).",
+   "usage_metier": "Classer la valeur d'un dossier ou d'un projet en rente directe, rente indirecte ou compétence ; repérer programme d'importation et exonération dans l'Analyse 360°.",
+   "outil": "rente_economique"
+  },
+  {
+   "id": "retrait_soutenable",
+   "matiere": "finance",
+   "pages": "Leçon 1 — LECON_01_RENTE_NORVEGE_ALGERIE.md",
+   "fr": "Règle de retrait soutenable (Norvège) : ne dépenser que le rendement réel attendu du capital, 3 % depuis 2017 ; le capital reste intact pour toujours.",
+   "ar": "قاعدة السحب المستدام: لا تصرف إلا العائد الحقيقي المتوقع لرأس المال.",
+   "formule": "C = r × V ; V = C / r ; r réel = (1 + r nominal)/(1 + inflation) − 1",
+   "regle": "Rendement réel ≤ 0 : aucun retrait soutenable (dinar à 3 % avec 9,6 % d'inflation : ≈ −6 %). Mesurer toute richesse en rente perpétuelle réelle en euros (R1).",
+   "usage_metier": "10 M€ à 3 % réel = 300 000 € par an ; capital nécessaire pour un revenu donné ; choix de la devise d'épargne.",
+   "outil": "retrait_soutenable"
+  },
+  {
+   "id": "duree_epuisement",
+   "matiere": "finance",
+   "pages": "Leçon 1 — LECON_01_RENTE_NORVEGE_ALGERIE.md",
+   "fr": "Durée d'épuisement d'un fonds dont on retire plus que le rendement (cas du FRR algérien, épuisé en février 2017).",
+   "ar": "مدة نفاد صندوق نسحب منه أكثر من عائده.",
+   "formule": "n = −ln(1 − r·V/C) / ln(1 + r) ; sans rendement n = V / C",
+   "regle": "Si C ≤ r·V le fonds ne s'épuise jamais.",
+   "usage_metier": "Juger un plan de retrait, une épargne, une trésorerie de projet.",
+   "outil": "duree_epuisement"
+  },
+  {
+   "id": "maladie_hollandaise",
+   "matiere": "economie",
+   "pages": "Leçon 1 — LECON_01_RENTE_NORVEGE_ALGERIE.md",
+   "fr": "Maladie hollandaise : l'afflux de devises d'une ressource fait monter prix et salaires intérieurs ; produire localement coûte plus qu'importer.",
+   "ar": "المرض الهولندي: تدفق العملة الصعبة يرفع الأسعار والأجور المحلية فتموت الصناعة خارج المورد.",
+   "formule": "TCR = e × P*/P ; une baisse du TCR = perte de compétitivité",
+   "regle": "La maladie peut passer par les prix même quand la monnaie se déprécie nominalement.",
+   "usage_metier": "Distinguer l'import qui remplace une production locale de l'import qui la nourrit (intrants, équipements).",
+   "outil": "taux_change_reel"
+  },
+  {
+   "id": "recherche_de_rente",
+   "matiere": "economie",
+   "pages": "Leçon 1 — LECON_01_RENTE_NORVEGE_ALGERIE.md",
+   "fr": "Recherche de rente (Krueger, 1974, licences d'importation) : dépenser des ressources pour capter une richesse existante au lieu d'en créer ; coût d'opportunité : valeur de la meilleure option abandonnée.",
+   "ar": "البحث عن الريع وتكلفة الفرصة البديلة.",
+   "formule": "Espérance = Σ p × gain ; coût d'opportunité = espérance de la meilleure alternative − valeur du choix",
+   "regle": "Une rente qui finance un confort sûr rend le risque relativement cher (Norvège : startups 1,5 % du PIB contre 4,5 %).",
+   "usage_metier": "Décisions de carrière et de projet posées en espérance et en coût d'opportunité.",
+   "outil": "esperance"
+  },
+  {
+   "id": "loi_de_puissance",
+   "matiere": "finance",
+   "pages": "Leçon 1 — LECON_01_RENTE_NORVEGE_ALGERIE.md",
+   "fr": "Loi de puissance : quelques rares succès font presque tous les gains ; le nombre de tentatives décide de la chance d'obtenir le grand gagnant.",
+   "ar": "قانون القوة: عدد المحاولات يحدد فرصة الفائز الكبير.",
+   "formule": "P(au moins un succès) = 1 − (1 − p)^n ; n ≥ ln(1 − cible)/ln(1 − p)",
+   "regle": "Stratégie barbell (R4) : plancher sûr + nombreux petits paris, rien au milieu.",
+   "usage_metier": "Tester les projets numériques petit, vite et en nombre ; garder les dossiers comme revenu plancher.",
+   "outil": "tentatives_pour"
+  },
+  {
+   "id": "taux_implicite",
+   "matiere": "methode",
+   "pages": "Leçon 1 — LECON_01_RENTE_NORVEGE_ALGERIE.md",
+   "fr": "Taux implicite : montant annoncé ÷ base dont il vient, comparé à une référence. Distinguer ressource (dans le sol) et réserve (extraction rentable démontrée).",
+   "ar": "النسبة الضمنية: المبلغ المعلن ÷ قاعدته، مقارنةً بمرجع.",
+   "formule": "taux = montant / base ; verdict par rapport à [ref_min, ref_max]",
+   "regle": "Ne croire un chiffre qu'après son taux implicite (R3). Phosphate : 1,55 Md t prouvées sur 70 annoncées (2,2 %).",
+   "usage_metier": "Contrôle de la valeur en douane : valeur ÷ poids comparé au prix de marché ; contrôle des chiffres d'une étude ou d'une vidéo.",
+   "outil": "controle_coherence"
+  },
+  {
+   "id": "regle_engagement",
+   "matiere": "economie",
+   "pages": "Leçon 1 — LECON_01_RENTE_NORVEGE_ALGERIE.md",
+   "fr": "Règle d'engagement et transparence : se lier les mains à l'avance ; la transparence rend la violation visible et coûteuse.",
+   "ar": "قاعدة الالتزام المسبق والشفافية.",
+   "formule": "",
+   "regle": "Une règle ne vaut que ce que coûte sa violation (plancher du FRR franchi en 2017 ; règle norvégienne tenue).",
+   "usage_metier": "Règles écrites sur l'épargne personnelle (R5) ; la transparence comme produit (R6).",
+   "outil": ""
   }
  ]
 }

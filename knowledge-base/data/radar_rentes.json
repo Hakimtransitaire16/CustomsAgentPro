@@ -1,0 +1,86 @@
+{
+  "_notice": "Radar des rentes du déclarant. Lu par l'Analyse 360° (visite/expertise.py) et par le moteur de recherche. Mis à jour par la veille quotidienne et mensuelle. Chaque chiffre porte sa source et sa date ; ce qui n'est pas confirmé par un texte officiel est marqué « à confirmer ».",
+  "source": "Leçon 1 — La rente qui endort : Norvège × Algérie (knowledge-base/cours/LECON_01_RENTE_NORVEGE_ALGERIE.md)",
+  "maj": "2026-12-05",
+  "regles": [
+    {"id": "R1", "fr": "Mesurer toute richesse en rente perpétuelle réelle, en euros : C = r × V.", "ar": "قِس كل ثروة بريعها الدائم الحقيقي باليورو.", "application": "10 M€ à 3 % réel = 300 000 € par an ; un plan se juge à ce qu'il rapporte sans entamer le capital.", "outil": "retrait_soutenable, capital_necessaire, rendement_reel"},
+    {"id": "R2", "fr": "Classer chaque source de valeur : rente directe, rente indirecte ou compétence.", "ar": "صنّف كل مصدر قيمة: ريع مباشر، ريع غير مباشر، أو كفاءة.", "application": "On construit sur la compétence ; une rente indirecte s'utilise, on ne bâtit pas dessus.", "outil": "rente_economique"},
+    {"id": "R3", "fr": "Contrôler tout chiffre important par son taux implicite avant d'y croire.", "ar": "لا تصدّق رقماً قبل حساب نسبته الضمنية.", "application": "Valeur ÷ poids en douane ; annonce ÷ base dans une vidéo ou une étude.", "outil": "taux_implicite, controle_coherence"},
+    {"id": "R4", "fr": "Stratégie barbell : plancher sûr + nombreux petits paris.", "ar": "استراتيجية الحدّين: أرضية آمنة + رهانات صغيرة كثيرة.", "application": "Dossiers et salaire comme plancher ; produits numériques testés petit, vite et en nombre.", "outil": "proba_au_moins_un, tentatives_pour"},
+    {"id": "R5", "fr": "Se lier les mains par des règles écrites (règle d'engagement).", "ar": "قيّد يديك بقواعد مكتوبة مسبقاً.", "application": "Épargne automatique, capital intouchable, actif à rendement réel positif.", "outil": "duree_epuisement"},
+    {"id": "R6", "fr": "La transparence comme produit.", "ar": "الشفافية كمنتَج.", "application": "Dans un marché de rentes, rendre l'information vérifiable crée une valeur qu'aucun décret ne retire.", "outil": ""},
+    {"id": "R7", "fr": "Le capital humain d'abord.", "ar": "رأس المال البشري أولاً.", "application": "Les études (bac 2028, finance en Europe) sont l'actif que la rente ne peut pas donner.", "outil": "esperance"}
+  ],
+  "rentes": [
+    {
+      "id": "hydrocarbures_dz",
+      "famille": "directe",
+      "nom": "Hydrocarbures (Algérie)",
+      "fait": "Environ 95 % des exportations et près de 60 % du budget en 2016 ; le Fonds de régulation des recettes (FRR), 4 408,5 Mds DA fin 2014, 840 Mds DA fin 2016 après un retrait de 1 232,5 Mds DA en 2016, épuisé en février 2017.",
+      "sources": ["Algérie360, 2016 (poids dans exportations et budget)", "Le360, 10/01/2017 (soldes du FRR)", "Maghreb Emergent, 2017 (épuisement en février 2017)"],
+      "risque": "Prix mondial, épuisement, dépendance du budget et des importations.",
+      "signal_dossier": [],
+      "lecon": "Retrait de 59 % du solde en 2016 contre 2,7 % en Norvège : le capital a été consommé, pas le rendement."
+    },
+    {
+      "id": "phosphate_dz",
+      "famille": "directe",
+      "statut": "en construction",
+      "nom": "Phosphate intégré de Bled El Hadba (Tébessa, Souk Ahras, Annaba)",
+      "fait": "Environ 1,2 milliard de tonnes de ressources (840 Mt de réserves exploitables selon Zawya) ; objectif 10,5 Mt/an de phosphate brut ; contrat Saipem du 12/08/2026 ; démarrage visé au premier trimestre 2027 ; voie ferrée minière de 422 km vers Annaba.",
+      "sources": ["Algérie Eco, 24/09/2026", "Capmad, 18/08/2026", "Zawya, 2026", "TSA (10,5 Mt/an)"],
+      "risque": "Retards, prix des engrais, dépendance d'un partenaire.",
+      "opportunite": "Vague d'importations d'équipements miniers et chimiques par Annaba avant 2027 : régimes économiques, classement des machines, admission temporaire.",
+      "signal_dossier": ["phosphate", "bled el hadba", "oued el kebrit", "saipem", "sonarem", "acide phosphorique", "engrais"]
+    },
+    {
+      "id": "programme_importation",
+      "famille": "indirecte",
+      "nom": "Programme d'importation / visa de quantité",
+      "fait": "La quantité autorisée est limitée : celui qui détient le programme capte l'écart entre le prix du marché et le coût complet.",
+      "risque": "Disparaît ou change par décision administrative.",
+      "signal_dossier": ["champ:programme"]
+    },
+    {
+      "id": "exoneration",
+      "famille": "indirecte",
+      "nom": "Exonération ou régime fiscal privilégié",
+      "fait": "Les droits et la TVA non payés sont une rente pour le bénéficiaire tant que la condition d'exonération tient.",
+      "risque": "Remise en cause au contrôle a posteriori si la condition n'est pas remplie.",
+      "signal_dossier": ["champ:taxes.exonere"]
+    },
+    {
+      "id": "ecart_change",
+      "famille": "indirecte",
+      "nom": "Écart entre change officiel et change parallèle",
+      "fait": "L'accès au change officiel vaut l'écart avec le marché parallèle ; il pousse à la surfacturation ou à la sous-facturation selon le sens de l'opération.",
+      "risque": "Risque de valeur en douane : un prix unitaire anormal se repère par controle_coherence.",
+      "signal_dossier": ["controle:prix_unitaire"]
+    },
+    {
+      "id": "agrement_commissionnaire",
+      "famille": "indirecte",
+      "nom": "Agrément de commissionnaire en douane",
+      "fait": "Selon le déclarant, les nouveaux agréments sont bloqués depuis 2014 (à confirmer par un texte) : les détenteurs d'agrément captent une rente de rareté.",
+      "risque": "Une réouverture des agréments supprimerait la rente du jour au lendemain.",
+      "signal_dossier": []
+    }
+  ],
+  "reference_etrangere": {
+    "norvege_fonds": {
+      "nom": "Government Pension Fund Global (Norvège)",
+      "valeur": "22 683 milliards NOK au 30/06/2026 (NBIM)",
+      "actions": "72,1 % au 30/06/2026 ; 57 % des actions en Amérique du Nord (NBIM)",
+      "regle": "Retrait guidé par le rendement réel attendu : 4 % en 2001, 3 % depuis 2017 (ministère des Finances)",
+      "retrait_2026": "579,4 milliards NOK, soit 2,72 % de la valeur fin 2025 (21 268 milliards NOK)",
+      "part_budget": "Environ 27 % du budget de l'État central financé par le fonds en 2026 (livre blanc 2026) ; 4 % en 2000 et 18 % en 2024 selon la vidéo Finary (Bloomberg)",
+      "lecon": "La règle protège le capital, pas l'effort : startups 1,5 % du PIB contre 4,5 % chez les voisins, résultats PISA en baisse (vidéo Finary)."
+    }
+  },
+  "a_surveiller": [
+    "Démarrage de Bled El Hadba (premier trimestre 2027) et marchés d'équipements associés.",
+    "Toute mesure qui crée, modifie ou supprime un quota, un programme d'importation ou une exonération (loi de finances, décrets).",
+    "Écart entre change officiel et parallèle (seulement de sources publiques citées).",
+    "Part des hydrocarbures dans les exportations et le budget (loi de finances, Banque d'Algérie, ONS)."
+  ]
+}
