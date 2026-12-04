@@ -12,6 +12,7 @@
   python -m visite tarif     3506.99.90.00 [--notes]   # position tarifaire : section, chapitre, position, notes, DD, LF 2026, décisions
   python -m visite tarif     DOSSIER.json [--notes]    # la même fiche pour chaque article + famille du code d'origine
   python -m visite demande   "question, code, désignation ou article"   # moteur unique : toutes les sources à la fois
+  python -m visite gestion   point-mort | elasticite | seuils | gordon …   # outils de gestion et finance (cours)
 
 Sorties dans DOSSIER/sortie/ ; registre dans le dossier parent : ../registre/.
 """
@@ -205,6 +206,9 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] == "tarif":
         return cmd_tarif(argv[1:])
+    if argv and argv[0] == "gestion":
+        from . import gestion
+        return gestion.main(argv[1:])
     if argv and argv[0] == "demande":
         if len(argv) < 2:
             print(__doc__)

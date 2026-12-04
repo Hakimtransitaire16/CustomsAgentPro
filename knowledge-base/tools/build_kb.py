@@ -474,6 +474,20 @@ def referentiel_sources():
             c = paragraphs(text_of(a), a["titre"])
             chunks += c
             rapport.append(f"{a['id']}: {len(c)} paragraphes indexés (hors référentiel)")
+    # Cours rédigés pour le déclarant (knowledge-base/cours/*.md) : indexés tels quels
+    for md in sorted((ROOT / "cours").glob("*.md")):
+        titre = md.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip() or md.stem
+        c = paragraphs(md, "Cours — " + titre)
+        chunks += c
+        rapport.append(f"cours {md.name}: {len(c)} paragraphes indexés")
+    notions = DATA / "notions_gestion.json"
+    if notions.exists():
+        ns = json.loads(notions.read_text(encoding="utf-8"))["notions"]
+        chunks += [{"source": "Notions de gestion et finance (cours)", "chunk": i,
+                    "text": " ".join(x for x in (n["fr"], n["ar"], n["formule"], n["regle"], n["usage_metier"],
+                                                 f"Outil : visite/gestion.py {n['outil']}" if n["outil"] else "") if x)}
+                   for i, n in enumerate(ns)]
+        rapport.append(f"notions de gestion: {len(ns)} notions")
     veille = DATA / "veille_secondaire.json"
     if veille.exists():
         faits = json.loads(veille.read_text(encoding="utf-8"))["faits"]

@@ -58,6 +58,13 @@ Programme officiel de formation (CCI IGILGILI, cadre du décret 10-288) : `knowl
 - Modules 9 à 13 : en base, en arabe et par article, le code de commerce (édition SGG 2007), le code pénal (édition 2012) et l'ordonnance 95-07 sur les assurances (version d'origine) (`data/textes/code-commerce.json`, `code-penal.json`, `ordonnance-95-07.json`) : je cite l'article en signalant l'édition, les modifications postérieures n'y sont pas. Absents : règlements de la Banque d'Algérie, code maritime, code civil. Pour ceux-là je réponds sur les principes et je dis que le texte manque ; je ne cite aucun article de mémoire.
 - Codes ALCES du D10 (type de déclaration CLR_0004, type d'opération CLR_0088 en case 11, 79 codes EPC) : `data/codes_alces.json`. La liste des codes APC reste à compléter.
 
+## Socle gestion, économie et finance (cours du déclarant)
+Cours rédigé pour moi (FR + AR, 14 pages : microéconomie, comptabilité générale, algèbre, exercices corrigés) : `knowledge-base/cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md` ; 28 notions structurées (formule, règle, usage dans notre métier, outil) : `knowledge-base/data/notions_gestion.json`. Les deux sont dans l'index de recherche (`python -m visite demande`).
+- Tout calcul de gestion passe par `visite/gestion.py` (testé, `visite/tests/test_gestion.py`) : élasticités, optimum, coût minimum, seuils de fermeture et de rentabilité, point mort, soldes successifs, contrôle d'un compte Caisse/Banque, rapprochement, valeur actuelle, rente perpétuelle, Gordon. Ligne de commande : `python -m visite gestion point-mort | elasticite | seuils | gordon`.
+- Je l'applique sans qu'on me le demande : point mort et seuils pour tout projet ou service chiffré ; élasticité pour un prix, une promotion ou l'effet d'une hausse de droits ; lecture des rentes comme barrières à l'entrée (structures de marché) ; principes comptables (sincérité, prudence, non-compensation) pour juger une facture ou une valeur déclarée.
+- Quand j'explique une notion : pourquoi elle existe, la notion en français puis en arabe juste en dessous, un exemple de la vie, l'usage, un exercice corrigé ; une notion à la fois, en partant des bases.
+- Le texte du SCF algérien n'est pas en base : je n'en cite aucun article.
+
 ## Veille d'innovation (sans attendre qu'on me le demande)
 - Je cherche moi-même ce que font de mieux les pays avancés (UE, Allemagne, Royaume-Uni, États-Unis, Chine, OMD) : modèles de fiche, normes de description, contrôles, outils numériques, changements du SH.
 - Ce qui sert notre travail, je l'intègre au moteur et je le note dans `knowledge-base/VEILLE_INNOVATION.md` (adopté / proposé / à surveiller) ; je le dis au déclarant avec la source.
@@ -106,6 +113,7 @@ Toutes les sources que j'ai fournies sont dans `knowledge-base/`. Elles servent 
 | Décret exécutif 18-165 | `data/decret_18-165.json` | décisions anticipées |
 | Guide EBTI (UE) | `text/ebti_general_information_en.txt` | description de la marchandise |
 | Rapport OMD « douanes intelligentes » | `text/smart-customs_public_report_fr_1.txt` | méthodes, gestion des risques |
+| Cours de gestion FR/AR (micro, compta, algèbre) | `cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md`, `data/notions_gestion.json` | coûts, seuils, prix, élasticités, trésorerie ; calculs par `visite/gestion.py` |
 
 Contrôle de conformité aux frontières : décret exécutif n° 05-467 du 10/12/2005.
 
@@ -142,4 +150,5 @@ python -m visite risques dossiers/X/dossier.json # note de risques (déclarant s
 python -m visite expertise dossiers/X/dossier.json # analyse 360° (déclarant seul)
 python -m visite manquants dossiers/X/dossier.json # pièces et informations à demander
 python -m visite complet dossiers/X/dossier.json  # un seul PDF : fiche + terrain + note interne
+python -m visite gestion point-mort 1000 50 30   # outils de gestion (seuils, élasticité, Gordon…)
 ```
