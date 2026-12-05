@@ -136,3 +136,20 @@ class TestTexteArabe(unittest.TestCase):
         self.assertEqual(ligne, "⁦579,4 ÷ 21 268 = 2,72%⁩")
         self.assertNotIn("21 268", ligne)
         self.assertEqual(t.corriger_milliers("1 030 000 - 30 000"), "1 030 000 - 30 000")
+
+
+class TestObjectif(unittest.TestCase):
+    """Objectif du 05/12/2026 : une vache de 100 milliards de dollars (knowledge-base/OBJECTIF.md)."""
+
+    def test_lait_de_la_vache(self):
+        self.assertAlmostEqual(g.retrait_soutenable(100e9, 0.03), 3e9)
+
+    def test_annees(self):
+        self.assertAlmostEqual(g.annees_pour(1e6, 1e11, 0.20), 63.1, places=1)
+        self.assertAlmostEqual(g.annees_pour(1e6, 1e11, 0.40), 34.2, places=1)
+        with self.assertRaises(ValueError):
+            g.annees_pour(1e6, 1e5, 0.2)
+
+    def test_valeur(self):
+        self.assertEqual(g.valeur_entreprise(5e9, 20), 100e9)
+        self.assertEqual(g.benefice_necessaire(100e9, 20), 5e9)

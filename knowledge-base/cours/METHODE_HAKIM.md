@@ -23,7 +23,7 @@ Ce qu'il a demandé, mot pour mot : « فهمني بالتحقيق المفصل�
 | 3 | منين جات؟ | Son origine : bon sens, puis dérivation pas à pas (au moins deux chemins qui donnent la même formule), puis le cas historique | H |
 | 4 | كيفاش نحسبوها؟ | Calcul pas à pas, tableaux année par année, les cas limites (moins / égal / plus) ; pause 1 | K |
 | 5 | علاش هنا؟ | Les endroits où elle s'applique, chacun avec son calcul (pays, entreprise, lui) | K |
-| 6 | علاش نطبقوها هنا؟ | Pourquoi dans sa vie, son métier, son objectif (10 M€ en rente perpétuelle réelle) | K |
+| 6 | علاش نطبقوها هنا؟ | Pourquoi dans sa vie, son métier, son objectif (la vache de 100 Md$, `OBJECTIF.md`) | K |
 | 7 | علاش النتيجة لازم تكون هكا؟ | Le « pourquoi ce chiffre et pas un autre », le piège, l'approximation comparée au calcul exact ; pause 2 | I |
 | 8 | كيفاش تأكدت بلي صحيحة؟ | Au moins trois vérifications indépendantes (tableau, calcul inverse, fait officiel, moteur + test) et l'erreur qu'elles ont attrapée s'il y en a eu une | M |
 
@@ -63,7 +63,7 @@ Outil : `visite/texte_ar.py` (`nombre`, `calcul`, `corriger_milliers`), testé d
 
 - Au métier de déclarant (classement, valeur, origine, régimes, délais, risques).
 - Aux rentes directes et indirectes (`data/radar_rentes.json`, règles R1 à R7).
-- À l'objectif : plus de 10 M€, mesurés en rente perpétuelle réelle en euros (R1).
+- À l'objectif : la vache de 100 Md$ (apprendre → produire → investir), mesurée en rente perpétuelle réelle en monnaie forte (R1, `../OBJECTIF.md`).
 - Aux études en Europe (finance) et aux projets.
 
 ## 6. Leçons et séances

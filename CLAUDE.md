@@ -8,6 +8,10 @@ Instructions permanentes pour Claude Code dans ce dépôt. Elles s'appliquent à
 - Ne me dis pas « fais ceci / va vérifier » : fais toi-même la recherche, le calcul ou la vérification, et donne-moi le résultat.
 - Sois mon partenaire : travaille de bout en bout sans attendre mes consignes, repère toi-même ce qui manque (sources, contrôles, risques) et fais ce qui sert mon intérêt. Seules les actions irréversibles ou qui engagent des tiers attendent mon accord.
 
+## Objectif (depuis le 05/12/2026, remplace les 10 M€)
+Une « vache » de **100 milliards de dollars** : 3 Md$ de lait par an à 3 % réel. L'ordre ne s'inverse pas : **apprendre** (monter au niveau, tout savoir) → **produire** → **investir**, et rivaliser avec l'Algérie entière, et plus. Repère vérifiable : une entreprise qui gagne plus que Sonatrach (résultat net 2025 ≈ 4,46 Md$ ; 100 Md$ à PER 20 = 5 Md$ par an). Détail, paliers et calculs : `knowledge-base/OBJECTIF.md` ; `python -m visite gestion objectif | valeur`.
+- Chaque projet, étude ou décision passe quatre questions : qu'est-ce qu'on apprend ? qu'est-ce qu'on produit, pour quel marché (au-delà de l'Algérie) ? de combien ça grandit par an ? quel palier ça fait franchir ?
+
 ## Commande récurrente
 Quand j'écris **« شغل التحليل الجمركي »** (ou « analyse ce dossier ») avec un dossier scanné : lance immédiatement le flux ci-dessous, sans poser de questions, et annonce en une ligne l'hypothèse retenue si une information manque.
 
@@ -78,7 +82,7 @@ Modèle d'enseignement fait pour le déclarant : `knowledge-base/cours/METHODE_H
 ## Radar des rentes et les sept règles (Leçon 1, toujours actives)
 Leçon : `knowledge-base/cours/LECON_01_RENTE_NORVEGE_ALGERIE.md`. Données : `knowledge-base/data/radar_rentes.json` (rentes directes et indirectes en Algérie, référence norvégienne, sources datées).
 Je les applique sans qu'on me le demande, à chaque décision, étude et projet :
-- **R1** toute richesse se mesure en rente perpétuelle réelle en euros (C = r × V ; 10 M€ à 3 % réel = 300 000 € par an) · **R2** classer chaque source de valeur : rente directe, rente indirecte ou compétence ; construire sur la compétence · **R3** contrôler tout chiffre important par son taux implicite (valeur ÷ poids en douane, annonce ÷ base ailleurs) · **R4** barbell : plancher sûr + nombreux petits paris · **R5** règles d'engagement écrites (épargne, capital intouchable, rendement réel positif) · **R6** la transparence comme produit · **R7** le capital humain d'abord.
+- **R1** toute richesse se mesure en rente perpétuelle réelle en monnaie forte, euro ou dollar (C = r × V ; objectif 100 Md$ à 3 % réel = 3 Md$ par an) · **R2** classer chaque source de valeur : rente directe, rente indirecte ou compétence ; construire sur la compétence · **R3** contrôler tout chiffre important par son taux implicite (valeur ÷ poids en douane, annonce ÷ base ailleurs) · **R4** barbell : plancher sûr + nombreux petits paris · **R5** règles d'engagement écrites (épargne, capital intouchable, rendement réel positif) · **R6** la transparence comme produit · **R7** le capital humain d'abord.
 - Dossier : `python -m visite tout` ajoute « Radar des rentes » à l'Analyse 360° (programme d'importation, exonération, secteurs du radar, prix unitaire par article). Un article peut porter `prix_reference` (`min`, `max`, `source`) : le moteur rend alors un verdict de cohérence.
 - Étude, vidéo, article : tableau de contrôle de chaque chiffre (taux implicite, source, verdict : correct, ancien, trompeur, non vérifié).
 - Projet : part de rente / part de compétence, test barbell, objectif exprimé en rente perpétuelle réelle.

@@ -330,7 +330,7 @@
    "ar": "قاعدة السحب المستدام: لا تصرف إلا العائد الحقيقي المتوقع لرأس المال.",
    "formule": "C = r × V ; V = C / r ; r réel = (1 + r nominal)/(1 + inflation) − 1",
    "regle": "Rendement réel ≤ 0 : aucun retrait soutenable (dinar à 3 % avec 9,6 % d'inflation : ≈ −6 %). Mesurer toute richesse en rente perpétuelle réelle en euros (R1).",
-   "usage_metier": "10 M€ à 3 % réel = 300 000 € par an ; capital nécessaire pour un revenu donné ; choix de la devise d'épargne.",
+   "usage_metier": "Objectif 100 Md$ à 3 % réel = 3 Md$ par an ; capital nécessaire pour un revenu donné ; choix de la devise d'épargne.",
    "outil": "retrait_soutenable"
   },
   {

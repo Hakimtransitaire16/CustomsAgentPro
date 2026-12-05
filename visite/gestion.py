@@ -18,6 +18,9 @@ Usage en ligne de commande :
   python -m visite gestion succes      P N                        # 0.01 100
   python -m visite gestion rente       PRIX COUT MARGE [QUANTITE]
   python -m visite gestion tcr         E PRIX_ETRANGERS PRIX_INTERIEURS
+  Objectif (knowledge-base/OBJECTIF.md) :
+  python -m visite gestion objectif    DEPART CIBLE CROISSANCE    # 1e6 1e11 0.4 → 34,2 ans
+  python -m visite gestion valeur      BENEFICE_ANNUEL MULTIPLE   # 5e9 20 → 100 Md
 """
 from __future__ import annotations
 
@@ -235,6 +238,25 @@ def controle_coherence(montant: float, base: float, ref_min: float, ref_max: flo
     return dict(taux=t, verdict="cohérent", ecart=1.0)
 
 
+# ------------------------------------------------------------------ objectif (knowledge-base/OBJECTIF.md)
+def annees_pour(depart: float, cible: float, croissance: float) -> float:
+    """Années pour passer de « depart » à « cible » à croissance annuelle constante : ln(cible/depart) / ln(1+g).
+    Exemple : 1 M$ → 100 Md$ (× 100 000) à 20 % par an = 63,1 ans ; à 40 % = 34,2 ans."""
+    if depart <= 0 or cible <= depart or croissance <= 0:
+        raise ValueError("départ > 0, cible > départ et croissance > 0 exigés")
+    return math.log(cible / depart) / math.log(1 + croissance)
+
+
+def valeur_entreprise(benefice_annuel: float, multiple: float = 20.0) -> float:
+    """Valeur d'une entreprise ≈ bénéfice net annuel × multiple (PER). 5 Md$ × 20 = 100 Md$."""
+    return benefice_annuel * multiple
+
+
+def benefice_necessaire(valeur: float, multiple: float = 20.0) -> float:
+    """Bénéfice net annuel qu'une entreprise doit dégager pour valoir « valeur » à ce multiple."""
+    return valeur / multiple
+
+
 # ------------------------------------------------------------------ ligne de commande
 def main(argv: list[str]) -> int:
     if not argv:
@@ -274,6 +296,10 @@ def main(argv: list[str]) -> int:
         print(f"Rente : {rente_economique(*n):,.2f}")
     elif op == "tcr":
         print(f"Taux de change réel : {taux_change_reel(*n):.4f}")
+    elif op == "objectif":
+        print(f"Années nécessaires : {annees_pour(*n):,.1f} (× {n[1] / n[0]:,.0f} à {n[2]:.0%} par an)")
+    elif op == "valeur":
+        print(f"Valeur de l'entreprise : {valeur_entreprise(*n):,.0f}")
     else:
         print(__doc__)
         return 1

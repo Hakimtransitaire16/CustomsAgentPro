@@ -58,7 +58,7 @@ Formules : V = C ÷ r · C = r × V · r réel = (1 + r nominal) ÷ (1 + inflati
 
 **K — Konkret.**
 - Norvège, budget 2026 : 579,4 ÷ 21 268 = **2,72 %** du fonds, sous le plafond de 3 % (638 milliards NOK).
-- Objectif 10 M€ × 3 % = **300 000 € par an**, soit 25 000 € par mois, pour toujours.
+- Objectif (depuis le 05/12/2026) : 100 Md$ × 3 % = **3 Md$ par an**, soit 250 M$ par mois, pour toujours (`../OBJECTIF.md`). L'ancien objectif de 10 M€ (300 000 € par an) n'est plus qu'un palier.
 
 **I — Intelligence.** Le mot clé est *réel*. Dépôt en dinars à 3 % avec une inflation de 9,6 % (ONS, septembre 2026) : 3 − 9,6 = −6,6 % en approximation, **−6,0 % en calcul exact** : le capital fond d'environ 6 % par an. C'est la raison économique de passer du dinar à l'euro.
 الكلمة المفتاح هي «حقيقي»: إيداع بالدينار بفائدة 3% مع تضخم 9,6% يعطي عائداً حقيقياً سالباً بنحو 6%.
@@ -203,7 +203,7 @@ Schéma (doc en ligne) : Rente des hydrocarbures → Norvège : fonds placé à 
 
 | N° | Règle | Notion | Application |
 | --- | --- | --- | --- |
-| R1 | Mesurer toute richesse en rente perpétuelle réelle, en euros | 2 | 10 M€ = 300 000 € par an à 3 % réel |
+| R1 | Mesurer toute richesse en rente perpétuelle réelle, en euros | 2 | 100 Md$ = 3 Md$ par an à 3 % réel |
 | R2 | Classer chaque source de valeur : rente directe, indirecte ou compétence | 1, 4 | Construire sur la compétence |
 | R3 | Contrôler tout chiffre important par son taux implicite | 6 | Valeur ÷ poids ; annonce ÷ base |
 | R4 | Stratégie barbell | 5 | Plancher sûr + nombreux petits paris |
