@@ -6,9 +6,27 @@ Ses mots : « الهدف ولا بقرة تع 100 مليار دولار. اله�
 
 ## 1. L'ordre (il ne s'inverse pas)
 
-1. **Apprendre** : monter au niveau, tout savoir (R7, le capital humain d'abord).
+1. **Apprendre** : monter au niveau, tout savoir (R7, le capital humain d'abord). Précisé le 05/12/2026 : études en Europe dans les spécialités fortes (finance, comptabilité, comptabilité financière, économie, économie financière), jusqu'à maîtriser l'argent, l'investissement, les règles du jeu, les entreprises et le comportement du consommateur ; devenir « شيكور » de ces matières et être indispensable en Algérie, dans le monde ou dans le monde de la finance. Ses mots : « خبرتي في الديوانة محدودة وما تفيدش » : la douane n'est plus la base (voir § 1 bis).
 2. **Produire** : créer de la valeur que des clients paient, sur un marché qui dépasse l'Algérie (R2 : compétence, pas rente).
 3. **Investir** : placer le capital produit, en monnaie forte, au rendement réel positif (R1, R5).
+
+## 1 bis. Apprendre : les sept matières, dans l'ordre
+
+| # | Matière | Pourquoi elle vient à cette place |
+| --- | --- | --- |
+| 1 | Comptabilité financière (IFRS) | la langue des entreprises : sans elle, aucune entreprise ne se lit |
+| 2 | Économie (micro, macro) | les règles des marchés et des pays |
+| 3 | Finance d'entreprise et évaluation | la vache de 100 Md$ est une valeur d'entreprise : savoir la calculer |
+| 4 | Marchés et investissement | où l'on place le capital produit (étape 3 de l'ordre) |
+| 5 | Économie financière et monétaire | taux, banques centrales, change (dinar, euro, dollar) |
+| 6 | Théorie des jeux, économie comportementale, marketing | « عالم الألعاب » : les règles du jeu entre concurrents et la façon dont le consommateur décide ; gagner en comprenant avant les autres |
+| 7 | Mathématiques, statistiques, Python | l'outil commun des six autres |
+
+Cadre européen : licence BWL ou VWL (gestion ou économie) avec majeure finance et comptabilité, puis master en finance ou en économie ; la certification CFA en parallèle. Les titres réglementés (Steuerberater, Wirtschaftsprüfer) restent un plancher sûr (R4), pas le moteur de l'objectif : l'ordre des études enregistré le 30/11/2026 (fiscalité d'abord) est à reconfirmer par le déclarant.
+
+Les séances de la Méthode HAKIM suivent cet ordre ; chaque matière apprise devient un outil du moteur (`visite/gestion.py`).
+
+**La douane : une carte, plus un métier.** L'expérience du déclarant ne sert plus de carrière, mais elle reste une carte du marché : ce que l'Algérie importe, de qui, à quel prix et en quelle quantité. C'est l'information dont un producteur a besoin pour choisir quoi produire (étape 2).
 
 ## 2. La mesure (R1)
 
@@ -51,7 +69,7 @@ L'investissement seul ne suffit pas sur une vie. Seule une production qui grandi
 
 | Palier | Nature | Ce qui fait passer au suivant |
 | --- | --- | --- |
-| 1 M$ | Compétence vendue (expertise douane, données, analyse) | un produit qui se vend sans sa présence |
+| 1 M$ | Compétence vendue (finance, comptabilité, économie, données ; la douane comme carte du marché) | un produit qui se vend sans sa présence |
 | 10 M$ | Premier produit | des clients hors d'Algérie, en devises |
 | 100 M$ | Entreprise qui grandit | une équipe et un système qui grandit sans lui |
 | 1 Md$ | Plateforme ou plusieurs entreprises | capital et allocation |
