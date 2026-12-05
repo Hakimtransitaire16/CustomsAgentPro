@@ -20,6 +20,7 @@ Référence complète : `knowledge-base/cours/METHODE_HAKIM.md`. Modèle abouti 
    واش هي؟ · علاش كاينة؟ · منين جات؟ (dérivation pas à pas, deux chemins) · كيفاش نحسبوها؟ (tableaux, trois cas, pause 1) · علاش هنا؟ · علاش نطبقوها هنا؟ · علاش النتيجة لازم تكون هكا؟ (piège, approximation contre exact, pause 2) · كيفاش تأكدت بلي صحيحة؟ (au moins trois vérifications, moteur + test).
 3. كيفاش ما تنساش : question-réflexe, deux phrases-formules, astuce de tête, révision J+1 / J+3 / J+7, lien avec ses propres chiffres.
 4. القاعدة التطبيقية en trois étapes, exercice final (solution cachée + commande du moteur), examen de trois questions (réponses cachées), annonce de la séance suivante.
+- Nombres et calculs (règle 2 bis de `METHODE_HAKIM.md`) : milliers en espace fine insécable U+202F ; chaque calcul seul sur sa ligne, encadré par U+2066 … U+2069 ; nombre négatif ou sigle latin dans une phrase encadré de même ; aucun paragraphe ne commence par une lettre latine ; tableaux de trois colonnes au plus. Outil : `visite/texte_ar.py`.
 - Phrases courtes, pas de mur de texte, pas d'emoji. Une séance par réponse ; la suivante seulement quand il dit qu'il est prêt.
 
 ## 3. Mettre en pratique (obligatoire)

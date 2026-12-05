@@ -118,3 +118,21 @@ class TestLecon1Rente(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTexteArabe(unittest.TestCase):
+    """Cas réel du 05/12/2026 : 21 268 lu « 268 21 » dans la Séance 1."""
+
+    def test_nombre(self):
+        from visite import texte_ar as t
+        self.assertEqual(t.nombre(21268), "21 268")
+        self.assertEqual(t.nombre(1000000), "1 000 000")
+        self.assertEqual(t.nombre(579.4, 1), "579,4")
+        self.assertEqual(t.nombre(-0.0602 * 100, 2), "⁦−6,02⁩")
+
+    def test_calcul(self):
+        from visite import texte_ar as t
+        ligne = t.calcul("579,4 ÷ 21 268 = 2,72%")
+        self.assertEqual(ligne, "⁦579,4 ÷ 21 268 = 2,72%⁩")
+        self.assertNotIn("21 268", ligne)
+        self.assertEqual(t.corriger_milliers("1 030 000 - 30 000"), "1 030 000 - 30 000")

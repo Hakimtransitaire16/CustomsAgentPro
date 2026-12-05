@@ -29,6 +29,21 @@ Ce qu'il a demandé, mot pour mot : « فهمني بالتحقيق المفصل�
 
 Les questions 5 et 6 peuvent partager une section quand la réponse est la même.
 
+## 2 bis. Écrire les nombres dans un texte arabe (règle du 05/12/2026)
+
+Constat du déclarant sur la Séance 1 : « 21 268 » s'affichait « 268 21 » (lu 26 821) et les calculs s'affichaient à l'envers. Cause : l'espace normale coupe le nombre, et le texte de droite à gauche range les morceaux à l'envers. Vérifié dans un navigateur : l'espace normale reproduit l'erreur, la règle ci-dessous la supprime.
+
+| Règle | Comment |
+| --- | --- |
+| Milliers | Espace fine insécable U+202F, jamais l'espace normale : le nombre reste un bloc, le 1 à gauche, jamais coupé en fin de ligne |
+| Calcul | Seul sur sa ligne, sous la phrase arabe, encadré par LRI U+2066 et PDI U+2069 : il se lit de gauche à droite |
+| Nombre négatif, sigle ou mot latin dans une phrase | Encadré de même (ex. −6,02 %, NBIM, R1) |
+| Paragraphe | Ne commence jamais par une lettre latine ou un chiffre isolé |
+| Ligne de calcul | Courte (une ligne de téléphone) ; un long calcul se coupe en étapes |
+| Tableau | Trois colonnes au plus sur téléphone |
+
+Outil : `visite/texte_ar.py` (`nombre`, `calcul`, `corriger_milliers`), testé dans `visite/tests/test_gestion.py`.
+
 ## 3. Ce qui ferme chaque séance
 
 1. **كيفاش ما تنساش** : la question-réflexe (ex. « هذا حليب ولا بقرة؟ »), deux phrases-formules au maximum, une astuce de calcul de tête (ex. ×33), le plan de révision espacée (J+1, J+3, J+7, cinq minutes chacune), un lien avec sa vie à calculer lui-même.

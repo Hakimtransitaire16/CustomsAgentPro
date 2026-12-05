@@ -173,7 +173,7 @@ Usage : `taux_implicite`, `controle_coherence` ; l'Analyse 360° calcule le prix
 - *Règle d'engagement* : règle imposée aujourd'hui contre les tentations de demain. / قاعدة الالتزام المسبق.
 - *Transparence* : information publique et vérifiable ; elle réduit l'asymétrie d'information, terrain naturel de la rente. / الشفافية.
 
-**K — Konkret.** Norvège : règle écrite, consensus, publication des placements et des listes d'impôts ; retrait de 2,7 %. Algérie : plancher légal du FRR de 740 Mds DA franchi grâce à la loi de finances 2017 ; retrait de 59 % du solde en 2016 ; fonds épuisé en février 2017.
+**K — Konkret.** Norvège : règle écrite, consensus, publication des placements et des listes d'impôts ; retrait de 2,7 %. Algérie : plancher légal du FRR de 740 Mds DA franchi grâce à la loi de finances 2017 ; retrait de 59,5 % du solde en 2016 ; fonds épuisé en février 2017.
 
 **I — Intelligence.** Une règle ne vaut que ce que coûte sa violation. La transparence est le mât ; la règle n'est que la corde.
 القاعدة لا تساوي إلا ثمن خرقها. الشفافية هي الصاري، والقاعدة مجرد حبل.
@@ -189,11 +189,11 @@ Usage : `taux_implicite`, `controle_coherence` ; l'Analyse 360° calcule le prix
 
 La même rente a donné deux résultats opposés parce que les institutions étaient opposées. Même protégée, la rente endort ceux qui en vivent.
 
-Schéma (doc en ligne) : Rente des hydrocarbures → Norvège : fonds placé à l'étranger → retrait plafonné à 3 % → capital préservé (22 683 Mds NOK) → risque : le confort (startups 1,5 % du PIB, PISA en baisse) · Algérie : FRR en dinars au Trésor → retraits pour le déficit (59 % en 2016) → fonds épuisé en février 2017 → risque : la dépendance (~95 % des exportations) · Leçon : une rente ne dure que protégée par une règle et la transparence.
+Schéma (doc en ligne) : Rente des hydrocarbures → Norvège : fonds placé à l'étranger → retrait plafonné à 3 % → capital préservé (22 683 Mds NOK) → risque : le confort (startups 1,5 % du PIB, PISA en baisse) · Algérie : FRR en dinars au Trésor → retraits pour le déficit (59,5 % en 2016) → fonds épuisé en février 2017 → risque : la dépendance (~95 % des exportations) · Leçon : une rente ne dure que protégée par une règle et la transparence.
 
 | Notion | Norvège | Algérie |
 | --- | --- | --- |
-| Rente perpétuelle (2) | Retrait 2,7 % du fonds | Retrait 59 % du solde en 2016 |
+| Rente perpétuelle (2) | Retrait 2,7 % du fonds | Retrait 59,5 % du solde en 2016 |
 | Maladie hollandaise (3) | Évitée : argent placé à l'étranger | Présente : importations financées par la rente |
 | Incitations (4) | Confort, peu de startups | Recherche de rente réglementaire (quotas, agréments, change) |
 | Loi de puissance (5) | Trop peu de tentatives | Très peu de tentatives financées |
