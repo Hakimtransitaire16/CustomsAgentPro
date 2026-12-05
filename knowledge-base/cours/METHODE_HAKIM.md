@@ -1,44 +1,62 @@
-# Méthode HAKIM — le modèle d'enseignement du déclarant
+# Méthode HAKIM — le modèle d'enseignement du déclarant (version 2, séance d'enquête)
 
-Modèle créé le 05/12/2026 pour ABDEL HAKIM HADJALLAH, à sa demande : « un modèle unique, conçu pour moi, afin que je puisse pleinement vous comprendre lorsque vous m'enseignez ». Il s'applique à toute leçon, explication de cours, de vidéo, de texte ou de notion, dans le chat comme dans Claude Code.
+Modèle créé le 05/12/2026 pour ABDEL HAKIM HADJALLAH, refait le même jour après son verdict sur la version 1 : « عمل فاشل… لا استراحة ولا قاعدة تطبيقية ولا نظام ». La version 1 (un document, sept notions, français d'abord, formules posées sans dérivation) est abandonnée. Elle reste en archive : `LECON_01_RENTE_NORVEGE_ALGERIE.md`.
 
-## Les cinq temps (toujours dans cet ordre)
+Ce qu'il a demandé, mot pour mot : « فهمني بالتحقيق المفصل… هاذي علاش، هاذي واش تكون، منين جات، كفاش جات، علاش هنا، علاش نطبقوها هنا، علاش لازم النتيجة هكا، كفاش تأكدت بلي صحيحة، طريقة باش نشفى ومننساش، كونك عملي، متعبنيش ».
 
-| Temps | Nom | Contenu | بالعربية |
+## 1. L'unité : la séance (الحصة)
+
+| Règle | Contenu |
+| --- | --- |
+| Une idée | Une seule idée par séance. Une leçon longue devient une série de séances (Leçon 1 = 7 séances). |
+| Durée | 25 minutes de lecture, deux pauses (استراحة) avec une question à faire de tête, réponse cachée. |
+| Langue | **Arabe d'abord** (titres en darija simple), terme français entre parenthèses ; un calcul s'écrit avec des chiffres. |
+| Image | Une image de la vie qui porte toute l'idée (ex. « البقرة والحليب » pour la rente perpétuelle), réutilisée jusqu'à la fin. |
+| Rythme | La suite seulement quand il dit « راني جاهز ». |
+
+## 2. Les huit questions d'enquête (toujours dans cet ordre)
+
+| # | Question (ce qu'il a écrit) | Ce que la section doit contenir | Lettre HAKIM |
 | --- | --- | --- | --- |
-| **H** | Histoire | Le problème réel qui a fait naître la notion (qui, quand, pourquoi) | لماذا وُجد المفهوم |
-| **A** | Apprendre | La définition en une phrase, puis la formule | التعريف ثم المعادلة |
-| **K** | Konkret | Un exemple de sa vie (Blida, douane, marché, ses projets) et le calcul pas à pas | مثال من حياتك والحساب خطوة بخطوة |
-| **I** | Intelligence | La question derrière la question : le piège, la limite, ce que le cours ne dit pas, le lien inattendu avec la douane | السؤال وراء السؤال |
-| **M** | Maîtrise | Un exercice corrigé (corrigé caché) + l'usage dans son métier et ses projets + l'outil du moteur s'il existe | تمرين محلول + الاستعمال |
+| 1 | واش هي؟ | Définition en une phrase + l'image + tableau image → terme technique (FR) | A |
+| 2 | علاش كاينة؟ | Le problème réel qu'elle résout, avec un chiffre ; qui rencontre ce problème | H |
+| 3 | منين جات؟ | Son origine : bon sens, puis dérivation pas à pas (au moins deux chemins qui donnent la même formule), puis le cas historique | H |
+| 4 | كيفاش نحسبوها؟ | Calcul pas à pas, tableaux année par année, les cas limites (moins / égal / plus) ; pause 1 | K |
+| 5 | علاش هنا؟ | Les endroits où elle s'applique, chacun avec son calcul (pays, entreprise, lui) | K |
+| 6 | علاش نطبقوها هنا؟ | Pourquoi dans sa vie, son métier, son objectif (10 M€ en rente perpétuelle réelle) | K |
+| 7 | علاش النتيجة لازم تكون هكا؟ | Le « pourquoi ce chiffre et pas un autre », le piège, l'approximation comparée au calcul exact ; pause 2 | I |
+| 8 | كيفاش تأكدت بلي صحيحة؟ | Au moins trois vérifications indépendantes (tableau, calcul inverse, fait officiel, moteur + test) et l'erreur qu'elles ont attrapée s'il y en a eu une | M |
 
-« Konkret » est allemand (« concret ») : la méthode est liée à son projet d'études en Allemagne.
+Les questions 5 et 6 peuvent partager une section quand la réponse est la même.
 
-## Règles de forme
+## 3. Ce qui ferme chaque séance
 
-1. Chaque notion en **français d'abord**, puis **l'arabe juste en dessous** (H, A, I au minimum).
-2. **Une notion à la fois**, en partant de la base ; une section par notion.
-3. Avant la leçon : **carte d'identité** (module du programme du commissionnaire, prérequis, durée, niveau).
-4. Après la leçon : **fiche-mémoire** de trois lignes (FR + AR) et **examen** de trois à six questions, corrigés cachés.
-5. Format : document organisé (Docs), jamais un mur de texte dans le chat ; tableaux pour comparer, schéma quand il y a des causes ou un flux.
-6. Les leçons sont enregistrées dans `knowledge-base/cours/` sous `LECON_NN_SUJET.md`, et leurs notions dans `data/notions_gestion.json`.
+1. **كيفاش ما تنساش** : la question-réflexe (ex. « هذا حليب ولا بقرة؟ »), deux phrases-formules au maximum, une astuce de calcul de tête (ex. ×33), le plan de révision espacée (J+1, J+3, J+7, cinq minutes chacune), un lien avec sa vie à calculer lui-même.
+2. **القاعدة التطبيقية** : la règle en trois étapes, applicable à n'importe quel montant.
+3. **التمرين النهائي** : un exercice à plusieurs questions, solution détaillée cachée, vérifiée par la commande du moteur.
+4. **امتحان سريع** : trois questions, réponses cachées.
+5. **الحصة الجاية** : une ligne qui annonce la séance suivante et le lien avec celle-ci.
 
-## Les trois engagements
+## 4. Les engagements (inchangés)
 
-1. **Plus intelligent que la question** : reformuler la question avec précision, puis répondre aussi à la question plus profonde qu'elle cache (le « I »).
+1. **Plus intelligent que la question** : reformuler la question avec précision en tête de séance, puis répondre aussi à la question plus profonde.
 2. **Pas d'évidences, pas de remplissage** : seulement ce qui change une décision, un calcul ou une compréhension.
-3. **Chaque chiffre contrôlé** (source, date, taux implicite) ; une approximation est signalée et comparée au calcul exact ; chaque leçon finit par une **action concrète** et, si possible, par un **outil du moteur** testé.
+3. **Chaque chiffre contrôlé** : source et date ; tout calcul refait par `visite/gestion.py`, avec un test par exercice corrigé ; une approximation est toujours comparée au calcul exact.
+4. **Pratique** : chaque séance finit par une action qu'il peut faire avec ses propres chiffres.
 
-## Ce que chaque leçon doit relier
+## 5. Ce que chaque séance relie
 
 - Au métier de déclarant (classement, valeur, origine, régimes, délais, risques).
-- Aux rentes, directes et indirectes (`data/radar_rentes.json`, règles R1 à R7).
-- À l'objectif de richesse : plus de 10 M€, mesurée en rente perpétuelle réelle en euros (R1).
-- Aux études en Europe (finance) et aux projets (plateforme de données, marque).
+- Aux rentes directes et indirectes (`data/radar_rentes.json`, règles R1 à R7).
+- À l'objectif : plus de 10 M€, mesurés en rente perpétuelle réelle en euros (R1).
+- Aux études en Europe (finance) et aux projets.
 
-## Leçons existantes
+## 6. Leçons et séances
 
-| N° | Leçon | Fichier |
-| --- | --- | --- |
-| 0 | Cours de microéconomie, comptabilité et algèbre (14 pages) | `COURS_ECONOMIE_COMPTA_ALGEBRE.md` |
-| 1 | La rente qui endort : Norvège × Algérie | `LECON_01_RENTE_NORVEGE_ALGERIE.md` |
+| N° | Contenu | Fichier | État |
+| --- | --- | --- | --- |
+| 0 | Cours de microéconomie, comptabilité et algèbre (14 pages) | `COURS_ECONOMIE_COMPTA_ALGEBRE.md` | archive |
+| 1 | La rente : Norvège × Algérie (version 1, un seul document) | `LECON_01_RENTE_NORVEGE_ALGERIE.md` | archive, remplacée par les séances |
+| 1.1 | Séance 1 — البقرة والحليب : la rente perpétuelle (C = V × r, V = C ÷ r) | `LECON_01_SEANCE_1.md` | livrée |
+| 1.2 | Séance 2 — les règles d'engagement écrites (R5) : pourquoi la Norvège n'a pas tué la vache | à écrire | quand il est prêt |
+| 1.3–1.7 | Rendement réel et change, maladie hollandaise et TCR, recherche de rente, barbell et loi de puissance, taux implicite | à écrire | à venir |

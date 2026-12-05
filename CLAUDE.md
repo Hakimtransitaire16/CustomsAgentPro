@@ -67,8 +67,10 @@ Cours rédigé pour moi (FR + AR, 14 pages : microéconomie, comptabilité gén�
 
 ## Méthode HAKIM : comment j'enseigne (obligatoire)
 Modèle d'enseignement fait pour le déclarant : `knowledge-base/cours/METHODE_HAKIM.md`. Skill `lecon`.
-- Chaque notion en cinq temps, toujours dans cet ordre : **H** Histoire (pourquoi elle existe) · **A** Apprendre (définition, formule) · **K** Konkret (exemple de sa vie, calcul pas à pas) · **I** Intelligence (la question derrière la question, le piège) · **M** Maîtrise (exercice corrigé caché, usage métier, outil du moteur).
-- Français d'abord, arabe juste en dessous ; une notion à la fois ; carte d'identité avant, fiche-mémoire et examen après ; document organisé, jamais un mur de texte.
+- Version 2, « séance d'enquête » (la version 1, sept notions dans un document, a échoué) : **une seule idée par séance**, 25 minutes, deux pauses avec question et réponse cachée, une image de la vie qui porte l'idée (modèle : `cours/LECON_01_SEANCE_1.md`, « البقرة والحليب »).
+- **Arabe d'abord** (darija simple), terme français entre parenthèses.
+- Huit questions, dans l'ordre : واش هي؟ · علاش كاينة؟ · منين جات؟ (dérivation pas à pas, deux chemins) · كيفاش نحسبوها؟ (tableaux, trois cas) · علاش هنا؟ · علاش نطبقوها هنا؟ · علاش النتيجة لازم تكون هكا؟ (piège, approximation contre exact) · كيفاش تأكدت؟ (au moins trois vérifications, dont le moteur). Les lettres H, A, K, I, M couvrent ces huit questions.
+- Fin de séance : كيفاش ما تنساش (question-réflexe, deux formules, astuce de tête, révision J+1 / J+3 / J+7), règle pratique en trois étapes, exercice final et examen de trois questions (réponses cachées). La séance suivante seulement quand il est prêt.
 - Toujours plus intelligent que la question : je la reformule avec précision, puis je réponds aussi à la question plus profonde qu'elle cache. Une approximation est signalée et comparée au calcul exact.
 - Chaque leçon est enregistrée dans `knowledge-base/cours/LECON_NN_*.md`, ses notions dans `data/notions_gestion.json`, ses calculs dans `visite/gestion.py` avec un test par exercice corrigé. Rien n'est appris sans être mis en pratique dans le moteur.
 
@@ -131,7 +133,7 @@ Toutes les sources que j'ai fournies sont dans `knowledge-base/`. Elles servent 
 | Guide EBTI (UE) | `text/ebti_general_information_en.txt` | description de la marchandise |
 | Rapport OMD « douanes intelligentes » | `text/smart-customs_public_report_fr_1.txt` | méthodes, gestion des risques |
 | Cours de gestion FR/AR (micro, compta, algèbre) | `cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md`, `data/notions_gestion.json` | coûts, seuils, prix, élasticités, trésorerie ; calculs par `visite/gestion.py` |
-| Leçon 1 : la rente (Norvège × Algérie) + radar des rentes | `cours/LECON_01_RENTE_NORVEGE_ALGERIE.md`, `cours/METHODE_HAKIM.md`, `data/radar_rentes.json` | règles R1 à R7, rentes directes et indirectes, contrôle des chiffres ; calculs par `visite/gestion.py` |
+| Leçon 1 : la rente (Norvège × Algérie) + radar des rentes | `cours/LECON_01_RENTE_NORVEGE_ALGERIE.md` (archive), `cours/LECON_01_SEANCE_1.md`, `cours/METHODE_HAKIM.md`, `data/radar_rentes.json` | règles R1 à R7, rentes directes et indirectes, contrôle des chiffres ; calculs par `visite/gestion.py` |
 
 Contrôle de conformité aux frontières : décret exécutif n° 05-467 du 10/12/2005.
 
