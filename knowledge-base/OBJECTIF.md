@@ -22,7 +22,9 @@ Ses mots : « الهدف ولا بقرة تع 100 مليار دولار. اله�
 | 6 | Théorie des jeux, économie comportementale, marketing | « عالم الألعاب » : les règles du jeu entre concurrents et la façon dont le consommateur décide ; gagner en comprenant avant les autres |
 | 7 | Mathématiques, statistiques, Python | l'outil commun des six autres |
 
-Cadre européen : licence BWL ou VWL (gestion ou économie) avec majeure finance et comptabilité, puis master en finance ou en économie ; la certification CFA en parallèle. Les titres réglementés (Steuerberater, Wirtschaftsprüfer) restent un plancher sûr (R4), pas le moteur de l'objectif : l'ordre des études enregistré le 30/11/2026 (fiscalité d'abord) est à reconfirmer par le déclarant.
+Cadre européen : licence BWL ou VWL (gestion ou économie) avec majeure finance et comptabilité, puis master en finance ou en économie ; la certification CFA en parallèle. Le 05/12/2026, le déclarant a retiré du parcours les titres réglementés (Steuerberater) : la finance et l'économie sont le centre.
+
+**Pays d'études (analyse du 05/12/2026, doc « وين نقراو المالية والاقتصاد؟ » https://claude.ai/artifact/USjE94x6xDpz4cbnLqKBj7)** : Allemagne en voie principale (79/100 : enseignement, économie productive, chômage des jeunes 7,5 %, 18 mois de recherche d'emploi, naturalisation à 5 ans), France en plan B en parallèle via Campus France (77/100 : accès direct au bac, français acquis, mais chômage des jeunes 21,9 %). Suisse (64) pour l'étape « investir », plus tard. Point à confirmer d'abord : l'évaluation du bac algérien dans anabin et la filière du bac.
 
 Les séances de la Méthode HAKIM suivent cet ordre ; chaque matière apprise devient un outil du moteur (`visite/gestion.py`).
 
