@@ -22,6 +22,17 @@
 | القانون 17-04 المعدّل لقانون الجمارك | `loi_17-04_code_douanes.json` |
 | المرسوم التنفيذي 18-165 (القرارات المسبقة) | `decret_18-165.json` |
 | EBTI (الاتحاد الأوروبي) · تقرير الجمارك الذكية (منظمة الجمارك العالمية 2024) | نص كامل في فهرس البحث |
+| درس التسيير والمالية FR/AR (الاقتصاد الجزئي، المحاسبة، الجبر، 14 صفحة مع الحلول) | `cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md` · `notions_gestion.json` (36 مفهومًا) · الحسابات في `visite/gestion.py` |
+| الدرس 1: الريع (النرويج × الجزائر) وطريقة HAKIM ورادار الريع | `cours/LECON_01_RENTE_NORVEGE_ALGERIE.md` · `cours/METHODE_HAKIM.md` · `radar_rentes.json` (7 قواعد، 6 ريوع) |
+
+## إضافة مصادر جديدة
+
+📚 **[المرجع الكامل للمصادر](REFERENTIEL.md)**: 47 مرجعاً، مع حالة كل واحد ورابطه الرسمي.
+
+```bash
+python tools/ingest.py ~/Downloads/douane/     # يتعرف على الملفات، يستخرج النص (OCR إن كان مسحاً ضوئياً)، يبنيها ويفهرسها
+python tools/ingest.py --rapport               # ما الموجود وما الناقص
+```
 
 ## الاستعمال
 
