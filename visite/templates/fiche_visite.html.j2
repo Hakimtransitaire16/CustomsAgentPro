@@ -21,11 +21,11 @@
 <section class="page">{{ head('Identification') }}
   <div class="hero sm"><div><div class="hk">FICHE DE VISITE · DÉCLARATION EN DÉTAIL</div>
     <div class="hn">{{ d.meta.produit_titre or arts[0].designation }} <span>{{ d.meta.produit_sous_titre or '' }}</span></div>
-    <div class="hs">{{ imp.nom }} · {{ (orig.pays or '')|upper }} ({{ orig.code }}) · {{ arts|map(attribute='code_sh')|map('sh')|join(' · ') if arts|length <= 3 else arts|length ~ ' articles · ' ~ (arts|map(attribute='code_sh')|unique|list|length) ~ ' lignes tarifaires' }}</div></div></div>
+    <div class="hs">{{ imp.nom }} · {{ orig.pays_detail if orig.pays_detail else ((orig.pays or '')|upper ~ ' (' ~ orig.code ~ ')') }} · {{ arts|map(attribute='code_sh')|map('sh')|join(' · ') if arts|length <= 3 else arts|length ~ ' articles · ' ~ (arts|map(attribute='code_sh')|unique|list|length) ~ ' lignes tarifaires' }}</div></div></div>
 
   {{ sec('1', 'Identification de la déclaration', 'cases A, 1, 38, 49') }}
   {{ src([('N° et date du D10', '<b class="mono-t">' ~ dec.numero ~ '</b> · ' ~ dec.date_heure, 'D10'),
-          ('Bureau · circuit', dec.bureau ~ ' · circuit ' ~ dec.circuit ~ ' (visite physique)', 'D10'),
+          ('Bureau · circuit', dec.bureau ~ ' · circuit ' ~ ((dec.circuit_d10 ~ ' (case Observations du D10)') if dec.circuit_d10 else (dec.circuit ~ ' (visite physique)')), 'D10'),
           ('Régime (case 1)', dec.regime, 'D10'),
           ('Régime fiscal (case 38)', dec.regime_fiscal ~ (' — exonération DD et TVA, voir § 9' if ex else ''), 'D10'),
           ('Déclarant', d.parties.declarant_societe.nom ~ ' · agrément <span class="mono-t">' ~ d.parties.declarant_societe.agrement ~ '</span> · présenté par ' ~ d.meta.declarant.nom, 'D10 · décret 10-288')]) }}
@@ -58,7 +58,7 @@
   {% if tech.description %}<p class="small">{{ tech.description }}</p>{% endif %}
   <table class="sv"><tr><th style="width:26%">Fonction de la machine</th><th>Pièce du dossier et rôle</th><th style="width:16%">Article</th></tr>{% for k, v, a in tech.procede %}<tr><td class="k">{{ k }}</td><td>{{ v }}</td><td class="s">{{ a }}</td></tr>{% endfor %}</table>{% endif %}
   {% if d.reperes_visite %}<div class="pdsh"><span>CONTENU DES COLIS</span></div>
-  <table class="sv"><tr><th style="width:22%">Colis</th><th>Contenu</th><th style="width:22%">Source</th></tr>{% for k, v, s in d.reperes_visite if k.startswith('Carton') %}<tr><td class="k">{{ k }}</td><td>{{ v }}</td><td class="s">{{ s }}</td></tr>{% endfor %}</table>{% endif %}
+  <table class="sv"><tr><th style="width:22%">Colis</th><th>Contenu</th><th style="width:22%">Source</th></tr>{% for k, v, s in d.reperes_visite if k.startswith('Carton') or k.startswith('Colis ') %}<tr><td class="k">{{ k }}</td><td>{{ v }}</td><td class="s">{{ s }}</td></tr>{% endfor %}</table>{% endif %}
   {{ foot() }}
 </section>
 {% for grp in arts|batch(2) %}<section class="page">{{ head('Description') }}
@@ -75,7 +75,7 @@
     {% if ds.donnees %}<table class="dt-t"><tr><th colspan="4">Données techniques{{ (' : ' ~ ds.donnees_source) if ds.donnees_source else '' }}</th></tr>
     {% for paire in ds.donnees|batch(2) %}<tr>{% for k, v in paire %}<td class="k">{{ k }}</td><td>{{ v }}</td>{% endfor %}{% if paire|length == 1 %}<td></td><td></td>{% endif %}</tr>{% endfor %}</table>{% endif %}
   </div>{% endfor %}
-  {% if loop.last %}<p class="dagn">† indicatif : la fiche technique du fabricant fait foi.</p>{% endif %}
+  {% if loop.last %}<p class="dagn">{{ '(*) Donnée du fabricant, à titre indicatif : la documentation du fabricant fait foi.' if bureau else '† indicatif : la fiche technique du fabricant fait foi.' }}</p>{% endif %}
   {{ foot() }}
 </section>
 {% endfor %}
@@ -87,7 +87,7 @@
           ('Désignation claire', a.designation_claire, 'B/L · facture · programme MIPH'),
           ('Quantité', (q.nombre|n if q.nombre is number else q.nombre) ~ ' ' ~ q.unite ~ (' — ' ~ a.quantite_detail if a.quantite_detail else ''), 'Facture · colisage · B/L'),
           ('Colis', dec.nb_colis|n ~ ' ' ~ (d.colisage[0].contenu if d.colisage else 'colis'), 'D10 · colisage · B/L'),
-          ('Poids net · brut', a.poids_net|n ~ ' kg net · ' ~ dec.poids_brut|n ~ ' kg brut', 'D10 · colisage · B/L')]) }}{% endfor %}
+          ('Poids net · brut', a.poids_net|n(3) ~ ' kg net · ' ~ dec.poids_brut|n(2) ~ ' kg brut', 'D10 · colisage · B/L')]) }}{% endfor %}
   {% if illus %}<div class="illu"><img src="{{ illus }}" alt="Illustration"><div class="illu-t">ILLUSTRATION — schéma établi d'après les pièces du dossier ; ne constitue pas une photographie</div></div>{% endif %}
 
   {{ sec('5', 'Description technique') }}
@@ -109,8 +109,8 @@
   <table class="cls"><tr><th style="width:5%">Art.</th><th style="width:15%">Code déclaré</th><th style="width:33%">Position du tarif</th><th>Ligne nationale</th><th class="num" style="width:6%">DD</th></tr>
   {% for a in arts %}{% set f = classes[loop.index0] if classes else none %}{% set dd = a.taxes|selectattr('code','equalto','DD')|first %}
   <tr><td class="an">{{ '%02d'|format(a.num) }}</td><td><b class="mono-t">{{ a.code_sh|sh }}</b><div class="sub">{{ a.designation }}</div></td>
-    <td>{% if f %}<b class="mono-t">{{ f.position.code }}</b> {{ f.position.libelle|truncate(85, True, '…') }}<div class="sub">Section {{ f.section.numero if f.section else '' }} · chapitre {{ f.chapitre.numero if f.chapitre else '' }}</div>{% endif %}</td>
-    <td>{% if f and f.ligne %}{{ (f.ligne.hierarchie[1:] + [f.ligne.libelle])|join(' — ')|truncate(95, True, '…') }}{% if a.code_sh|sh != f.ligne.code %}<div class="sub">ligne {{ f.ligne.code }} de l'édition 2016</div>{% endif %}{% endif %}</td>
+    <td>{% if f %}<b class="mono-t">{{ f.position.code }}</b> {{ f.position.libelle|truncate(150, True, '…') }}<div class="sub">Section {{ f.section.numero if f.section else '' }} · chapitre {{ f.chapitre.numero if f.chapitre else '' }}</div>{% endif %}</td>
+    <td>{% if f and f.ligne %}{{ (f.ligne.hierarchie + [f.ligne.libelle])|join(' — ')|truncate(170, True, '…') }}{% if a.code_sh|sh != f.ligne.code %}<div class="sub">ligne {{ f.ligne.code }} de l'édition 2016</div>{% endif %}{% endif %}</td>
     <td class="num">{{ dd.quotite|n if dd else '—' }} %</td></tr>{% endfor %}</table>
   <p class="dagn">Tarif douanier DGD (édition 2016, mises à jour 2020 et loi de finances 2026) · règles générales interprétatives 1 et 6.</p>
   {% for x in cl.complements or [] %}<p class="small">{{ x }}</p>{% endfor %}
@@ -146,7 +146,7 @@
 {# ============ PAGE 4 : ORIGINE · VALEUR ============ #}
 <section class="page">{{ head('Origine · valeur') }}
   {{ sec('7', 'Origine et provenance', 'cases 34, 36, 39, 43') }}
-  {{ src([("Pays d'origine (case 39)", '<b>' ~ (orig.pays or '') ~ ' (' ~ orig.code ~ ')</b>', 'D10'),
+  {{ src([("Pays d'origine (case 39)", '<b>' ~ (orig.pays_detail or ((orig.pays or '') ~ ' (' ~ orig.code ~ ')')) ~ '</b>', 'D10'),
           ("Preuves de l'origine", orig.preuve if not orig.certificat else 'Certificat ' ~ orig.certificat ~ ' du ' ~ orig.date_certificat ~ ' — ' ~ orig.emetteur, 'Pièces du dossier'),
           ('Provenance', arr.provenance, 'Code des douanes, art. 15'),
           ('Préférence tarifaire (case 43)', orig.preference, 'D10')]) }}
@@ -169,13 +169,13 @@
   {% if arts|length > 3 %}
   <table class="mt2"><tr><th>Art.</th><th>Code SH</th><th class="num">Valeur DA</th><th class="num">CS 3 %</th><th class="num">DD</th><th class="num">Assiette TVA</th><th class="num">TVA</th></tr>
     {% for a in arts %}{% set t = {} %}{% for x in a.taxes %}{% set _ = t.update({x.code: x}) %}{% endfor %}<tr><td>{{ a.num }}</td><td class="mono-t">{{ a.code_sh|sh }}</td><td class="num">{{ a.valeur_da|n }}</td><td class="num">{{ t.CS.montant|n(2) if t.CS else '—' }}</td><td class="num">{{ (t.DD.quotite|n ~ ' % · ' ~ t.DD.montant|n(2)) if t.DD else '—' }}</td><td class="num">{{ t.TVA.assiette|n if t.TVA else '—' }}</td><td class="num">{{ (t.TVA.quotite|n ~ ' % · ' ~ t.TVA.montant|n(2)) if t.TVA else '—' }}</td></tr>{% endfor %}
-    {% if d.liquidation.RPS %}<tr><td colspan="6">Redevance informatique · {{ d.liquidation.RPS_base or 'Art. 238 bis du code des douanes' }}</td><td class="num">{{ d.liquidation.RPS|n }}</td></tr>{% endif %}
+    {% if d.liquidation.RPS %}<tr><td colspan="6">{{ d.liquidation.RPS_libelle or 'Redevance informatique' }} · {{ d.liquidation.RPS_base or 'Art. 238 bis du code des douanes' }}</td><td class="num">{{ d.liquidation.RPS|n }}</td></tr>{% endif %}
     <tr class="tot"><td colspan="2">Total payé (récapitulatif du D10)</td><td class="num">{{ dec.valeur_da|n }}</td><td class="num">{{ d.liquidation.CS|n }}</td><td class="num">{{ d.liquidation.DD|n }}</td><td></td><td class="num">{{ d.liquidation.TVA|n }} · total {{ d.liquidation.total|n }}</td></tr>
   </table>
   {% else %}
   <table class="mt2"><tr><th>Taxe</th><th class="num">Quotité</th><th class="num">Assiette DA</th><th class="num">Montant DA</th><th>Base légale</th></tr>
     {% for a in arts %}{% for t in a.taxes %}<tr><td>{{ {'DD':'Droit de douane','CS':'Contribution de solidarité','TVA':'TVA'}.get(t.code, t.code) }}</td><td class="num">{{ t.quotite|n }} %</td><td class="num">{{ t.assiette|n }}</td><td class="num">{{ ('exonéré (' ~ t.montant|n(2) ~ ')') if t.exonere else t.montant|n(2) }}</td><td class="s">{{ t.base_legale or '' }}</td></tr>{% endfor %}{% endfor %}
-    {% if d.liquidation.RPS %}<tr><td>Redevance informatique</td><td></td><td></td><td class="num">{{ d.liquidation.RPS|n }}</td><td class="s">{{ d.liquidation.RPS_base or 'Art. 238 bis du code des douanes' }}</td></tr>{% endif %}
+    {% if d.liquidation.RPS %}<tr><td>{{ d.liquidation.RPS_libelle or 'Redevance informatique' }}</td><td></td><td></td><td class="num">{{ d.liquidation.RPS|n }}</td><td class="s">{{ d.liquidation.RPS_base or 'Art. 238 bis du code des douanes' }}</td></tr>{% endif %}
     <tr class="tot"><td colspan="3">Total payé</td><td class="num">{{ d.liquidation.total|n }}</td><td class="s">récapitulatif du D10</td></tr>
     {% if total_exonere %}<tr><td colspan="3">Total exonéré (DD + TVA)</td><td class="num">{{ total_exonere|n(2) }}</td><td class="s">régime fiscal {{ dec.regime_fiscal }}</td></tr>{% endif %}
   </table>
@@ -206,7 +206,7 @@
   {{ sec('12', 'Concordance des pièces') }}
   {% if d.concordance %}<table class="mx"><tr><th>Concordance</th>{% for p in d.concordance.pieces %}<th>{{ p }}</th>{% endfor %}</tr>
   {% for l in d.concordance.lignes %}<tr><td>{{ l.donnee }}</td>{% for v in l.valeurs %}<td>{{ {'ok':'✓','-':'—','ecart':'!','imp':'≤'}[v] }}</td>{% endfor %}</tr>{% endfor %}</table>
-  <p class="small">✓ identique · — absente de la pièce · ≤ imputée sur le programme</p>{% endif %}
+  <p class="small">✓ identique ; «&nbsp;—&nbsp;» absente de la pièce{% if d.concordance.lignes|map(attribute='valeurs')|sum(start=[])|select('equalto','imp')|list %} ; ≤ imputée sur le programme{% endif %}</p>{% endif %}
   {{ sec('13', 'Repères pour la visite physique') }}
   <table><tr><th style="width:30%">Point de contrôle</th><th>Attendu d'après les pièces</th><th style="width:20%">Pièce</th></tr>
   {% for k, v, s in d.reperes_visite or [] %}<tr><td class="k">{{ k }}</td><td>{{ v }}</td><td class="s">{{ s }}</td></tr>{% endfor %}</table>

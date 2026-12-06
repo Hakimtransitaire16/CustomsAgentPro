@@ -36,8 +36,8 @@ def chronologie(d: dict) -> list[tuple[str, str, str]]:
     """Événements datés du dossier, triés (date, événement, pièce)."""
     ev = []
     for doc in d.get("documents", []):
-        if doc.get("code") == "D10":
-            continue  # le dépôt du D10 est daté plus bas, à l'heure près
+        if doc.get("code") in ("D10", "DOM"):
+            continue  # D10 daté plus bas à l'heure près ; domiciliation datée depuis la déclaration
         x = _date(doc.get("date", ""))
         if x:
             ev.append((x, f"{doc['titre']} n° {doc.get('numero', '')}", doc.get("emetteur", "")))
@@ -46,7 +46,10 @@ def chronologie(d: dict) -> list[tuple[str, str, str]]:
         ev.append((_date(dom["date"]), f"Domiciliation bancaire {dom.get('numero', '')}", dom.get("banque", "")))
     arr = d.get("arrivee", {})
     if _date(arr.get("accostage", "")):
-        ev.append((_date(arr["accostage"]), f"Accostage — {arr['accostage'][10:].strip(' à')}", "Avis d'arrivée"))
+        if (d.get("transport") or {}).get("_aerien"):
+            ev.append((_date(arr["accostage"]), "Arrivée à l'aéroport", "LTA, cachets d'arrivée"))
+        else:
+            ev.append((_date(arr["accostage"]), f"Accostage — {arr['accostage'][10:].strip(' à')}", "Avis d'arrivée"))
     if _date(d["declaration"].get("ligne_sommier", "")):
         ev.append((_date(d["declaration"]["ligne_sommier"]), "Inscription au sommier (case 30)", "D10"))
     if _date(d["declaration"].get("date_heure", "")):
@@ -76,12 +79,27 @@ def delais(d: dict) -> list[tuple[str, str, str, str]]:
     except ValueError:
         fin209 = fin71 + dt.timedelta(days=61)
     etat = lambda lim: "dépassé" if d10 > lim else "respecté"
+    if entrepot(d):
+        fin132 = d10.replace(year=d10.year + 1) if not (d10.month == 2 and d10.day == 29) else d10 + dt.timedelta(days=365)
+        sortie = _date(d["declaration"].get("date_heure", ""))
+        return [
+            ("Séjour en dépôt temporaire : 21 jours", "Art. 71", _fr(fin71), etat(fin71)),
+            ("Séjour en entrepôt de douane : un an, prorogeable une fois", "Art. 132", _fr(fin132),
+             "respecté" if sortie and sortie <= fin132 else "à surveiller"),
+            ("Avant l'échéance : assigner un autre régime, sinon mise en demeure de 45 jours", "Art. 133", _fr(fin132), "sans objet" if sortie and sortie <= fin132 else "risque"),
+        ], (d10 - acc).days
     return [
         ("Séjour en dépôt temporaire : 21 jours", "Art. 71", _fr(fin71), etat(fin71)),
         ("Puis constitution d'office en dépôt de douane", "Art. 74 (rédigé par l'art. 123 LF 2026)", _fr(fin71), "à vérifier"),
         ("Séjour en dépôt de douane : 2 mois", "Art. 209", f"≈ {_fr(fin209)}", etat(fin209)),
         ("Marchandises non enlevées : vente aux enchères", "Art. 210", f"après le {_fr(fin209)}", "risque"),
     ], (d10 - acc).days
+
+
+def entrepot(d: dict) -> bool:
+    """Marchandise passée par un entrepôt de douane (7083 ou régime « suite à entrepôt »)."""
+    dec = d["declaration"]
+    return "entrepôt" in (dec.get("regime") or "").lower() or str((dec.get("premiere_declaration") or {}).get("regime", "")).startswith("7")
 
 
 def enjeux(d: dict) -> list[tuple[str, float, str]]:
@@ -135,8 +153,9 @@ def construire(d: dict, fiche_pdf: Path, sortie: Path) -> Path:
     ctrls = calc.controles(d)
     dl = delais(d)
     textes = []
-    for instr, num in [("Code des douanes — loi n° 79-07", "71"), ("Loi 25-17", "123"),
-                       ("Code des douanes — loi n° 79-07", "209"), ("Code des douanes — loi n° 79-07", "210")]:
+    cd = "Code des douanes — loi n° 79-07"
+    refs = [(cd, "71"), (cd, "132"), (cd, "133")] if entrepot(d) else [(cd, "71"), ("Loi 25-17", "123"), (cd, "209"), (cd, "210")]
+    for instr, num in refs:
         a = next(iter(moteur.article(num, instr)), None)
         if a:
             t = re.sub(r"^\([^)]*\)\s*", "", a["texte"]).strip()
@@ -147,7 +166,7 @@ def construire(d: dict, fiche_pdf: Path, sortie: Path) -> Path:
     mq = TPL.parent / "marque.json"
     marque = json.loads(mq.read_text(encoding="utf-8")) if mq.exists() else {}
     ctx = dict(d=d, marque=marque, manquants=exigences.manquants(d), veille=veille_dossier(d), ctrls=ctrls, resume=calc.resume(ctrls), chrono=chronologie(d), delais=dl[0] if dl else [],
-               jours=dl[1] if dl else None, enjeux=enjeux(d), textes=textes, checklist=render.checklist(d), slots=SLOTS + (d.get("terrain") or {}).get("photos", []), a360=expertise.analyse(d),
+               jours=dl[1] if dl else None, enjeux=enjeux(d), textes=textes, checklist=render.checklist(d), slots=(["Colis fermé et étiquette de la LTA", "Colis ouvert", "Marquages des pièces"] if (d.get("transport") or {}).get("_aerien") else SLOTS) + (d.get("terrain") or {}).get("photos", []), a360=expertise.analyse(d),
                css=(TPL / "style.css").read_text(encoding="utf-8"), initiales="".join(w[0] for w in d["meta"]["declarant"]["nom"].split()[:2]),
                nb_fiche=nb_fiche, date_fiche=render._date_fr(d["meta"].get("date_fiche", "")),
                bureau=render.bureau(d), css_bureau=(TPL / "style_bureau.css").read_text(encoding="utf-8") if (TPL / "style_bureau.css").exists() else "")

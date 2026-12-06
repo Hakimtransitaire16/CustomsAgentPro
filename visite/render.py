@@ -194,6 +194,12 @@ def html(d, modele=None, **kw):
     out = env.get_template(modele).render(**contexte(d, **kw))
     if bureau(d):
         out = sobre(out)
+        if (d.get("transport") or {}).get("_aerien"):   # fret aérien : vocabulaire de la LTA, pas du connaissement
+            for a, b in (('<td class="k">Connaissement</td>', '<td class="k">Lettre de transport aérien</td>'),
+                         ('<td class="k">Navires et voyages</td>', '<td class="k">Vols</td>'),
+                         ('<td class="k">Accostage, sommier</td>', '<td class="k">Arrivée, sommier</td>'),
+                         ('>B/L<', '>LTA<'), ('>B/L, ', '>LTA, '), (', B/L<', ', LTA<')):
+                out = out.replace(a, b)
     pages = out.count("{PAGE}")
     k = iter(range(1, pages + 1))
     return re.sub(r"\{PAGE\}", lambda m: f"{next(k)} / {pages}", out)

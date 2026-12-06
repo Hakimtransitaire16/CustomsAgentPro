@@ -164,8 +164,10 @@ def analyse(d: dict) -> dict:
         fin.append(("Taux à l'arrivée (avis de l'armateur)", f"{n(autre, 4)} DA / {dec['devise']}",
                     f"écart {n((dec['taux_change'] / autre - 1) * 100, 2)} % avec le taux du D10"))
     un = dec["montant_facture"] * dec["taux_change"] * 0.01
-    taux_ad = sum(t["quotite"] for a in arts[:1] for t in a.get("taxes", []) if not t.get("exonere") and t["code"] in ("DD", "CS"))
-    fin.append((f"Sensibilité au change : 1 % sur {dec['devise']}/DZD", f"± {n(un)} DA de valeur", f"± {n(un * taux_ad / 100)} DA de droits payés ({n(taux_ad)} %)"))
+    # droits ad valorem payés (tous articles, TVA comprise, hors redevances fixes) : ils varient comme le taux de change
+    ad = sum(t["montant"] for a in arts for t in a.get("taxes", []) if not t.get("exonere"))
+    taux_ad = ad / dec["valeur_da"] * 100 if dec.get("valeur_da") else 0
+    fin.append((f"Sensibilité au change : 1 % sur {dec['devise']}/DZD", f"± {n(un)} DA de valeur", f"± {n(ad * 0.01)} DA de droits payés ({n(taux_ad, 1)} % de la valeur)"))
     if (d.get("valeur") or {}).get("paiement_fournisseur"):
         fin.append(("Paiement du fournisseur", d["valeur"]["paiement_fournisseur"], "facture"))
     sec["Finance et banque"] = fin

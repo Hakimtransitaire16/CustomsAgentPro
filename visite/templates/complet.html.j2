@@ -42,7 +42,7 @@ ul.ckl{list-style:none;padding:0;margin:1mm 0}ul.ckl li{font-size:8pt;padding:1.
 
 {% if partie == 'couverture' %}
 <section class="page">{{ head('Couverture') }}
-  <div class="hero"><div><div class="hk">DOSSIER DE VISITE · DÉCLARATION EN DÉTAIL · CIRCUIT {{ dec.circuit|upper }}</div>
+  <div class="hero"><div><div class="hk">DOSSIER DE VISITE · DÉCLARATION EN DÉTAIL · CIRCUIT {{ (dec.circuit_d10 or dec.circuit)|upper }}</div>
     <div class="hn">{{ d.meta.produit_titre }} <span>{{ d.meta.produit_sous_titre }}</span></div>
     <div class="hs">{{ imp.nom }} · origine {{ orig.pays }} ({{ orig.code }}){{ (" · " ~ a0.code_sh|sh) if d.articles|length == 1 else " · " ~ d.articles|length ~ " articles" }}</div></div></div>
 
@@ -90,7 +90,7 @@ ul.ckl{list-style:none;padding:0;margin:1mm 0}ul.ckl li{font-size:8pt;padding:1.
       <table><tr><th>Élément</th><th class="num">Attendu</th><th class="num" style="width:22%">Constaté</th><th style="width:14%">Écart</th></tr>
         <tr><td>Colis</td><td class="num">{{ dec.nb_colis|n }}</td><td></td><td></td></tr>
         {% for l, v in (d.terrain or {}).get('comptage', []) %}<tr><td>{{ l }}</td><td class="num">{{ v }}</td><td></td><td></td></tr>{% endfor %}
-        <tr><td>Poids brut de la marchandise</td><td class="num">{{ dec.poids_brut|n }} kg</td><td></td><td></td></tr>
+        <tr><td>Poids brut de la marchandise</td><td class="num">{{ dec.poids_brut|n(2 if dec.poids_brut < 100 else 0) }} kg</td><td></td><td></td></tr>
         {% if not tr.get('_conteneurs') %}<tr><td>Scellé</td><td class="num">{{ tr.scelle }}</td><td></td><td></td></tr>{% endif %}</table>
       {% if (d.terrain or {}).note %}<p class="small">{{ d.terrain.note }}</p>{% endif %}</div>
   </div>
@@ -114,7 +114,7 @@ ul.ckl{list-style:none;padding:0;margin:1mm 0}ul.ckl li{font-size:8pt;padding:1.
   <table><tr><th style="width:14%">Date</th><th>Événement</th><th style="width:28%">Pièce / émetteur</th></tr>
     {% for x, e, p in chrono %}<tr><td class="mono-t">{{ x }}</td><td>{{ e }}</td><td class="s">{{ p }}</td></tr>{% endfor %}</table>
 
-  {{ sec('C3', 'Délais légaux depuis l\'accostage' ~ (' — ' ~ jours ~ ' jours jusqu\'au D10' if jours else '')) }}
+  {{ sec('C3', 'Délais légaux depuis l\'arrivée' ~ (' — ' ~ jours ~ ' jours jusqu\'à la première déclaration' if jours else '')) }}
 {% if delais %}  <table><tr><th>Délai</th><th style="width:26%">Texte (cité en C5)</th><th style="width:16%">Échéance</th><th style="width:12%">État</th></tr>
     {% for l, t, e, s in delais %}<tr><td>{{ l }}</td><td class="s">{{ t }}</td><td class="mono-t">{{ e }}</td><td class="{{ {'dépassé':'st-d','respecté':'st-r'}.get(s,'st-a') }}">{{ s }}</td></tr>{% endfor %}</table>{% else %}<p class="small">Date d'accostage absente du dossier (avis d'arrivée non fourni) : les échéances légales ne peuvent pas être calculées.</p>{% endif %}
   {{ foot('partie C — note interne, confidentielle', p_c) }}

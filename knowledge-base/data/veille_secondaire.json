@@ -223,6 +223,14 @@
    "date": "2023-11-05",
    "portee": "veille",
    "officiel_a_verifier": "JO n° 70 de 2023 : texte de la loi 23-15 (PDF à fournir par le déclarant)"
+  },
+  {
+   "sujet": "Taux de change EUR/DZD du 03/12/2026",
+   "fait": "Bulletin commercial de la Banque d'Algérie du 3 décembre 2026 : euro à 150,0532 DA à l'achat et 150,0833 DA à la vente ; cotation journalière 150,0683.",
+   "source": "Algérie 360 (presse), 04/12/2026, https://www.algerie360.com/euro-algerie-taux-marche-noir-officiel-4-decembre-2026/",
+   "date": "2026-12-06",
+   "statut": "à confirmer",
+   "portee": "dossier"
   }
  ]
 }
