@@ -38,7 +38,7 @@ Pour chaque article, `description` contient :
 
 On remplit aussi `technique` et `visite` (lieu, inspecteur, agent).
 
-Fiche remise au service : `meta.modele_fiche = "fiche_service.html.j2"`. On rédige `fiche_service` (références, objet, machine ou contexte, pied, pièces jointes, plan `pages`) et, pour chaque article, `fiche` (titre, désignation de la facture, référence, recap, `texte` en paragraphes, `visite`). Ton de pièce de bureau rédigée par le déclarant : phrases simples et variées, aucun tiret cadratin, point médian ni flèche, pas de liste « ce qu'elle n'est pas », pas de données internes. Poids par article absents si le D10 les a répartis au prorata (totaux seulement).
+Fiche remise au service : fiche complète `fiche_visite.html.j2` en mode bureau (`meta.style = "bureau"`), jamais le modèle court seul. On remplit aussi `documents[].analyse`, `origine.textes`, `valeur.textes`, `formalites`, `concordance`, `reperes_visite`, `terrain`, et pour la partie C `note_interne` : `synthese`, `enjeux`, `methode`, `constats` (n, constat, pièces, texte, effet), `classement` (article, titre, verdict, lignes, motivation, textes, enjeu), `lettre` si une démarche s'impose, `textes_manquants`. Chaque texte cité est lu dans la base. Ponctuation ordinaire, pas de tiret cadratin ni de point médian dans les textes rédigés.
 - Une valeur qui ne vient pas du dossier porte **« † indicatif »** (la FDS du fabricant fait foi) ; dans la fiche service : **(*)**.
 - Une référence externe est citée.
 - Un dessin porte **« ILLUSTRATION »**.

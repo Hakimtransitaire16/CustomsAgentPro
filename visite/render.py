@@ -138,10 +138,21 @@ def contexte(d, fidelite=None, visite=None, pngs=None, live=False):
         classements=[tarif.classement(a) or "—" for a in arts],
         checklist=checklist(d), pv=pv, thumbs=thumbs, photos=photos,
         date_fiche=_date_fr(d["meta"].get("date_fiche", "")),
-        empreinte=empreinte(d),
+        empreinte=empreinte(d) if (d.get("meta") or {}).get("empreinte", True) else None,
         total_exonere=sum(t["montant"] for a in arts for t in a.get("taxes", []) if t.get("exonere")),
         ctrl_ok=r["ok"], ctrl_tot=len(ctrls), conformite=d.get("conformite"), live=live,
+        bureau=bureau(d), css_bureau=(TPL / "style_bureau.css").read_text(encoding="utf-8") if (TPL / "style_bureau.css").exists() else "",
     )
+
+
+def bureau(d):
+    """Mode « bureau » (meta.style) : présentation de pièce de bureau, sans marques d'outil automatique."""
+    return (d.get("meta") or {}).get("style") == "bureau"
+
+
+def sobre(html_text):
+    """Ponctuation de bureau : séparateurs typographiques d'outil remplacés par une ponctuation ordinaire."""
+    return html_text.replace(" — ", " : ").replace(" · ", ", ").replace(" → ", ", ")
 
 
 SOURCES = (("facture", "FAC"), ("colisage", "PL"), ("b/l", "BL"), ("avis d'arrivée", "AA"), ("programme miph", "PPI"))
@@ -181,6 +192,8 @@ def html(d, modele=None, **kw):
                        fr=lambda s: re.sub(r" ([;:!?»])", "\u00a0\\1", str(s)).replace("« ", "«\u00a0").replace(" (*)", "\u00a0(*)"))
     env.globals.update(icon=icon, taxe=taxe, total_art=lambda a: sum(0 if t.get("exonere") else t["montant"] for t in a["taxes"]))
     out = env.get_template(modele).render(**contexte(d, **kw))
+    if bureau(d):
+        out = sobre(out)
     pages = out.count("{PAGE}")
     k = iter(range(1, pages + 1))
     return re.sub(r"\{PAGE\}", lambda m: f"{next(k)} / {pages}", out)

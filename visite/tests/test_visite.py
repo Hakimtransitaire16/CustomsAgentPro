@@ -92,6 +92,16 @@ class TestVisite(unittest.TestCase):
         self.assertNotIn("N° Gros", html)
         self.assertIn("Localisation (case 35)", html)
 
+    def test_fiche_detaillee_mode_bureau(self):
+        """Mode bureau : même plan détaillé, sans empreinte, monogramme ni séparateurs d'outil."""
+        d = copy.deepcopy(self.d)
+        d["meta"]["style"] = "bureau"
+        html = render.html(d)
+        for t in ("Identification de la déclaration", "Espèce tarifaire", "Valeur en douane", d["parties"]["declarant_societe"]["nom"]):
+            self.assertIn(t, html)
+        for mot in ("SHA-256", 'class="mono"', " · ", " — "):
+            self.assertNotIn(mot, html)
+
     def test_fiche_service_sobre(self):
         """Modèle « service » : pièce de bureau sans empreinte ni marques d'outil, avec signature et cadre de visite."""
         d = copy.deepcopy(self.d)

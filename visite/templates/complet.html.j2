@@ -2,18 +2,21 @@
 {%- set dec = d.declaration -%}{%- set tr = d.transport -%}{%- set imp = d.parties.importateur -%}{%- set vis = d.visite or {} -%}
 {%- set a0 = d.articles[0] -%}{%- set orig = d.origine or {} -%}
 {%- set p_a = 2 -%}{%- set p_b = 2 + nb_fiche -%}{%- set p_c = p_b + 1 -%}
+{%- set ni = d.note_interne or {} -%}{%- set lots_ct = (ni.constats or [])|batch(7)|list -%}{%- set lots_cl = (ni.classement or [])|batch(2)|list -%}{%- set nx = lots_ct|length + lots_cl|length + (1 if ni.lettre else 0) -%}
 {#- C8 « à fournir » : 6 pièces par page ; les informations à donner passent sur une page à part si la dernière est pleine -#}
 {%- set pieces8 = (manquants or [])|selectattr('type', 'equalto', 'pièce')|list -%}{%- set autres = (manquants or [])|rejectattr('type', 'equalto', 'pièce')|list -%}
 {%- set lots8 = pieces8|batch(6)|list -%}{%- set seul8 = 1 if (autres and lots8 and lots8[-1]|length > 4) else 0 -%}
 {%- set n8 = [lots8|length + seul8, 1]|max -%}
 {%- macro head(section, conf=False) -%}
-<div class="hd"><div class="brand"><div class="mono">{{ initiales }}</div><div><div class="t1">{{ d.meta.declarant.nom }}</div><div class="t2">{{ d.meta.declarant.qualite }} · {{ d.parties.declarant_societe.nom }}</div></div></div>
-<div class="ref">D10 n° <b>{{ dec.numero }}</b> · {{ dec.date_heure }}<br>MRN <b>{{ dec.mrn }}</b> · {{ ('LTA <b>' ~ tr.bl[4:] ~ '</b>') if tr._aerien else ('conteneur <b>' ~ tr.conteneur ~ '</b>') }} · {{ section }}</div></div>
+{% if bureau %}<div class="hd hdb"><div class="brand"><div><div class="t1">{{ d.parties.declarant_societe.nom }}</div><div class="t2b">Commissionnaire en douane, agrément n° {{ d.parties.declarant_societe.agrement }}</div><div class="t2b">Dossier suivi par {{ d.meta.declarant.nom }}, déclarant en douane</div></div></div>
+<div class="ref">D10 n° <b>{{ dec.numero }}</b> du {{ dec.date_heure[:10] }}<br>MRN <b>{{ dec.mrn }}</b>, {{ ('LTA <b>' ~ tr.bl[4:] ~ '</b>') if tr._aerien else ('conteneur <b>' ~ tr.conteneur ~ '</b>') }}</div></div>
+{% else %}<div class="hd"><div class="brand"><div class="mono">{{ initiales }}</div><div><div class="t1">{{ d.meta.declarant.nom }}</div><div class="t2">{{ d.meta.declarant.qualite }} · {{ d.parties.declarant_societe.nom }}</div></div></div>
+<div class="ref">D10 n° <b>{{ dec.numero }}</b> · {{ dec.date_heure }}<br>MRN <b>{{ dec.mrn }}</b> · {{ ('LTA <b>' ~ tr.bl[4:] ~ '</b>') if tr._aerien else ('conteneur <b>' ~ tr.conteneur ~ '</b>') }} · {{ section }}</div></div>{% endif %}
 {% if conf %}<div class="conf">NOTE INTERNE · CONFIDENTIELLE · RÉSERVÉE AU DÉCLARANT — À RETIRER AVANT TOUTE REMISE AU SERVICE</div>{% endif %}
 {%- endmacro -%}
-{%- macro foot(lib, p) -%}<div class="ft"><span><b>{{ marque.nom or 'Dossier de visite' }}</b>{{ (' · ' ~ marque.signature) if marque.nom and marque.signature else '' }} — {{ d.meta.declarant.nom }}, déclarant en douane · {{ lib }}</span><span>page {{ p }}</span></div>{%- endmacro -%}
+{%- macro foot(lib, p) -%}{% if bureau %}<div class="ft"><span>{{ d.parties.declarant_societe.nom }}, dossier du D10 n° {{ dec.numero }} · {{ lib }}</span><span>page {{ p }}</span></div>{% else %}<div class="ft"><span><b>{{ marque.nom or 'Dossier de visite' }}</b>{{ (' · ' ~ marque.signature) if marque.nom and marque.signature else '' }} — {{ d.meta.declarant.nom }}, déclarant en douane · {{ lib }}</span><span>page {{ p }}</span></div>{% endif %}{%- endmacro -%}
 {%- macro sec(num, titre) -%}<div class="sec"><span class="n">{{ num }}</span><h2>{{ titre }}</h2></div>{%- endmacro -%}
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Dossier de visite</title><style>{{ css }}
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Dossier de visite</title><style>{{ css }}{% if bureau %}{{ css_bureau }}{% endif %}
 .conf{background:var(--crit);color:#fff;font-size:7pt;font-weight:700;letter-spacing:.1em;text-align:center;padding:1.6mm;margin:-2mm 0 2mm}
 .kg{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin-top:3mm}
 .kt{border:1px solid var(--line);border-top:2px solid var(--navy);padding:2.4mm 2.6mm;background:#fff}
@@ -34,6 +37,7 @@ ul.ckl{list-style:none;padding:0;margin:1mm 0}ul.ckl li{font-size:8pt;padding:1.
 .pz{font-size:6.2pt;font-weight:700;letter-spacing:.08em;padding:.4mm 1.4mm;border-radius:1mm;margin-left:1.5mm}.pz.ob{background:var(--crit-l);color:var(--crit)}.pz.re{background:var(--warn-l);color:var(--warn)}
 .a3 td{padding:.9mm 1.6mm;font-size:7.5pt}
 .lines div{border-bottom:1px solid var(--line);height:6.5mm}
+.lt p{font-size:8.8pt;line-height:1.45;margin:0 0 2mm;text-align:justify}.lt .lt-d{text-align:right}.lt .lt-a{margin-left:95mm}.lt .lt-s{margin-left:110mm;margin-top:4mm}
 </style></head><body>
 
 {% if partie == 'couverture' %}
@@ -66,7 +70,7 @@ ul.ckl{list-style:none;padding:0;margin:1mm 0}ul.ckl li{font-size:8pt;padding:1.
   <table class="som"><tr><th style="width:8%">Partie</th><th>Contenu</th><th style="width:12%">Pages</th><th style="width:20%">Destinataire</th></tr>
     <tr><td><b>A</b></td><td><b>Fiche de visite</b> — identification, parties, transport, marchandise, description technique, classement motivé, origine, valeur, régime fiscal, formalités, pièces analysées, concordance, repères, procès-verbal</td><td>{{ p_a }} à {{ p_b - 1 }}</td><td><span class="tag ok">À REMETTRE AU SERVICE</span></td></tr>
     <tr><td><b>B</b></td><td><b>Fiche de terrain</b> — check-list, comptage, pesée, plan de photos, notes de visite</td><td>{{ p_b }}</td><td><span class="tag ok">USAGE SUR PLACE</span></td></tr>
-    <tr><td><b>C</b></td><td><b>Note interne</b> — enjeux financiers, chronologie et délais légaux, points de vigilance, contrôles automatiques, pièces et informations à fournir, analyse 360° (coût, logistique, finance, fiscalité, commerce), veille réglementaire</td><td>{{ p_c }} à {{ p_c + 2 + n8 + (2 if a360 else 0) + ((veille|length + 3) // 4) }}</td><td><span class="tag no">DÉCLARANT SEUL</span></td></tr></table>
+    <tr><td><b>C</b></td><td><b>Note interne</b> — enjeux financiers, chronologie et délais légaux, points de vigilance, contrôle analytique (erreurs et contradictions), classement motivé article par article, contrôles automatiques, pièces et informations à fournir, analyse 360° (coût, logistique, finance, fiscalité, commerce), veille réglementaire</td><td>{{ p_c }} à {{ p_c + 2 + nx + n8 + (2 if a360 else 0) + ((veille|length + 3) // 4) }}</td><td><span class="tag no">DÉCLARANT SEUL</span></td></tr></table>
   <p class="small mt2">Pièces du dossier : {% for doc in d.documents %}{{ doc.titre }} ({{ doc.numero }}){{ ' · ' if not loop.last }}{% endfor %}.</p>
   <p class="small">Toutes les données sont transcrites des pièces et citent leur source. Textes : tarif douanier DGD, code des douanes (loi 79-07 modifiée), lois de finances 2001, 2018 et 2026, code des TCA.</p>
   {{ foot('établi le ' ~ date_fiche, 1) }}
@@ -122,18 +126,54 @@ ul.ckl{list-style:none;padding:0;margin:1mm 0}ul.ckl li{font-size:8pt;padding:1.
   {{ foot('partie C — note interne, confidentielle', p_c + 1) }}
 </section>
 
+{% for lot in lots_ct %}<section class="page">{{ head('Note interne', True) }}
+  {{ sec('C4a', 'Contrôle analytique — erreurs, contradictions et cohérences' ~ (' (suite)' if not loop.first else '')) }}
+  {% if loop.first and ni.methode %}<p class="small">{{ ni.methode }}</p>{% endif %}
+  <table class="a3"><tr><th style="width:4%">#</th><th style="width:27%">Constat</th><th style="width:27%">Pièces confrontées</th><th>Texte, calcul ou source</th><th style="width:15%">Effet</th></tr>
+    {% for x in lot %}<tr><td>{{ x.n }}</td><td><b>{{ x.constat }}</b></td><td>{{ x.pieces }}</td><td class="s">{{ x.texte }}</td><td>{{ x.effet }}</td></tr>{% endfor %}</table>
+  {{ foot('partie C — note interne, confidentielle', p_c + 1 + loop.index) }}
+</section>{% endfor %}
+
+{% for lot in lots_cl %}<section class="page">{{ head('Note interne', True) }}
+  {{ sec('C4b', 'Classement motivé article par article' ~ (' (suite)' if not loop.first else '')) }}
+  {% for c in lot %}<div class="rk" style="border-left-color:{{ 'var(--ok)' if c.verdict == 'conforme' else 'var(--crit)' if c.verdict == 'erroné' else 'var(--warn)' }}">
+    <b class="t">Article {{ c.article }} : {{ c.titre }}</b> <span class="pz {{ 're' if c.verdict != 'erroné' else 'ob' }}">{{ c.verdict|upper }}</span>
+    <table class="a3" style="margin-top:1.2mm"><tr><th style="width:22%">Code</th><th>Libellé du tarif (édition 2016)</th><th style="width:9%">DD</th></tr>
+      {% for code, lib, dd in c.lignes %}<tr><td class="mono-t">{{ code }}</td><td>{{ lib }}</td><td>{{ dd }}</td></tr>{% endfor %}</table>
+    <ol class="mot">{% for m in c.motivation %}<li>{{ m }}</li>{% endfor %}</ol>
+    {% for ref, t in c.textes or [] %}<p><b>{{ ref }}</b> : « {{ t }} »</p>{% endfor %}
+    {% if c.enjeu %}<p class="pr"><b>Enjeu :</b> {{ c.enjeu }}</p>{% endif %}</div>{% endfor %}
+  {{ foot('partie C — note interne, confidentielle', p_c + 1 + lots_ct|length + loop.index) }}
+</section>{% endfor %}
+
+{% if ni.lettre %}{% set L = ni.lettre %}<section class="page">{{ head('Note interne', True) }}
+  {{ sec('C4c', 'Projet de lettre, à décider par le déclarant : ' ~ L.objet_court) }}
+  <div class="lt"><p class="lt-d">{{ L.lieu_date }}</p><p class="lt-a">{% for x in L.destinataire %}{{ x }}<br>{% endfor %}</p>
+  <p><b>Objet :</b> {{ L.objet }}</p>{% if L.references %}<p><b>Références :</b> {{ L.references }}</p>{% endif %}
+  {% for p in L.corps %}<p>{{ p }}</p>{% endfor %}
+  {% if L.tableau %}<table class="a3"><tr>{% for h in L.tableau[0] %}<th>{{ h }}</th>{% endfor %}</tr>{% for r in L.tableau[1:] %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</table>{% endif %}
+  {% for p in L.fin %}<p>{{ p }}</p>{% endfor %}
+  <p class="lt-s">{% for x in L.signature %}{{ x }}<br>{% endfor %}</p>
+  {% if L.pieces %}<p class="small"><b>Pièces jointes :</b> {{ L.pieces|join(' ; ') }}</p>{% endif %}</div>
+  {% if L.note %}<p class="small"><b>Note pour le déclarant :</b> {{ L.note }}</p>{% endif %}
+  {{ sec('C7', 'Textes à télécharger pour compléter la base') }}
+  <table><tr><th style="width:4%">#</th><th>Texte</th><th style="width:34%">Utilité pour ce dossier</th></tr>
+    {% for t, u in (d.note_interne or {}).get('textes_manquants', []) %}<tr><td>{{ loop.index }}</td><td>{{ t }}</td><td>{{ u }}</td></tr>{% endfor %}</table>
+  {{ foot('partie C — note interne, confidentielle', p_c + 1 + lots_ct|length + lots_cl|length + 1) }}
+</section>{% endif %}
+
 <section class="page">{{ head('Note interne', True) }}
   {{ sec('C5', 'Textes applicables aux délais') }}
   {% for ref, t in textes %}<div class="txt"><b>{{ ref }}</b> — « {{ t }} »</div>{% endfor %}
 
   {{ sec('C6', 'Contrôles automatiques en alerte') }}
   <table><tr><th style="width:10%">Code</th><th>Constat du moteur</th></tr>
-    {% for c in ctrls if c.statut != 'ok' %}<tr><td class="mono-t">{{ c.id }}</td><td><b>{{ c.titre }}</b> — {{ c.detail }}</td></tr>{% endfor %}</table>
+    {% for c in ctrls if c.statut != 'ok' %}<tr><td class="mono-t">{{ c.id }}</td><td><b>{{ c.titre }}</b> — {{ c.detail|truncate(125, True, '…') }}</td></tr>{% endfor %}</table>
 
-  {{ sec('C7', 'Textes à télécharger pour compléter la base') }}
+{% if not ni.lettre %}  {{ sec('C7', 'Textes à télécharger pour compléter la base') }}
   <table><tr><th style="width:4%">#</th><th>Texte</th><th style="width:34%">Utilité pour ce dossier</th></tr>
-    {% for t, u in (d.note_interne or {}).get('textes_manquants', []) %}<tr><td>{{ loop.index }}</td><td>{{ t }}</td><td>{{ u }}</td></tr>{% endfor %}</table>
-  {{ foot('partie C — note interne, confidentielle', p_c + 2) }}
+    {% for t, u in (d.note_interne or {}).get('textes_manquants', []) %}<tr><td>{{ loop.index }}</td><td>{{ t }}</td><td>{{ u }}</td></tr>{% endfor %}</table>{% endif %}
+  {{ foot('partie C — note interne, confidentielle', p_c + 2 + nx) }}
 </section>
 
 {% for i in range(n8) %}<section class="page">{{ head('Note interne', True) }}
@@ -146,7 +186,7 @@ ul.ckl{list-style:none;padding:0;margin:1mm 0}ul.ckl li{font-size:8pt;padding:1.
   {% if autres and i == n8 - 1 %}<div class="pdsh mt2"><span>INFORMATIONS À DONNER</span></div>
   <table><tr><th>Information</th><th style="width:16%">Niveau</th><th>Usage</th></tr>
     {% for x in autres %}<tr><td><b>{{ x.nom }}</b></td><td>{{ x.niveau }}</td><td>{{ x.motif }}</td></tr>{% endfor %}</table>{% endif %}
-  {{ foot('partie C — note interne, confidentielle', p_c + 3 + i) }}
+  {{ foot('partie C — note interne, confidentielle', p_c + 3 + nx + i) }}
 </section>{% endfor %}
 
 {% if a360 %}{% set secs = a360.sections.items()|selectattr('1')|list %}
@@ -159,14 +199,14 @@ ul.ckl{list-style:none;padding:0;margin:1mm 0}ul.ckl li{font-size:8pt;padding:1.
   {% if loop.first and a360.surestaries and a360.surestaries.hypothese %}<p class="small">{{ a360.surestaries.hypothese }}</p>{% endif %}
   {% if loop.last %}<div class="pdsh mt2"><span>DONNÉES À OBTENIR POUR COMPLÉTER L'ANALYSE</span></div>
   <ul class="sq">{% for m in a360.manque %}<li>{{ m }}</li>{% endfor %}</ul>{% endif %}
-  {{ foot('partie C — note interne, confidentielle', p_c + 2 + n8 + loop.index) }}
+  {{ foot('partie C — note interne, confidentielle', p_c + 2 + nx + n8 + loop.index) }}
 </section>{% endfor %}{% endif %}
 
 {% for lot in veille|batch(4) %}<section class="page">{{ head('Note interne', True) }}
   {{ sec('C10', 'Veille réglementaire et normes — ce qui change autour du dossier' ~ (' (suite)' if not loop.first else '')) }}
   <table><tr><th style="width:24%">Sujet</th><th>Fait</th><th style="width:20%">Source</th></tr>
     {% for v in lot %}<tr><td><b>{{ v.sujet }}</b></td><td>{{ v.fait }}{% if v.effet %}<br><b>Ce dossier :</b> {{ v.effet }}.{% endif %}</td><td class="s">{{ v.source }}</td></tr>{% endfor %}</table>
-  {{ foot('partie C — note interne, confidentielle', p_c + 2 + n8 + (2 if a360 else 0) + loop.index) }}
+  {{ foot('partie C — note interne, confidentielle', p_c + 2 + nx + n8 + (2 if a360 else 0) + loop.index) }}
 </section>{% endfor %}
 {% endif %}
 </body></html>

@@ -2,17 +2,20 @@
 {%- set dec = d.declaration -%}{%- set tr = d.transport -%}{%- set imp = d.parties.importateur -%}{%- set four = d.parties.fournisseur -%}
 {%- set fab = d.parties.fabricant -%}{%- set orig = d.origine or {} -%}{%- set vis = d.visite or {} -%}{%- set arts = d.articles -%}
 {%- set vl = d.valeur or {} -%}{%- set ex = d.exoneration or {} -%}{%- set cl = d.classement or {} -%}{%- set arr = d.arrivee or {} -%}
+{%- set bureau = (d.meta.style == 'bureau') -%}
 {%- macro head(section) -%}
-<div class="hd"><div class="brand"><div class="mono">{{ initiales }}</div><div><div class="t1">{{ d.meta.declarant.nom }}</div><div class="t2">{{ d.meta.declarant.qualite or 'Déclarant en douane' }} · {{ d.parties.declarant_societe.nom }}</div></div></div>
-<div class="ref">D10 n° <b>{{ dec.numero }}</b> · {{ dec.date_heure }}<br>MRN <b>{{ dec.mrn }}</b> · {{ ('LTA <b>' ~ tr.bl[4:] ~ '</b>') if tr._aerien else ('conteneur <b>' ~ tr.conteneur ~ '</b>') }} · {{ section }}</div></div>
+{% if bureau %}<div class="hd hdb"><div class="brand"><div><div class="t1">{{ d.parties.declarant_societe.nom }}</div><div class="t2b">Commissionnaire en douane, agrément n° {{ d.parties.declarant_societe.agrement }}</div><div class="t2b">Dossier suivi par {{ d.meta.declarant.nom }}, déclarant en douane</div></div></div>
+<div class="ref">D10 n° <b>{{ dec.numero }}</b> du {{ dec.date_heure[:10] }}<br>MRN <b>{{ dec.mrn }}</b>, {{ ('LTA <b>' ~ tr.bl[4:] ~ '</b>') if tr._aerien else ('conteneur <b>' ~ tr.conteneur ~ '</b>') }}</div></div>
+{% else %}<div class="hd"><div class="brand"><div class="mono">{{ initiales }}</div><div><div class="t1">{{ d.meta.declarant.nom }}</div><div class="t2">{{ d.meta.declarant.qualite or 'Déclarant en douane' }} · {{ d.parties.declarant_societe.nom }}</div></div></div>
+<div class="ref">D10 n° <b>{{ dec.numero }}</b> · {{ dec.date_heure }}<br>MRN <b>{{ dec.mrn }}</b> · {{ ('LTA <b>' ~ tr.bl[4:] ~ '</b>') if tr._aerien else ('conteneur <b>' ~ tr.conteneur ~ '</b>') }} · {{ section }}</div></div>{% endif %}
 {%- endmacro -%}
-{%- macro foot() -%}<div class="ft"><span><b>Fiche de visite</b> — établie par {{ d.meta.declarant.nom }}, déclarant en douane{% if empreinte %} · empreinte SHA-256 <span class="mono-t">{{ empreinte }}</span>{% endif %}</span><span>{PAGE}</span></div>{%- endmacro -%}
+{%- macro foot() -%}{% if bureau %}<div class="ft"><span>{{ d.parties.declarant_societe.nom }}, fiche de visite du D10 n° {{ dec.numero }}</span><span>page {PAGE}</span></div>{% else %}<div class="ft"><span><b>Fiche de visite</b> — établie par {{ d.meta.declarant.nom }}, déclarant en douane{% if empreinte %} · empreinte SHA-256 <span class="mono-t">{{ empreinte }}</span>{% endif %}</span><span>{PAGE}</span></div>{% endif %}{%- endmacro -%}
 {%- macro sec(num, titre, cases='') -%}<div class="sec"><span class="n">{{ num }}</span><h2>{{ titre }}</h2>{% if cases %}<span class="cases">{{ cases }}</span>{% endif %}</div>{%- endmacro -%}
 {%- macro kv(rows) -%}<table class="kv">{% for k, v in rows if v %}<tr><td class="k">{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}</table>{%- endmacro -%}
 {%- macro src(rows) -%}<table class="sv"><tr><th style="width:23%">Donnée</th><th>Valeur</th><th style="width:19%">Source</th></tr>{% for k, v, s in rows if v %}<tr><td class="k">{{ k }}</td><td>{{ v }}</td><td class="s">{{ s|pieces }}</td></tr>{% endfor %}</table>{%- endmacro -%}
 {%- macro txt(ref, t) -%}<div class="txt"><b>{{ ref }}</b> — {{ t }}</div>{%- endmacro -%}
 
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Fiche de visite — {{ d.meta.produit_titre or arts[0].designation }}</title><style>{{ css }}</style></head><body>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Fiche de visite — {{ d.meta.produit_titre or arts[0].designation }}</title><style>{{ css }}{% if bureau %}{{ css_bureau }}{% endif %}</style></head><body>
 
 {# ============ PAGE 1 : IDENTIFICATION · PARTIES · TRANSPORT ============ #}
 <section class="page">{{ head('Identification') }}
@@ -51,6 +54,9 @@
   <table class="recap"><tr><th>Art.</th><th>Désignation au D10</th><th>Code SH</th><th>Orig.</th><th class="num">Quantité</th><th class="num">Poids net kg</th><th class="num">Valeur DA</th><th class="num">DD</th></tr>
   {% for a in arts %}{% set q = a.quantite %}{% set dd = a.taxes|selectattr('code','equalto','DD')|first %}<tr><td class="an">{{ '%02d'|format(a.num) }}</td><td><b>{{ a.designation }}</b></td><td class="mono-t">{{ a.code_sh|sh }}</td><td>{{ a.origine }}</td><td class="num">{{ (q.nombre|n if q.nombre is number else q.nombre) }} {{ q.unite }}</td><td class="num">{{ a.poids_net|n(3) }}</td><td class="num">{{ a.valeur_da|n }}</td><td class="num">{{ dd.quotite|n if dd else '—' }} %</td></tr>{% endfor %}
   <tr class="tot"><td></td><td>{{ arts|length }} articles · {{ dec.nb_colis|n }} colis · {{ dec.poids_brut|n(2) }} kg brut</td><td></td><td></td><td></td><td class="num">{{ arts|sum(attribute='poids_net')|n(3) }}</td><td class="num">{{ dec.valeur_da|n }}</td><td></td></tr></table>
+  {% set tech = d.technique or {} %}{% if tech.procede %}<div class="pdsh"><span>{{ (tech.titre or 'LA MACHINE ET LE RÔLE DES PIÈCES')|upper }}</span></div>
+  {% if tech.description %}<p class="small">{{ tech.description }}</p>{% endif %}
+  <table class="sv"><tr><th style="width:26%">Fonction de la machine</th><th>Pièce du dossier et rôle</th><th style="width:16%">Article</th></tr>{% for k, v, a in tech.procede %}<tr><td class="k">{{ k }}</td><td>{{ v }}</td><td class="s">{{ a }}</td></tr>{% endfor %}</table>{% endif %}
   {% if d.reperes_visite %}<div class="pdsh"><span>CONTENU DES COLIS</span></div>
   <table class="sv"><tr><th style="width:22%">Colis</th><th>Contenu</th><th style="width:22%">Source</th></tr>{% for k, v, s in d.reperes_visite if k.startswith('Carton') %}<tr><td class="k">{{ k }}</td><td>{{ v }}</td><td class="s">{{ s }}</td></tr>{% endfor %}</table>{% endif %}
   {{ foot() }}
@@ -64,8 +70,10 @@
     <div class="art-g"><div>
       {% for code, titre, val in [('A','Définition', ds.definition), ('B','Nature', ds.nature), ('C','Présentation', ds.presentation), ('D','Fonction', ds.fonction)] if val %}<div class="ar"><div class="arl"><i>{{ code }}</i>{{ titre }}</div><div class="arv">{{ val }}</div></div>{% endfor %}
     </div><div>
-      {% for code, titre, lst in [('E','Usages', ds.usages), ('F',"Ce qu'elle n'est pas", ds.n_est_pas), ('G','À la visite', ds.identification)] if lst %}<div class="ar"><div class="arl"><i>{{ code }}</i>{{ titre }}</div><div class="arv"><ul>{% for x in lst %}<li>{{ x }}</li>{% endfor %}</ul></div></div>{% endfor %}
+      {% for code, titre, lst in [('E','Usages', ds.usages), ('F',"À ne pas confondre avec" if bureau else "Ce qu'elle n'est pas", ds.n_est_pas), ('G','À la visite', ds.identification)] if lst %}<div class="ar"><div class="arl"><i>{{ code }}</i>{{ titre }}</div><div class="arv"><ul>{% for x in lst %}<li>{{ x }}</li>{% endfor %}</ul></div></div>{% endfor %}
     </div></div>
+    {% if ds.donnees %}<table class="dt-t"><tr><th colspan="4">Données techniques{{ (' : ' ~ ds.donnees_source) if ds.donnees_source else '' }}</th></tr>
+    {% for paire in ds.donnees|batch(2) %}<tr>{% for k, v in paire %}<td class="k">{{ k }}</td><td>{{ v }}</td>{% endfor %}{% if paire|length == 1 %}<td></td><td></td>{% endif %}</tr>{% endfor %}</table>{% endif %}
   </div>{% endfor %}
   {% if loop.last %}<p class="dagn">† indicatif : la fiche technique du fabricant fait foi.</p>{% endif %}
   {{ foot() }}
@@ -87,7 +95,7 @@
   <div class="dsc">
     {% for code, titre, val in [('A','Définition', ds.definition), ('B','Nature', ds.nature), ('C','Présentation', ds.presentation), ('D','Fonction', ds.fonction)] if val %}
     <div class="dr"><div class="dl"><span class="dk">{{ code }}</span>{{ titre }}</div><div class="db">{{ val }}</div></div>{% endfor %}
-    {% for code, titre, lst in [('E','Usages', ds.usages), ('F',"Ce qu'elle n'est pas", ds.n_est_pas)] if lst %}
+    {% for code, titre, lst in [('E','Usages', ds.usages), ('F',"À ne pas confondre avec" if bureau else "Ce qu'elle n'est pas", ds.n_est_pas)] if lst %}
     <div class="dr"><div class="dl"><span class="dk">{{ code }}</span>{{ titre }}</div><div class="db"><ul class="sq">{% for x in lst %}<li>{{ x }}</li>{% endfor %}</ul></div></div>{% endfor %}
   </div>{% if ds.sources %}<p class="dagn">Sources : {{ ds.sources }}</p>{% endif %}{% endfor %}
   {{ foot() }}
