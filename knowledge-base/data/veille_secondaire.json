@@ -1,6 +1,6 @@
 {
  "_notice": "Faits relevés dans des sources secondaires (presse, cabinets, administrations étrangères) en attendant le texte officiel. Chaque fait porte sa source et sa date ; il doit être confirmé au Journal officiel ou au texte DGD avant d'être appliqué.",
- "releve_le": "2026-11-16",
+ "releve_le": "2026-12-06",
  "faits": [
   {
    "sujet": "DAPS — base légale",
@@ -231,6 +231,34 @@
    "date": "2026-12-06",
    "statut": "à confirmer",
    "portee": "dossier"
+  },
+  {
+   "sujet": "PPI 2027 — programmation annuelle des importations",
+   "fait": "Communiqué du ministère du Commerce extérieur et de la Promotion des exportations du 02/12/2026 : la plateforme numérique de dépôt des programmes prévisionnels d'importation 2027 des opérateurs de production (besoins de fonctionnement et/ou d'équipement) est ouverte du 03/12/2026 au 28/02/2027. La programmation devient annuelle au lieu de semestrielle. Le ministère demande des informations exactes pour éviter les retards de traitement.",
+   "source": "Communiqué du ministère relayé par APS (03/12/2026) et TSA (02/12/2026)",
+   "url": "https://www.tsa-algerie.com/importations-ouverture-de-la-plateforme-ppi-2027-avec-un-changement-majeur/",
+   "date": "2026-12-02",
+   "portee": "tous",
+   "officiel_a_verifier": "texte du communiqué sur le site du ministère (commerce.gov.dz)"
+  },
+  {
+   "sujet": "LF 2027 — adoption par le Conseil de la nation",
+   "fait": "Le Conseil de la nation a adopté la LF 2027 le 03/12/2026 (une voix contre). Chiffres : recettes > 9 251 Mds DA, crédits de paiement 17 882,6 Mds DA, déficit 8 631,5 Mds DA (« un peu plus de 16 % du PIB » selon la presse ; base implicite 53 947 Mds DA, à vérifier), couverture 51,7 %, croissance 4,2 %. Reste : signature et publication au JORADP.",
+   "source": "Maghreb Emergent (presse), 03/12/2026 ; APS, 03/12/2026",
+   "url": "https://maghrebemergent.news/fr/algerie-le-senat-adopte-la-loi-de-finances-2027-la-question-du-deficit-reste-entiere/",
+   "date": "2026-12-03",
+   "portee": "veille",
+   "officiel_a_verifier": "LF 2027 au JORADP (mesures douanières à lire dans le texte publié)"
+  },
+  {
+   "sujet": "Domiciliation bancaire — revente en l'état, délai au 31/12/2026",
+   "fait": "Selon Le Matin d'Algérie citant El Khabar, le délai des procédures de domiciliation bancaire des importateurs de marchandises destinées à la revente en l'état est prorogé jusqu'au 31/12/2026 (délai initial de 90 jours). Communiqué officiel non lu.",
+   "source": "Le Matin d'Algérie (presse, d'après El Khabar), 03/12/2026",
+   "url": "https://lematindalgerie.com/importations-alger-change-les-regles-les-operateurs-dans-lincertitude/",
+   "date": "2026-12-03",
+   "statut": "à confirmer",
+   "portee": "veille",
+   "officiel_a_verifier": "communiqué du ministère du Commerce extérieur"
   }
  ]
 }
