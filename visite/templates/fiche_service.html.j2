@@ -1,0 +1,97 @@
+{#- Fiche technique remise au service (modèle « service ») : document sobre, rédigé comme une pièce de bureau.
+    Pas de logo, pas d'empreinte, pas de codes couleur : en-tête de la société qui déclare, références, description en prose,
+    récapitulatif, cadre de visite et signature du déclarant. Textes dans dossier.json : fiche_service et articles[].fiche. -#}
+{%- set dec = d.declaration -%}{%- set fs = d.fiche_service -%}{%- set soc = d.parties.declarant_societe -%}{%- set arts = d.articles -%}
+{%- set pays = {'DE': 'Allemagne', 'IT': 'Italie', 'FR': 'France', 'CN': 'Chine', 'IN': 'Inde', 'ES': 'Espagne', 'TR': 'Turquie', 'US': 'États-Unis', 'JP': 'Japon', 'CH': 'Suisse', 'GB': 'Royaume-Uni', 'NL': 'Pays-Bas', 'BE': 'Belgique', 'AT': 'Autriche', 'PL': 'Pologne'} -%}
+{%- macro entete() -%}
+<div class="lh"><div class="soc"><div class="nom">{{ soc.nom }}</div><div>Commissionnaire en douane, agrément n° {{ soc.agrement }}</div><div>{{ soc.adresse }}</div></div>
+<div class="dt">{{ fs.lieu_signature }}, le {{ date_fiche }}</div></div>
+{%- endmacro -%}
+{%- macro pied() -%}<div class="ft"><span>{{ soc.nom }} - Fiche technique - D10 n° {{ dec.numero }}</span><span>Page {PAGE}</span></div>{%- endmacro -%}
+{%- macro article(a) -%}{%- set f = a.fiche -%}{%- set q = a.quantite -%}
+<div class="art"><h3>Article {{ a.num }} : {{ f.titre }}</h3>
+<table class="id"><tr><td class="k">Facture</td><td colspan="3">{{ f.designation_facture }}</td></tr>
+<tr><td class="k">Référence</td><td>{{ f.reference }}</td><td class="k">Quantité</td><td>{{ q.nombre|n }} {{ q.unite }}</td></tr>
+<tr><td class="k">Origine</td><td>{{ pays.get(a.origine, a.origine) }}</td><td class="k">Position déclarée</td><td>{{ a.code_sh|sh }}</td></tr></table>
+{% for p in f.texte %}<p>{{ p|fr }}</p>{% endfor %}
+<p class="vis"><b>À la visite&nbsp;:</b> {{ f.visite|fr }}</p></div>
+{%- endmacro -%}
+{%- macro recap() -%}
+<h2>2. Marchandises déclarées</h2>
+<table class="rc"><tr><th>Art.</th><th>Désignation</th><th>Position déclarée</th><th>Origine</th><th class="r">Qté</th><th class="r">Facture (EUR)</th><th class="r">Valeur en douane (DA)</th></tr>
+{% for a in arts %}<tr><td>{{ a.num }}</td><td>{{ a.fiche.recap }}</td><td>{{ a.code_sh|sh }}</td><td>{{ pays.get(a.origine, a.origine) }}</td><td class="r">{{ a.quantite.nombre|n }}</td><td class="r">{{ a.valeur_facture|n(2) }}</td><td class="r">{{ a.valeur_da|n }}</td></tr>{% endfor %}
+<tr><td></td><td colspan="4">Fret aérien, réparti entre les articles au prorata de leur valeur</td><td class="r">{{ dec.fret|n(2) }}</td><td></td></tr>
+<tr class="tot"><td></td><td colspan="3">Total {{ dec.incoterm }} Alger aéroport</td><td class="r">{{ arts|sum(attribute='quantite.nombre')|n }}</td><td class="r">{{ dec.montant_facture|n(2) }}</td><td class="r">{{ dec.valeur_da|n }}</td></tr></table>
+<p class="pd">{{ fs.pied|fr }}</p>
+{%- endmacro -%}
+{%- macro machine() -%}<h2>3. La machine</h2>
+<p>{{ fs.machine|fr }}</p>
+{% if fs.note_fabricant %}<p class="nb">{{ fs.note_fabricant }}</p>{% endif %}
+{%- endmacro -%}
+{%- macro fin() -%}
+<h2>5. Pièces jointes et visite</h2>
+<ul class="pj">{% for x in fs.pieces_jointes %}<li>{{ x }}</li>{% endfor %}</ul>
+<table class="vs"><tr><td class="k">Lieu de visite</td><td>{{ d.visite.lieu }}</td><td class="k">Date</td><td>{{ d.visite.date }}</td></tr>
+<tr><td class="k">Inspecteur</td><td>{{ d.visite.inspecteur }}</td><td class="k">Agent</td><td>{{ d.visite.agent }}</td></tr>
+<tr><td class="k">Observations</td><td colspan="3" class="obs"></td></tr></table>
+<div class="sg"><div>Fait à {{ fs.lieu_signature }}, le {{ date_fiche }}</div><div class="q">Le déclarant en douane</div><div class="nm">{{ d.meta.declarant.nom }}</div><div class="cs">(cachet et signature)</div></div>
+{%- endmacro -%}
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Fiche technique - D10 {{ dec.numero }}</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Carlito,Calibri,"Liberation Sans",Arial,sans-serif;font-size:10.5pt;line-height:1.32;color:#1b1b1b}
+.page{width:210mm;height:297mm;padding:13mm 19mm 20mm 21mm;position:relative;overflow:hidden;page-break-after:always}
+.page:last-child{page-break-after:auto}
+.lh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.2pt solid #1f3864;padding-bottom:2.5mm;margin-bottom:4mm;font-size:9pt;color:#333}
+.lh .nom{font-size:13pt;font-weight:bold;color:#1f3864;letter-spacing:.2pt}
+.lh .dt{font-size:10pt;color:#1b1b1b}
+h1{font-size:16pt;text-align:center;margin:2mm 0 1mm;color:#1f3864}
+.st{text-align:center;font-size:11.5pt;margin:0 0 4mm}
+h2{font-size:11.5pt;color:#1f3864;margin:4mm 0 2mm;border-bottom:.6pt solid #b4c0d8;padding-bottom:.8mm}
+h3{font-size:10.8pt;margin:0 0 1.5mm;color:#1b1b1b}
+p{margin:0 0 2mm;text-align:justify}
+table{border-collapse:collapse;width:100%}
+td,th{border:.5pt solid #8e8e8e;padding:.9mm 1.8mm;vertical-align:top}
+th{background:#d9e2f3;font-weight:bold;text-align:left;font-size:9.6pt}
+.ref td.k{width:27mm;background:#f2f2f2;font-weight:bold}
+.ref td{font-size:10pt}
+.art{margin:0 0 4mm;break-inside:avoid}
+.id{margin:0 0 2mm;font-size:9.8pt}
+.id td.k{width:29mm;background:#f2f2f2;font-weight:bold}
+.vis{font-size:10pt}
+.rc{font-size:9.8pt;margin-bottom:2mm}
+.rc .r,.rc th.r{text-align:right}
+.rc .tot td{font-weight:bold;background:#f2f2f2}
+.pd{font-size:9.8pt}
+.pj{margin:0 0 4mm;padding-left:6mm}
+.pj li{margin:0 0 .8mm}
+.vs{font-size:10pt;margin:2mm 0 5mm}
+.vs td{height:8mm}
+.vs td.k{width:30mm;background:#f2f2f2;font-weight:bold}
+.vs td.obs{height:16mm}
+.sg{margin-left:auto;width:72mm;text-align:center;font-size:10.5pt}
+.sg .q{margin-top:2mm}.sg .nm{font-weight:bold;margin-top:1mm}.sg .cs{font-size:9pt;color:#555;margin-top:1mm;height:14mm}
+.nb{font-size:9pt;color:#444;margin-top:2mm}
+.ft{position:absolute;left:21mm;right:19mm;bottom:10mm;display:flex;justify-content:space-between;font-size:8.3pt;color:#666;border-top:.5pt solid #bbb;padding-top:1.5mm}
+</style></head><body>
+
+{#- Plan de mise en page : fiche_service.pages, par exemple [["recap"], ["machine", 1, 2, 3], [4, 5, "fin"]].
+    La page 1 porte toujours l'en-tête, les références et l'objet. Ordre des rubriques : 1 objet, 2 marchandises,
+    3 machine, 4 description, 5 pièces jointes et visite. Sans plan : deux articles par page. -#}
+{%- set nums = arts|map(attribute='num')|list -%}
+{%- if fs.pages -%}{%- set plan = fs.pages -%}
+{%- else -%}{%- set lots = nums|batch(2)|list -%}
+{%- set plan = [['recap', 'machine']] + (lots[:-1] + ([lots[-1] + ['fin']] if lots[-1]|length == 1 else [lots[-1], ['fin']])) -%}{%- endif -%}
+{%- set premier = nums[0] -%}
+{%- for page in plan %}
+<section class="page">{{ entete() }}
+{% if loop.first %}<h1>{{ fs.titre }}</h1>
+<div class="st">{{ fs.sous_titre }}</div>
+<table class="ref">{% for k, v in fs.references %}<tr><td class="k">{{ k }}</td><td>{{ v|fr }}</td></tr>{% endfor %}</table>
+<h2>1. Objet</h2>
+<p>{{ fs.objet|fr }}</p>{% endif %}
+{% for x in page %}{% if x == 'recap' %}{{ recap() }}{% elif x == 'machine' %}{{ machine() }}{% elif x == 'fin' %}{{ fin() }}{% else %}{% if x == premier %}<h2>4. Description des marchandises</h2>{% endif %}{{ article(arts|selectattr('num', 'equalto', x)|first) }}{% endif %}{% endfor %}
+{{ pied() }}</section>
+{%- endfor %}
+</body></html>

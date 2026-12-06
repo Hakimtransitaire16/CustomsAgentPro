@@ -37,7 +37,9 @@ Pour chaque article, `description` contient :
 - `usages`, `n_est_pas`, `identification` (listes).
 
 On remplit aussi `technique` et `visite` (lieu, inspecteur, agent).
-- Une valeur qui ne vient pas du dossier porte **« † indicatif »** (la FDS du fabricant fait foi).
+
+Fiche remise au service : `meta.modele_fiche = "fiche_service.html.j2"`. On rédige `fiche_service` (références, objet, machine ou contexte, pied, pièces jointes, plan `pages`) et, pour chaque article, `fiche` (titre, désignation de la facture, référence, recap, `texte` en paragraphes, `visite`). Ton de pièce de bureau rédigée par le déclarant : phrases simples et variées, aucun tiret cadratin, point médian ni flèche, pas de liste « ce qu'elle n'est pas », pas de données internes. Poids par article absents si le D10 les a répartis au prorata (totaux seulement).
+- Une valeur qui ne vient pas du dossier porte **« † indicatif »** (la FDS du fabricant fait foi) ; dans la fiche service : **(*)**.
 - Une référence externe est citée.
 - Un dessin porte **« ILLUSTRATION »**.
 

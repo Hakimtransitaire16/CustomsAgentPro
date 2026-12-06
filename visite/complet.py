@@ -141,7 +141,7 @@ def construire(d: dict, fiche_pdf: Path, sortie: Path) -> Path:
         if a:
             t = re.sub(r"^\([^)]*\)\s*", "", a["texte"]).strip()
             t = re.split(r"\s(?:CHAPITRE|Section \d)\s", t)[0]
-            textes.append((f"{'LF 2026' if instr.startswith('Loi') else 'Code des douanes'}, art. {a['article']}", t[:700] + ("…" if len(t) > 700 else "")))
+            textes.append((f"{'LF 2026' if instr.startswith('Loi') else 'Code des douanes'}, art. {a['article']}", t[:480] + ("…" if len(t) > 480 else "")))
     nb_fiche = len(PdfReader(str(fiche_pdf)).pages)
     from . import exigences, expertise
     mq = TPL.parent / "marque.json"

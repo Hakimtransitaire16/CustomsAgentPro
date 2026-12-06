@@ -92,6 +92,25 @@ class TestVisite(unittest.TestCase):
         self.assertNotIn("N° Gros", html)
         self.assertIn("Localisation (case 35)", html)
 
+    def test_fiche_service_sobre(self):
+        """Modèle « service » : pièce de bureau sans empreinte ni marques d'outil, avec signature et cadre de visite."""
+        d = copy.deepcopy(self.d)
+        d["meta"]["modele_fiche"] = "fiche_service.html.j2"
+        d["fiche_service"] = {"titre": "FICHE TECHNIQUE", "sous_titre": "Essai", "lieu_signature": "Blida",
+                              "references": [["Déclaration", d["declaration"]["numero"]]], "objet": "Objet : essai ; fin",
+                              "machine": "Machine", "pieces_jointes": ["D10"], "pied": "Pied"}
+        for a in d["articles"]:
+            a["fiche"] = {"titre": "Article d'essai", "designation_facture": a["designation"], "reference": "REF-1",
+                          "recap": "Essai", "texte": ["Texte de description"], "visite": "marquage"}
+        html = render.html(d)
+        self.assertIn("Fait à Blida", html)
+        self.assertIn("Lieu de visite", html)
+        self.assertIn(d["meta"]["declarant"]["nom"], html)
+        self.assertIn("essai ; fin", html)          # espace insécable avant « ; » (typographie française)
+        for mot in ("SHA-256", "empreinte", "—"):
+            self.assertNotIn(mot, html)
+        self.assertRegex(html, r"Page 1 / \d")
+
     def test_sources_presentes_seulement(self):
         f = render.filtre_pieces({"documents": [{"code": "D10"}, {"code": "BL"}, {"code": "DOC"}]})
         self.assertEqual(f("Facture · colisage · B/L"), "B/L · document du fournisseur")

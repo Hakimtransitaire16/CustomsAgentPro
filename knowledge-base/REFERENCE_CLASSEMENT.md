@@ -54,4 +54,7 @@ Le classement se tranche **avant** l'exonération ou le régime fiscal, jamais l
 
 | Date | Marchandise | Position déclarée | Position la plus probable | Sources décisives | Enjeu |
 |---|---|---|---|---|---|
+| 2026-12-06 | Générateur de vide pneumatique (éjecteur Venturi, boîtier aluminium, électrovanne intégrée), pièce de blistéreuse | 7326.90.99.00 (DD 30 %) | 8414.10.10.00 « pompes à vide à commande non mécanique » (DD 5 %) | libellé 73.26 (fer ou acier) ; libellé 84.14 ; RGI 1 et 6 ; code UE publié par le fabricant 8414 10 89 | trop-perçu DD + TVA ≈ 26 % de la valeur ; amende de 25 000 DA possible (art. 319 a) pour inexactitude |
+| 2026-12-06 | Électrovanne 2/2 voies pour l'eau, 24 V, corps laiton | 8481.40.94.00 « soupapes de trop-plein ou de sûreté, à commande électrique » (DD 15 %) | 8481.80.99.00 (DD 5 %) | libellé de la sous-position 8481.40 (sûreté, trop-plein) ; RGI 1 et 6 | trop-perçu DD + TVA ≈ 12 % de la valeur |
+| 2026-12-06 | Indicateur de position mécanique (compteur de tours de broche) | 9029.20.99.00 (indicateurs de vitesse) | 9029.10.10.00 « compteurs de tours » ; code UE du fournisseur 9031 80 20 | libellés 9029.10 et 9029.20 ; RGI 6 | aucun (DD 5 % partout) |
 | 2026-11-14 | Mécanisme de dosage pour stylo injecteur d'insuline, présenté seul | 3926.90.99.90 (DD 30 %, exonéré régime 401) | 9018.39.99.00 (DD 5 %) | ch. 39 note 2 u) ; ch. 90 note 2 b) ; RGI 1, 2 a), 6 ; RTC 062/DGD du 10.12.2025 (stylo doseur non monté) | perte de l'exonération art. 39 LF 2001 (ch. 90 non cité) : DD + TVA exigibles |

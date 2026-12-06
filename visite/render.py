@@ -171,9 +171,14 @@ def filtre_pieces(d):
     return f
 
 
-def html(d, modele="fiche_visite.html.j2", **kw):
+def html(d, modele=None, **kw):
+    """Fiche remise au service. Le modèle se choisit par dossier (meta.modele_fiche) :
+    « fiche_service.html.j2 » donne une pièce de bureau sobre (textes dans fiche_service et articles[].fiche),
+    « fiche_visite.html.j2 » (par défaut) le plan complet des cases du D10."""
+    modele = modele or (d.get("meta") or {}).get("modele_fiche") or "fiche_visite.html.j2"
     env = Environment(loader=FileSystemLoader(TPL), autoescape=False)
-    env.filters.update(n=n, sh=sh, add_suffix=lambda s, suf: f"{s}{suf}", pieces=filtre_pieces(d))
+    env.filters.update(n=n, sh=sh, add_suffix=lambda s, suf: f"{s}{suf}", pieces=filtre_pieces(d),
+                       fr=lambda s: re.sub(r" ([;:!?»])", "\u00a0\\1", str(s)).replace("« ", "«\u00a0"))
     env.globals.update(icon=icon, taxe=taxe, total_art=lambda a: sum(0 if t.get("exonere") else t["montant"] for t in a["taxes"]))
     out = env.get_template(modele).render(**contexte(d, **kw))
     pages = out.count("{PAGE}")
