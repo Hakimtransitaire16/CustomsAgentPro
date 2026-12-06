@@ -156,6 +156,11 @@ def chercher(code: str):
         return "correspondance", l, (
             f"{fmt(c)} absent de l'édition 2016 ; ligne de 2016 dont il est issu (mêmes 8 premiers chiffres) : "
             f"{l['code']} — quotité à confirmer dans le tarif en vigueur")
+    if meme_sh6:   # sous-position SH6 de 2016 subdivisée depuis au niveau national (ex. 7318.29.00.00 → 7318.29.10.00)
+        l = meme_sh6[0]
+        return "correspondance", l, (
+            f"{fmt(c)} absent de l'édition 2016 ; ligne de 2016 de la même sous-position {hs6[:4]}.{hs6[4:]} : "
+            f"{l['code']} — subdivision nationale postérieure, quotité à confirmer dans le tarif en vigueur")
     suffixe = [l for l in meme_pos if chiffres(l["code"])[6:] == c[6:]]
     if suffixe:
         l = suffixe[-1]

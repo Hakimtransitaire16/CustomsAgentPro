@@ -178,7 +178,7 @@ def html(d, modele=None, **kw):
     modele = modele or (d.get("meta") or {}).get("modele_fiche") or "fiche_visite.html.j2"
     env = Environment(loader=FileSystemLoader(TPL), autoescape=False)
     env.filters.update(n=n, sh=sh, add_suffix=lambda s, suf: f"{s}{suf}", pieces=filtre_pieces(d),
-                       fr=lambda s: re.sub(r" ([;:!?»])", "\u00a0\\1", str(s)).replace("« ", "«\u00a0"))
+                       fr=lambda s: re.sub(r" ([;:!?»])", "\u00a0\\1", str(s)).replace("« ", "«\u00a0").replace(" (*)", "\u00a0(*)"))
     env.globals.update(icon=icon, taxe=taxe, total_art=lambda a: sum(0 if t.get("exonere") else t["montant"] for t in a["taxes"]))
     out = env.get_template(modele).render(**contexte(d, **kw))
     pages = out.count("{PAGE}")

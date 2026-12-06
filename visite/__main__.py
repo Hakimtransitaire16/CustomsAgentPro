@@ -74,6 +74,14 @@ def cmd_fiche(d, a, visite=None):
     html = render.html(d, fidelite=fid, visite=visite, pngs=pngs)
     pdf = s / f"Fiche_technique_{d['meta']['id']}.pdf"
     deb = render.pdf(html, pdf)
+    if (d.get("meta") or {}).get("modele_fiche") == "fiche_service.html.j2":
+        # pièce de bureau : auteur = déclarant, créateur = société qui déclare
+        from pypdf import PdfReader, PdfWriter
+        w = PdfWriter(clone_from=PdfReader(str(pdf)))
+        w.add_metadata({"/Title": f"Fiche technique - D10 {d['declaration']['numero']}", "/Author": d["meta"]["declarant"]["nom"],
+                        "/Creator": d["parties"]["declarant_societe"]["nom"], "/Producer": d["parties"]["declarant_societe"]["nom"]})
+        with open(pdf, "wb") as fh:
+            w.write(fh)
     corpus = "".join(ocr.corpus(pngs, s / "ocr_corpus.json").values()) if pngs else ""
     rel = verify.relire(pdf, d, corpus)
     (s / "relecture.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
