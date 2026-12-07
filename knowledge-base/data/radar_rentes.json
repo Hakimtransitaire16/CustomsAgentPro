@@ -1,7 +1,7 @@
 {
   "_notice": "Radar des rentes du déclarant. Lu par l'Analyse 360° (visite/expertise.py) et par le moteur de recherche. Mis à jour par la veille quotidienne et mensuelle. Chaque chiffre porte sa source et sa date ; ce qui n'est pas confirmé par un texte officiel est marqué « à confirmer ».",
   "source": "Leçon 1 — La rente qui endort : Norvège × Algérie (knowledge-base/cours/LECON_01_RENTE_NORVEGE_ALGERIE.md)",
-  "maj": "2026-12-06",
+  "maj": "2026-12-07",
   "regles": [
     {"id": "R1", "fr": "Mesurer toute richesse en rente perpétuelle réelle, en monnaie forte (euro ou dollar) : C = r × V.", "ar": "قِس كل ثروة بريعها الدائم الحقيقي بعملة قوية (الأورو أو الدولار).", "application": "Objectif 100 Md$ à 3 % réel = 3 Md$ par an (knowledge-base/OBJECTIF.md) ; un plan se juge à ce qu'il rapporte sans entamer le capital.", "outil": "retrait_soutenable, capital_necessaire, rendement_reel"},
     {"id": "R2", "fr": "Classer chaque source de valeur : rente directe, rente indirecte ou compétence.", "ar": "صنّف كل مصدر قيمة: ريع مباشر، ريع غير مباشر، أو كفاءة.", "application": "On construit sur la compétence ; une rente indirecte s'utilise, on ne bâtit pas dessus.", "outil": "rente_economique"},
@@ -37,10 +37,10 @@
       "id": "programme_importation",
       "famille": "indirecte",
       "nom": "Programme d'importation / visa de quantité",
-      "fait": "La quantité autorisée est limitée : celui qui détient le programme capte l'écart entre le prix du marché et le coût complet. Depuis le 02/12/2026, le PPI des opérateurs de production devient annuel (2027) au lieu de semestriel ; dépôt sur la plateforme du 03/12/2026 au 28/02/2027 : la rente dure 12 mois au lieu de 6 et le risque de révision en cours d'année baisse.",
-      "sources": ["Communiqué du ministère du Commerce extérieur du 02/12/2026 (APS, 03/12/2026 ; TSA, 02/12/2026)"],
-      "risque": "Disparaît ou change par décision administrative ; un opérateur qui manque le dépôt du 28/02/2027 reste sans visa pour l'année.",
-      "opportunite": "Rente indirecte légale : préparer et contrôler les dossiers PPI 2027 des producteurs (quantités, SH, valeurs en euro) et réutiliser ces données pour la domiciliation et le D10 (R6).",
+      "fait": "La quantité autorisée est limitée : celui qui détient le programme capte l'écart entre le prix du marché et le coût complet. Depuis le 02/12/2026, le PPI des opérateurs de production devient annuel (2027) au lieu de semestriel ; dépôt du 03/12/2026 au 28/02/2027. Le 06/12/2026, le ministère étend la programmation annuelle à la revente en l'état : plateforme import.mcepe.gov.dz ouverte du 07/12/2026 au 28/02/2027. Les deux familles d'importateurs ont la même fenêtre : la rente dure 12 mois au lieu de 6 et le risque de révision en cours d'année baisse.",
+      "sources": ["Communiqué du ministère du Commerce extérieur du 02/12/2026 (APS, 03/12/2026 ; TSA, 02/12/2026)", "Communiqué du ministère du Commerce extérieur du 06/12/2026, revente en l'état (TSA, 07/12/2026 ; Algérie Eco, 07/12/2026)"],
+      "risque": "Disparaît ou change par décision administrative ; un opérateur (production ou revente en l'état) qui manque le dépôt du 28/02/2027 reste sans visa pour l'année 2027.",
+      "opportunite": "Rente indirecte légale : préparer et contrôler les dossiers PPI 2027 des producteurs et des revendeurs en l'état (quantités, SH, valeurs en euro) et réutiliser ces données pour la domiciliation et le D10 (R6).",
       "signal_dossier": ["champ:programme"]
     },
     {
@@ -56,8 +56,8 @@
       "famille": "indirecte",
       "nom": "Écart entre change officiel et change parallèle",
       "fait": "L'accès au change officiel vaut l'écart avec le marché parallèle ; il pousse à la surfacturation ou à la sous-facturation selon le sens de l'opération.",
-      "releve": "Euro : 150,0833 DA (vente, Banque d'Algérie, 03/12/2026) contre 278 DA au marché parallèle (04/12/2026) : rapport 1,852, écart 85 % (Algérie 360, presse).",
-      "sources": ["Algérie 360, 04/12/2026"],
+      "releve": "Euro : 150,07 DA (vente, Banque d'Algérie, 07/12/2026) contre 277 DA au marché parallèle (vente, 07/12/2026) : rapport 1,846, écart 85 %. Dollar : 138,7044 DA (Banque d'Algérie, 07/12/2026) contre 252 DA (vente, parallèle) : rapport 1,817, écart 82 %. Contrôle R3 : parité implicite officielle 150,0504 ÷ 138,7044 = 1,0818 contre EUR/USD 1,0801 (Banque de France, 04/12/2026) : cohérent. Relevé précédent : 150,0833 contre 278 DA (03-04/12/2026).",
+      "sources": ["ObservAlgérie, 07/12/2026", "Algérie Zoom, 07/12/2026", "Banque de France, parités du 04/12/2026", "Algérie 360, 04/12/2026"],
       "risque": "Risque de valeur en douane : un prix unitaire anormal se repère par controle_coherence.",
       "signal_dossier": ["controle:prix_unitaire"]
     },

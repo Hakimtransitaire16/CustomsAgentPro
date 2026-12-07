@@ -1,6 +1,6 @@
 {
  "_notice": "Faits relevés dans des sources secondaires (presse, cabinets, administrations étrangères) en attendant le texte officiel. Chaque fait porte sa source et sa date ; il doit être confirmé au Journal officiel ou au texte DGD avant d'être appliqué.",
- "releve_le": "2026-12-06",
+ "releve_le": "2026-12-07",
  "faits": [
   {
    "sujet": "DAPS — base légale",
@@ -259,6 +259,15 @@
    "statut": "à confirmer",
    "portee": "veille",
    "officiel_a_verifier": "communiqué du ministère du Commerce extérieur"
+  },
+  {
+   "sujet": "PPI 2027 — revente en l'état, programmation annuelle",
+   "fait": "Communiqué du ministère du Commerce extérieur et de la Promotion des exportations du 06/12/2026 : la programmation annuelle des importations est étendue aux biens et marchandises destinés à la revente en l'état. Plateforme import.mcepe.gov.dz ouverte du 07/12/2026 au 28/02/2027 pour le dépôt des PPI 2027 ; inscription obligatoire, dépôt dans les délais, informations exactes et précises.",
+   "source": "Communiqué du ministère relayé par TSA (07/12/2026) et Algérie Eco (07/12/2026, citant l'APS)",
+   "url": "https://algerie-eco.com/2026/12/07/importations-ouverture-de-la-plateforme-de-depot-des-ppi-pour-la-revente-en-letat/",
+   "date": "2026-12-06",
+   "portee": "tous",
+   "officiel_a_verifier": "texte du communiqué sur le site du ministère (commerce.gov.dz)"
   }
  ]
 }
