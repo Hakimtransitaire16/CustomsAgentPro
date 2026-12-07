@@ -231,6 +231,30 @@
    "date": "2026-12-06",
    "statut": "à confirmer",
    "portee": "dossier"
+  },
+  {
+   "sujet": "Prime de risque actions Algérie (Damodaran, janvier 2026)",
+   "fait": "Algérie (non notée) : écart de défaut 3,83 %, prime pays 5,83 %, prime de risque actions totale 10,06 % ; taux du Trésor américain à 10 ans 4,18 % au 01/01/2026. Coût des fonds propres en dollars ≈ 14,2 % pour un bêta de 1 (visite/gestion.py cout_fonds_propres).",
+   "source": "Aswath Damodaran, NYU Stern, « Country Default Spreads and Risk Premiums », mis à jour le 05/01/2026, https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html ; Data Update 4 for 2026",
+   "date": "2026-12-07",
+   "statut": "à confirmer",
+   "portee": "finance"
+  },
+  {
+   "sujet": "Bourse d'Alger au 30/06/2026",
+   "fait": "Capitalisation 743,64 Md DA au 30/06/2026 ; CPA 460 Md DA et BDL 206,36 Md DA, soit 89,6 % du marché. Dix sociétés cotées en actions depuis juillet 2026 (introductions de CRAPC et AYRADE). Dispense des frais d'introduction pour les startups jusqu'en 2028, plafonnée à 500 M DA par opération.",
+   "source": "Maghreb Émergent d'après le bulletin semestriel de la COSOB (S1 2026), https://maghrebemergent.news/fr/bourse-dalger-90-du-marche-detenu-par-deux-banques/ ; APS, 09/07/2026",
+   "date": "2026-12-07",
+   "statut": "à confirmer",
+   "portee": "finance"
+  },
+  {
+   "sujet": "Valeur des équipes de Formule 1 (Forbes, novembre 2026)",
+   "fait": "Ferrari 9,5 Md$, Mercedes 9,2 Md$ (CA 2025 855 M$), McLaren 7,6 Md$ ; valeur moyenne 5,2 Md$ contre 3,6 Md$ en 2025. Sportico : Mercedes 7,75 Md$. Transaction Kurtz (novembre 2025) : 300 M$ pour 5 % de l'équipe, soit 6 Md$. Droit d'entrée anti-dilution : 450 M$ (Cadillac, 2026).",
+   "source": "The Race d'après Forbes, 20/11/2026, https://www.the-race.com/business/formula-1-team-values-jump-47-in-2026-as-they-near-10bn/ ; Reuters via NST, 13/11/2026 ; BBC via AOL, 2025 ; Jalopnik",
+   "date": "2026-12-07",
+   "statut": "à confirmer",
+   "portee": "finance"
   }
  ]
 }

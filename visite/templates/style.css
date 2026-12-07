@@ -443,3 +443,5 @@ table.cls .sub{font-size:6.6pt;color:var(--muted);margin-top:.5mm;letter-spacing
 .arl i{font-style:normal;font-family:Lora,serif;font-size:8pt;color:var(--brass);margin-right:1.6mm;letter-spacing:0}
 .arv{font-size:7.7pt;line-height:1.42;color:var(--ink)}
 .arv ul{margin:0;padding-left:3.2mm}.arv li{margin:.2mm 0}
+
+.dt-t{margin-top:1.6mm;font-size:7.2pt}.dt-t th{font-size:6.6pt;text-align:left}.dt-t td{padding:.7mm 1.4mm}.dt-t td.k{width:19%;color:var(--ink2);background:var(--panel)}

@@ -21,6 +21,14 @@ Usage en ligne de commande :
   Objectif (knowledge-base/OBJECTIF.md) :
   python -m visite gestion objectif    DEPART CIBLE CROISSANCE    # 1e6 1e11 0.4 → 34,2 ans
   python -m visite gestion valeur      BENEFICE_ANNUEL MULTIPLE   # 5e9 20 → 100 Md
+  Veille finance du 07/12/2026 (knowledge-base/cours/VEILLE_FINANCE_2026-12-07.md) :
+  python -m visite gestion tcac        DEPART ARRIVEE ANNEES      # 50e6 2.6e9 13 → 35,5 %
+  python -m visite gestion versements  VERSEMENT TAUX N [1=début] # 50000 0.12 10 → 877 437
+  python -m visite gestion dca         MONTANT PRIX1 PRIX2 …      # 100 10 5 8 → coût moyen 7,06
+  python -m visite gestion coe         SANS_RISQUE BETA PRIME_MATURE [PRIME_PAYS]   # 0.0418 1 0.0423 0.0583
+  python -m visite gestion devise      RENDEMENT_LOCAL DEPRECIATION
+  python -m visite gestion decomposition CA0 MULTIPLE0 CA1 MULTIPLE1
+  python -m visite gestion ratios      cle=valeur …               # dette=3 fonds_propres=1 ca=90 ca_n1=100
 """
 from __future__ import annotations
 
@@ -257,12 +265,129 @@ def benefice_necessaire(valeur: float, multiple: float = 20.0) -> float:
     return valeur / multiple
 
 
+# ------------------------------------------------------------------ veille finance du 07/12/2026
+# Analyse de 55 captures (Devidasan, Slegers, Toto Wolff, Damodaran) :
+# knowledge-base/cours/VEILLE_FINANCE_2026-12-07.md ; registre R3 : knowledge-base/data/controle_chiffres.json.
+def tcac(depart: float, arrivee: float, annees: float) -> float:
+    """Taux de croissance annuel composé : (arrivée / départ)^(1/n) − 1.
+    Exemple : mise estimée de 50 M$ (2013) devenue 2,6 Md$ (2026) → 35,5 % par an."""
+    if depart <= 0 or arrivee <= 0 or annees <= 0:
+        raise ValueError("départ, arrivée et durée strictement positifs exigés")
+    return (arrivee / depart) ** (1 / annees) - 1
+
+
+def valeur_future_versements(versement: float, taux: float, n: int, debut: bool = False) -> float:
+    """Valeur acquise par n versements égaux capitalisés : V × ((1 + r)^n − 1) / r, × (1 + r) s'ils ont lieu
+    en début de période. 50 000 par an à 12 % pendant 10 ans : 877 437 (fin) ou 982 729 (début)."""
+    if taux == 0:
+        v = versement * n
+    else:
+        v = versement * ((1 + taux) ** n - 1) / taux
+    return v * (1 + taux) if debut else v
+
+
+def cout_moyen_periodique(montant: float, prix: list[float]) -> dict:
+    """Versement d'un montant fixe à chaque période (SIP, « dollar-cost averaging ») : on achète plus d'unités
+    quand le prix baisse. Coût moyen = moyenne harmonique des prix, toujours ≤ prix moyen (arithmétique).
+    Cela lisse le risque de calendrier ; cela n'augmente pas le rendement attendu."""
+    if montant <= 0 or not prix or any(p <= 0 for p in prix):
+        raise ValueError("montant et prix strictement positifs exigés")
+    unites = sum(montant / p for p in prix)
+    return dict(unites=unites, investi=montant * len(prix), cout_moyen=montant * len(prix) / unites,
+                prix_moyen=sum(prix) / len(prix))
+
+
+def cout_fonds_propres(sans_risque: float, beta: float, prime_mature: float, prime_pays: float = 0.0) -> float:
+    """Rendement exigé par un actionnaire (MEDAF élargi au risque pays, méthode Damodaran) :
+    k = taux sans risque + β × (prime d'un marché mature + prime pays).
+    Algérie, janvier 2026 : 4,18 % + 1 × (4,23 % + 5,83 %) = 14,24 % en dollars."""
+    return sans_risque + beta * (prime_mature + prime_pays)
+
+
+def rendement_en_devise(rendement_local: float, depreciation: float) -> float:
+    """Rendement mesuré en monnaie forte d'un placement en monnaie locale (R1) :
+    (1 + rendement local) / (1 + dépréciation de la monnaie locale) − 1."""
+    return (1 + rendement_local) / (1 + depreciation) - 1
+
+
+def decomposition_valeur(ca0: float, multiple0: float, ca1: float, multiple1: float) -> dict:
+    """Valeur = chiffre d'affaires × multiple. Sépare ce que la hausse doit à l'activité (CA) et à la
+    réévaluation (multiple) ; la part se lit en logarithmes, qui s'additionnent."""
+    if min(ca0, multiple0, ca1, multiple1) <= 0:
+        raise ValueError("valeurs strictement positives exigées")
+    f_ca, f_m = ca1 / ca0, multiple1 / multiple0
+    total = f_ca * f_m
+    part_m = math.log(f_m) / math.log(total) if total != 1 else 0.0
+    return dict(valeur0=ca0 * multiple0, valeur1=ca1 * multiple1, facteur_total=total,
+                facteur_ca=f_ca, facteur_multiple=f_m, part_multiple=part_m)
+
+
+SEUILS_ALERTE = dict(endettement=2.0, liquidite=1.0, incorporels=0.5)
+
+
+def _croissance(x1: float | None, x0: float | None) -> float | None:
+    return None if x1 is None or not x0 else x1 / x0 - 1
+
+
+def ratios_alerte(c: dict, seuils: dict | None = None) -> list[dict]:
+    """Signaux d'alerte des états financiers (Pieter Slegers, « Red Flags », novembre 2026), appliqués à un
+    client avant de lui faire crédit. `c` contient ce qu'on a, exercice n et n−1 (suffixe _n1) :
+    dette, fonds_propres, actif_courant, passif_courant, incorporels, total_actif, ca, creances,
+    fournisseurs, charges_exploitation, resultat_net, flux_exploitation.
+    Seuils d'usage, à comparer à la médiane du secteur : une banque ou une grande surface les franchit normalement."""
+    s = {**SEUILS_ALERTE, **(seuils or {})}
+    g = c.get
+    alertes: list[dict] = []
+
+    def alerte(code, valeur, seuil, message):
+        alertes.append(dict(code=code, valeur=valeur, seuil=seuil, message=message))
+
+    if g("dette") is not None and g("fonds_propres"):
+        r = g("dette") / g("fonds_propres")
+        if g("fonds_propres") < 0 or r > s["endettement"]:
+            alerte("BIL-1", r, s["endettement"], "Endettement excessif (dette / fonds propres)")
+    if g("actif_courant") is not None and g("passif_courant"):
+        r = g("actif_courant") / g("passif_courant")
+        if r < s["liquidite"]:
+            alerte("BIL-2", r, s["liquidite"], "Liquidité générale faible : dettes à court terme mal couvertes")
+    if g("incorporels") is not None and g("total_actif"):
+        r = g("incorporels") / g("total_actif")
+        if r > s["incorporels"]:
+            alerte("BIL-3", r, s["incorporels"], "Actif dominé par les incorporels (écarts d'acquisition)")
+    g_ca = _croissance(g("ca"), g("ca_n1"))
+    for code, cle, message in (("BIL-4", "creances", "Créances clients plus rapides que le chiffre d'affaires : encaissement en question"),
+                               ("TFT-4", "fournisseurs", "Dettes fournisseurs plus rapides que le chiffre d'affaires : paiements retardés"),
+                               ("RES-5", "charges_exploitation", "Charges d'exploitation plus rapides que le chiffre d'affaires")):
+        gx = _croissance(g(cle), g(cle + "_n1"))
+        if gx is not None and g_ca is not None and gx > g_ca:
+            alerte(code, gx, g_ca, message)
+    if g_ca is not None and g_ca < 0:
+        alerte("RES-1", g_ca, 0.0, "Chiffre d'affaires en baisse")
+    if g("resultat_net") is not None and g("resultat_net") < 0:
+        alerte("RES-2", g("resultat_net"), 0.0, "Résultat net négatif")
+    if g("flux_exploitation") is not None:
+        if g("flux_exploitation") < 0:
+            alerte("TFT-1", g("flux_exploitation"), 0.0, "Flux de trésorerie d'exploitation négatif")
+        elif g("resultat_net") is not None and g("resultat_net") > 0 and g("flux_exploitation") < g("resultat_net"):
+            alerte("TFT-2", g("flux_exploitation") / g("resultat_net"), 1.0,
+                   "Bénéfice non converti en trésorerie (flux d'exploitation < résultat net)")
+    return alertes
+
+
 # ------------------------------------------------------------------ ligne de commande
 def main(argv: list[str]) -> int:
     if not argv:
         print(__doc__)
         return 1
     op, *v = argv
+    if op == "ratios":
+        comptes = {k: float(x) for k, x in (a.split("=", 1) for a in v)}
+        res = ratios_alerte(comptes)
+        if not res:
+            print("Aucun signal d'alerte sur les comptes fournis.")
+        for a in res:
+            print(f"{a['code']} : {a['message']} (mesure {a['valeur']:,.3f} ; repère {a['seuil']:,.3f})")
+        return 0
     n = [float(x) for x in v]
     if op == "point-mort":
         r = point_mort(*n)
@@ -300,6 +425,23 @@ def main(argv: list[str]) -> int:
         print(f"Années nécessaires : {annees_pour(*n):,.1f} (× {n[1] / n[0]:,.0f} à {n[2]:.0%} par an)")
     elif op == "valeur":
         print(f"Valeur de l'entreprise : {valeur_entreprise(*n):,.0f}")
+    elif op == "tcac":
+        print(f"Croissance annuelle composée : {tcac(*n):.2%} (× {n[1] / n[0]:,.1f} en {n[2]:g} ans)")
+    elif op == "versements":
+        debut = len(n) > 3 and n[3] == 1
+        print(f"Valeur acquise : {valeur_future_versements(n[0], n[1], int(n[2]), debut):,.2f} "
+              f"(versements en {'début' if debut else 'fin'} de période)")
+    elif op == "dca":
+        r = cout_moyen_periodique(n[0], n[1:])
+        print(f"Unités : {r['unites']:,.3f} ; coût moyen : {r['cout_moyen']:,.4f} ; prix moyen : {r['prix_moyen']:,.4f}")
+    elif op == "coe":
+        print(f"Coût des fonds propres : {cout_fonds_propres(*n):.2%}")
+    elif op == "devise":
+        print(f"Rendement en monnaie forte : {rendement_en_devise(*n):.2%}")
+    elif op == "decomposition":
+        r = decomposition_valeur(*n)
+        print(f"Valeur × {r['facteur_total']:,.2f} : activité × {r['facteur_ca']:,.2f}, multiple × {r['facteur_multiple']:,.2f} "
+              f"(part du multiple : {r['part_multiple']:.0%})")
     else:
         print(__doc__)
         return 1

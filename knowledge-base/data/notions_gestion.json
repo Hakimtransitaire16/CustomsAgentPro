@@ -1,7 +1,7 @@
 {
  "_notice": "Notions tirées du cours « Cours expliqués page par page » (knowledge-base/cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md). Les calculs passent par visite/gestion.py (fonction indiquée dans « outil »).",
  "source": "knowledge-base/cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md",
- "count": 36,
+ "count": 44,
  "notions": [
   {
    "id": "rarete",
@@ -398,6 +398,94 @@
    "regle": "Une règle ne vaut que ce que coûte sa violation (plancher du FRR franchi en 2017 ; règle norvégienne tenue).",
    "usage_metier": "Règles écrites sur l'épargne personnelle (R5) ; la transparence comme produit (R6).",
    "outil": ""
+  },
+  {
+   "id": "tcac",
+   "matiere": "finance",
+   "pages": "Veille finance du 07/12/2026 — cours/VEILLE_FINANCE_2026-12-07.md",
+   "fr": "Taux de croissance annuel composé (TCAC) : le rythme annuel constant qui mène d'une valeur de départ à une valeur d'arrivée.",
+   "ar": "معدل النمو السنوي المركب: الوتيرة السنوية الثابتة التي تنقل قيمة البداية إلى قيمة الوصول.",
+   "formule": "TCAC = (arrivée / départ)^(1/n) − 1",
+   "regle": "Un multiple sans durée ne veut rien dire : 52 fois en 13 ans = 35,5 % par an (mise estimée de Toto Wolff dans Mercedes F1).",
+   "usage_metier": "Comparer une réussite annoncée à notre objectif (OBJECTIF.md) et au coût du capital.",
+   "outil": "tcac"
+  },
+  {
+   "id": "valeur_future_versements",
+   "matiere": "finance",
+   "pages": "Veille finance du 07/12/2026 — cours/VEILLE_FINANCE_2026-12-07.md",
+   "fr": "Valeur acquise d'une suite de versements égaux capitalisés (épargne programmée).",
+   "ar": "القيمة المكتسبة لسلسلة دفعات متساوية مرسملة (ادخار مبرمج).",
+   "formule": "VA = V × ((1 + r)^n − 1) / r ; multipliée par (1 + r) si le versement a lieu en début de période",
+   "regle": "Toujours dire la convention : début ou fin de période change le résultat d'un facteur (1 + r). 50 000 par an à 12 % pendant 10 ans : 877 437 ou 982 729.",
+   "usage_metier": "Plan d'épargne personnel en monnaie forte (R5) ; contrôle des tableaux des livres de finance.",
+   "outil": "valeur_future_versements"
+  },
+  {
+   "id": "cout_moyen_periodique",
+   "matiere": "finance",
+   "pages": "Veille finance du 07/12/2026 — cours/VEILLE_FINANCE_2026-12-07.md",
+   "fr": "Versement périodique d'un montant fixe (SIP, « dollar-cost averaging ») : le coût moyen d'achat est la moyenne harmonique des prix.",
+   "ar": "الاستثمار الدوري بمبلغ ثابت: متوسط تكلفة الشراء هو المتوسط التوافقي للأسعار.",
+   "formule": "coût moyen = n / Σ(1 / prix) ≤ prix moyen",
+   "regle": "Lisse le risque de calendrier et impose une discipline ; n'augmente pas le rendement attendu : quand celui-ci est positif, placer tout de suite fait mieux en moyenne.",
+   "usage_metier": "Règle d'engagement d'épargne (R5).",
+   "outil": "cout_moyen_periodique"
+  },
+  {
+   "id": "gestion_passive",
+   "matiere": "finance",
+   "pages": "Veille finance du 07/12/2026 — cours/VEILLE_FINANCE_2026-12-07.md",
+   "fr": "Gestion passive : répliquer un indice à bas coût plutôt que payer un gérant pour le battre.",
+   "ar": "التسيير السلبي: تتبع مؤشر بتكلفة منخفضة بدل الدفع لمسيّر كي يتفوق عليه.",
+   "formule": "",
+   "regle": "SPIVA fin 2025 : 79 % des fonds actifs américains de grandes capitalisations sous l'indice en 2025 ; parmi les meilleurs (premier quart fin 2023), 28,9 % seulement le sont encore fin 2025.",
+   "usage_metier": "Couche réservoir de la vache (R4) quand l'accès légal existe ; le règlement de change de la Banque d'Algérie n'est pas dans la base.",
+   "outil": ""
+  },
+  {
+   "id": "cout_fonds_propres_pays",
+   "matiere": "finance",
+   "pages": "Veille finance du 07/12/2026 — cours/VEILLE_FINANCE_2026-12-07.md",
+   "fr": "Coût des fonds propres avec prime de risque pays (méthode Damodaran) : rendement minimal qu'un actionnaire exige dans un pays risqué.",
+   "ar": "تكلفة الأموال الخاصة مع علاوة مخاطر البلد: أدنى عائد يطلبه المساهم للاستثمار في بلد عالي المخاطر.",
+   "formule": "k = taux sans risque + β × (prime d'un marché mature + prime pays) ; Algérie, janvier 2026 : 4,18 % + 1 × (4,23 % + 5,83 %) = 14,24 % en dollars",
+   "regle": "Un projet en Algérie qui rapporte moins que ce seuil, mesuré en dollars, détruit de la valeur même s'il est bénéficiaire. Rendement en dollars = (1 + rendement en dinars) / (1 + dépréciation du dinar) − 1.",
+   "usage_metier": "Seuil d'acceptation de tout projet chiffré ; conversion des rendements en monnaie forte (R1).",
+   "outil": "cout_fonds_propres, rendement_en_devise"
+  },
+  {
+   "id": "multiple_valorisation",
+   "matiere": "finance",
+   "pages": "Veille finance du 07/12/2026 — cours/VEILLE_FINANCE_2026-12-07.md",
+   "fr": "Valeur = chiffre d'affaires × multiple : la hausse d'une valeur se partage entre l'activité et la réévaluation.",
+   "ar": "القيمة = رقم الأعمال × المضاعف: ارتفاع القيمة يتقاسمه نمو النشاط وإعادة التقييم.",
+   "formule": "ln(V1 / V0) = ln(CA1 / CA0) + ln(M1 / M0)",
+   "regle": "Un multiple qui monte vient souvent d'une rareté (ligue fermée, licence) et peut redescendre. Équipes de F1 : 2,3 fois le CA en 2019, 8,3 fois en 2025 (Forbes) ; droit d'entrée de 450 M$ payé par Cadillac.",
+   "usage_metier": "Séparer compétence et rente (R2) dans toute réussite ; valoriser un projet ou une entreprise.",
+   "outil": "decomposition_valeur"
+  },
+  {
+   "id": "signaux_alerte_comptes",
+   "matiere": "comptabilite",
+   "pages": "Veille finance du 07/12/2026 — cours/VEILLE_FINANCE_2026-12-07.md",
+   "fr": "Signaux d'alerte des états financiers : bilan, compte de résultat et tableau des flux de trésorerie (Pieter Slegers).",
+   "ar": "إشارات الإنذار في القوائم المالية: الميزانية، حساب النتائج وجدول التدفقات النقدية.",
+   "formule": "dette / fonds propres > 2 ; liquidité générale < 1 ; créances ou fournisseurs plus rapides que le CA ; flux d'exploitation < 0 ou < résultat net",
+   "regle": "Seuils d'usage, à comparer à la médiane du secteur et à la tendance sur trois à cinq ans ; le flux de trésorerie prime sur le bénéfice.",
+   "usage_metier": "Fiche de risque d'un client importateur avant toute avance de frais (droits, magasinage, surestaries) ; lecture d'un bilan (principes de prudence et de sincérité).",
+   "outil": "ratios_alerte"
+  },
+  {
+   "id": "biais_survivant",
+   "matiere": "economie",
+   "pages": "Veille finance du 07/12/2026 — cours/VEILLE_FINANCE_2026-12-07.md",
+   "fr": "Biais du survivant : juger une méthode sur les seuls gagnants visibles.",
+   "ar": "انحياز الناجين: الحكم على طريقة من خلال الفائزين الظاهرين فقط.",
+   "formule": "chance d'au moins un succès sur n paris = 1 − (1 − p)^n ; à p = 1 %, 69 paris pour une chance sur deux",
+   "regle": "Un exemple choisi après coup (un investissement devenu milliardaire, un dirigeant diplômé) ne prouve rien : il faut le taux de réussite de tous ceux qui ont essayé.",
+   "usage_metier": "Contrôle des contenus des réseaux sociaux (R3) ; dimensionner les petits paris du barbell (R4).",
+   "outil": "proba_au_moins_un, tentatives_pour"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
   "_notice": "Radar des rentes du déclarant. Lu par l'Analyse 360° (visite/expertise.py) et par le moteur de recherche. Mis à jour par la veille quotidienne et mensuelle. Chaque chiffre porte sa source et sa date ; ce qui n'est pas confirmé par un texte officiel est marqué « à confirmer ».",
   "source": "Leçon 1 — La rente qui endort : Norvège × Algérie (knowledge-base/cours/LECON_01_RENTE_NORVEGE_ALGERIE.md)",
-  "maj": "2026-12-05",
+  "maj": "2026-12-07",
   "regles": [
     {"id": "R1", "fr": "Mesurer toute richesse en rente perpétuelle réelle, en monnaie forte (euro ou dollar) : C = r × V.", "ar": "قِس كل ثروة بريعها الدائم الحقيقي بعملة قوية (الأورو أو الدولار).", "application": "Objectif 100 Md$ à 3 % réel = 3 Md$ par an (knowledge-base/OBJECTIF.md) ; un plan se juge à ce qu'il rapporte sans entamer le capital.", "outil": "retrait_soutenable, capital_necessaire, rendement_reel"},
     {"id": "R2", "fr": "Classer chaque source de valeur : rente directe, rente indirecte ou compétence.", "ar": "صنّف كل مصدر قيمة: ريع مباشر، ريع غير مباشر، أو كفاءة.", "application": "On construit sur la compétence ; une rente indirecte s'utilise, on ne bâtit pas dessus.", "outil": "rente_economique"},
@@ -75,12 +75,20 @@
       "retrait_2026": "579,4 milliards NOK, soit 2,72 % de la valeur fin 2025 (21 268 milliards NOK)",
       "part_budget": "Environ 27 % du budget de l'État central financé par le fonds en 2026 (livre blanc 2026) ; 4 % en 2000 et 18 % en 2024 selon la vidéo Finary (Bloomberg)",
       "lecon": "La règle protège le capital, pas l'effort : startups 1,5 % du PIB contre 4,5 % chez les voisins, résultats PISA en baisse (vidéo Finary)."
+    },
+    "f1_ligue_fermee": {
+      "nom": "Formule 1 : ligue fermée (référence étrangère)",
+      "fait": "Dix équipes jusqu'en 2025, onze en 2026. Valeur d'une équipe en moyenne 5,2 Md$ en 2026 (3,6 Md$ en 2025) ; multiple moyen passé de 2,3 fois le CA (2019) à 8,3 fois (2025) selon Forbes. Mercedes : 9,2 Md$ (Forbes) ou 7,75 Md$ (Sportico) ; dernière transaction à 6 Md$ (novembre 2025).",
+      "regle": "Droit d'entrée anti-dilution versé aux équipes en place : 200 M$ (accord Concorde de 2021), 450 M$ payés par Cadillac pour 2026, soit 45 M$ par équipe.",
+      "lecon": "R2 : la licence rare (rente indirecte) a créé l'essentiel de la valeur, la compétence (gestion, titres) a créé le résultat. Équivalent chez nous : tout agrément rare (commissionnaire en douane) ; et ce qu'on peut bâtir sans l'État, une référence de données (R6).",
+      "sources": "The Race et Forbes Australia (Forbes, novembre 2026) ; Reuters via NST (Sportico, 13/11/2026) ; BBC, Sky Sports, Motorsport Magazine (novembre 2025) ; Jalopnik, Autosport (droit d'entrée)"
     }
   },
   "a_surveiller": [
     "Démarrage de Bled El Hadba (premier trimestre 2027) et marchés d'équipements associés.",
     "Toute mesure qui crée, modifie ou supprime un quota, un programme d'importation ou une exonération (loi de finances, décrets).",
     "Écart entre change officiel et parallèle (seulement de sources publiques citées).",
-    "Part des hydrocarbures dans les exportations et le budget (loi de finances, Banque d'Algérie, ONS)."
+    "Part des hydrocarbures dans les exportations et le budget (loi de finances, Banque d'Algérie, ONS).",
+    "Agréments de commissionnaire en douane (décret exécutif 10-288) : ouverture ou gel des nouveaux agréments, qui fixe la rareté de la licence."
   ]
 }

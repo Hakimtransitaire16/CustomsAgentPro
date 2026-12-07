@@ -153,3 +153,62 @@ class TestObjectif(unittest.TestCase):
     def test_valeur(self):
         self.assertEqual(g.valeur_entreprise(5e9, 20), 100e9)
         self.assertEqual(g.benefice_necessaire(100e9, 20), 5e9)
+
+
+class TestVeilleFinance(unittest.TestCase):
+    """Veille finance du 07/12/2026 : chaque test reprend un chiffre contrôlé des 55 captures
+    (knowledge-base/data/controle_chiffres.json)."""
+
+    def test_tcac_wolff(self):
+        self.assertAlmostEqual(g.tcac(50e6, 2.6e9, 13), 0.3552, places=4)          # mise 2013 → part 2026
+        self.assertAlmostEqual(g.tcac(50e6, 2.6e9 + 0.3e9 + 0.199e9, 13), 0.3736, places=4)
+        with self.assertRaises(ValueError):
+            g.tcac(0, 1, 1)
+
+    def test_prix_implicite_kurtz(self):
+        self.assertAlmostEqual(g.taux_implicite(300e6, 0.15 / 3) / 1e9, 6.0)        # équipe à 6 Md$
+        self.assertAlmostEqual(6e9 * 0.85 / 3 / 1e9, 1.7)                           # part de Wolff au prix payé
+
+    def test_versements_devidasan(self):
+        self.assertAlmostEqual(g.valeur_future_versements(50_000, 0.12, 10), 877_436.75, places=2)
+        self.assertAlmostEqual(g.valeur_future_versements(50_000, 0.12, 10, debut=True), 982_729.16, places=2)
+        self.assertEqual(g.valeur_future_versements(100, 0, 5), 500)
+
+    def test_cout_moyen_sip(self):
+        r = g.cout_moyen_periodique(100, [10, 5, 8])
+        self.assertAlmostEqual(r["cout_moyen"], 7.0588, places=4)                  # moyenne harmonique
+        self.assertAlmostEqual(r["prix_moyen"], 7.6667, places=4)
+        self.assertLess(r["cout_moyen"], r["prix_moyen"])
+
+    def test_rendement_reel_devidasan(self):
+        self.assertAlmostEqual(g.rendement_reel(0.10, 0.06), 0.0377, places=4)     # et non 4 %
+
+    def test_cout_fonds_propres_algerie(self):
+        self.assertAlmostEqual(g.cout_fonds_propres(0.0418, 1, 0.0423, 0.0583), 0.1424, places=4)
+        self.assertAlmostEqual(g.cout_fonds_propres(0.0418, 1, 0.0423), 0.0841, places=4)
+
+    def test_rendement_en_devise(self):
+        self.assertAlmostEqual(g.rendement_en_devise(0.10, 0.10), 0.0)
+        self.assertAlmostEqual(g.rendement_en_devise(0.20, 0.05), 0.142857, places=6)
+
+    def test_decomposition_multiple_f1(self):
+        r = g.decomposition_valeur(100, 2.3, 100, 8.3)                              # multiple Forbes 2,3 → 8,3
+        self.assertAlmostEqual(r["facteur_total"], 3.6087, places=4)
+        self.assertAlmostEqual(r["part_multiple"], 1.0)
+        r = g.decomposition_valeur(100, 2, 200, 4)
+        self.assertAlmostEqual(r["part_multiple"], 0.5)
+
+    def test_loi_de_puissance_business_angels(self):
+        self.assertEqual(g.tentatives_pour(0.01), 69)
+
+    def test_ratios_alerte_slegers(self):
+        codes = {a["code"] for a in g.ratios_alerte(dict(
+            dette=300, fonds_propres=100, actif_courant=80, passif_courant=100, incorporels=60, total_actif=100,
+            ca=90, ca_n1=100, creances=50, creances_n1=40, fournisseurs=30, fournisseurs_n1=20,
+            charges_exploitation=95, charges_exploitation_n1=90, resultat_net=5, flux_exploitation=-2))}
+        self.assertEqual(codes, {"BIL-1", "BIL-2", "BIL-3", "BIL-4", "TFT-4", "RES-5", "RES-1", "TFT-1"})
+        self.assertEqual(g.ratios_alerte(dict(dette=100, fonds_propres=100, actif_courant=150, passif_courant=100,
+                                              ca=110, ca_n1=100, resultat_net=10, flux_exploitation=12)), [])
+        tft2 = g.ratios_alerte(dict(resultat_net=10, flux_exploitation=4))
+        self.assertEqual([a["code"] for a in tft2], ["TFT-2"])
+        self.assertEqual(len(g.ratios_alerte(dict(dette=3, fonds_propres=1), seuils=dict(endettement=4))), 0)

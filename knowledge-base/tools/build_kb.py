@@ -498,9 +498,10 @@ def referentiel_sources():
                     "text": f"Rente {x['famille']}. {x['fait']} Risque : {x['risque']}" + (f" Opportunité : {x['opportunite']}" if x.get("opportunite") else "")
                             + (f" Sources : {'; '.join(x['sources'])}." if x.get("sources") else "")}
                    for i, x in enumerate(rr["rentes"])]
-        nv = rr.get("reference_etrangere", {}).get("norvege_fonds")
-        if nv:
-            chunks.append({"source": "Radar des rentes — référence : fonds souverain norvégien", "chunk": 0, "text": " ".join(f"{k} : {v}." for k, v in nv.items())})
+        for i, (cle, ref) in enumerate(rr.get("reference_etrangere", {}).items()):
+            nom = "fonds souverain norvégien" if cle == "norvege_fonds" else ref.get("nom", cle)
+            chunks.append({"source": f"Radar des rentes — référence : {nom}", "chunk": i,
+                           "text": " ".join(f"{k} : {v}." for k, v in ref.items())})
         rapport.append(f"radar des rentes: {len(rr['regles'])} règles, {len(rr['rentes'])} rentes")
     veille = DATA / "veille_secondaire.json"
     if veille.exists():
@@ -509,6 +510,17 @@ def referentiel_sources():
                     "text": f"{f['fait']} Source : {f['source']}." + (f" À confirmer : {f['officiel_a_verifier']}." if f.get("officiel_a_verifier") else " Texte officiel à confirmer.")}
                    for i, f in enumerate(faits)]
         rapport.append(f"veille secondaire: {len(faits)} faits sourcés")
+    controle = DATA / "controle_chiffres.json"
+    if controle.exists():
+        n = 0
+        for lot in json.loads(controle.read_text(encoding="utf-8"))["lots"]:
+            for c in lot["chiffres"]:
+                chunks.append({"source": f"Contrôle des chiffres (R3) — {lot['date']}", "chunk": n,
+                               "text": f"{c['annonce']} ({c['source']}). Contrôle : {c['controle']}. Verdict : {c['verdict']}."
+                                       + (f" {c['note']}" if c.get("note") else "")
+                                       + (f" Outil : visite/gestion.py {c['outil']}." if c.get("outil") else "")})
+                n += 1
+        rapport.append(f"contrôle des chiffres (R3): {n} chiffres")
     return recueils, textes, chunks, rapport
 
 

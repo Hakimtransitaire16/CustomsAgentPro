@@ -1,0 +1,185 @@
+{
+ "_notice": "Registre R3 : chaque chiffre important d'une étude, d'une vidéo ou d'une capture, ramené à sa base (taux implicite) ou recalculé par visite/gestion.py. Verdicts : correct, cohérent, incomplet, non vérifié, trompeur, ancien. Les faits de référence sont dans veille_secondaire.json.",
+ "regle": "R3 — contrôler tout chiffre important par son taux implicite (radar_rentes.json)",
+ "lots": [
+  {
+   "id": "2026-12-07-captures",
+   "date": "2026-12-07",
+   "objet": "55 captures : Instagram (Toto Wolff, Pieter Slegers, Ryan Blair, adelevalmont, chase_enloe, racheltongng) et livre How to Multiply Money (M K Devidasan)",
+   "analyse": "knowledge-base/cours/VEILLE_FINANCE_2026-12-07.md",
+   "chiffres": [
+    {
+     "n": 1,
+     "annonce": "Équipe Mercedes F1 : 9,2 Md$",
+     "source": "skyboxhq (Forbes)",
+     "controle": "Forbes 2026 : 9,2 Md$ pour un CA 2025 de 855 M$, soit 10,8 fois le CA ; Sportico : 7,75 Md$",
+     "outil": "taux_implicite",
+     "verdict": "correct",
+     "note": "Estimation de valeur d'entreprise ; fourchette 7,75 à 9,2 Md$."
+    },
+    {
+     "n": 2,
+     "annonce": "Part de Toto Wolff ≈ 2,6 Md$ (28,3 %)",
+     "source": "skyboxhq",
+     "controle": "9,2 × 28,33 % = 2,61 Md$ ; au prix payé par Kurtz : 6,0 × 28,33 % = 1,70 Md$",
+     "outil": "taux_implicite",
+     "verdict": "correct",
+     "note": "Correct comme estimation ; trompeur si lu comme prix payé."
+    },
+    {
+     "n": 3,
+     "annonce": "Vente à George Kurtz : 300 M$ pour 15 % de sa part",
+     "source": "skyboxhq",
+     "controle": "300 ÷ (15 % × 1/3) = 6,0 Md$, la valeur annoncée par la presse (BBC, Reuters, Sky Sports)",
+     "outil": "taux_implicite",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "n": 4,
+     "annonce": "Mise de 2013 ≈ 50 M$ devenue 2,6 Md$ (≈ 52 fois)",
+     "source": "skyboxhq (estimation Forbes)",
+     "controle": "TCAC 13 ans 35,5 % ; avec 300 M$ encaissés et 199 M$ de dividendes : 62 fois, 37,4 % par an ; implicite 2013 : équipe à 167 M$ (50 ÷ 30 %)",
+     "outil": "tcac",
+     "verdict": "non vérifié",
+     "note": "Plausible."
+    },
+    {
+     "n": 5,
+     "annonce": "Dividendes ≈ 199 M$ (2022 à 2026)",
+     "source": "skyboxhq, barres « EST. »",
+     "controle": "23 + 31 + 43 + 56 + 46 = 199 ; en 2025, 56 M$ pour un tiers : ≈ 168 M$ distribués, 75 % du résultat d'exploitation",
+     "outil": "",
+     "verdict": "cohérent",
+     "note": "Estimation non vérifiée."
+    },
+    {
+     "n": 6,
+     "annonce": "CA ≈ 850 M$, résultat d'exploitation ≈ 225 M$",
+     "source": "skyboxhq (Forbes)",
+     "controle": "Forbes : 855 M$ ; ≈ 227 M$ (PlanetF1) ; marge 26,5 %",
+     "outil": "",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "n": 7,
+     "annonce": "Fortune nette de Toto Wolff : 3,4 Md$",
+     "source": "skyboxhq (Forbes)",
+     "controle": "2,6 + 0,3 + 0,2 = 3,1 Md$ avant ses autres participations",
+     "outil": "",
+     "verdict": "cohérent",
+     "note": ""
+    },
+    {
+     "n": 8,
+     "annonce": "« $2B in Revenue » (Ryan Blair)",
+     "source": "realryanblair",
+     "controle": "Ni période ni source ; ViSalus, société privée de vente multiniveau, en perte en 2013 et au 1er semestre 2014 ; actions collectives (2014, 2017) l'accusant de vente pyramidale ; ordre de cessation du Michigan (2018) sur une offre de titres non enregistrés",
+     "outil": "",
+     "verdict": "trompeur",
+     "note": "Autorité non démontrée ; le principe « bâtir des systèmes » reste juste."
+    },
+    {
+     "n": 9,
+     "annonce": "Épargne rémunérée de 3 à 6 %",
+     "source": "M K Devidasan, How to Multiply Money",
+     "controle": "Taux indiens ; le rendement réel dépend de l'inflation locale",
+     "outil": "rendement_reel",
+     "verdict": "correct",
+     "note": "Hors sujet pour l'Algérie (taux non vérifiés)."
+    },
+    {
+     "n": 10,
+     "annonce": "La plupart des gérants actifs ne battent pas l'indice",
+     "source": "M K Devidasan",
+     "controle": "SPIVA fin 2025 : 79 % des fonds actifs américains de grandes capitalisations sous l'indice en 2025 ; 97 % sur 15 ans (large-cap core, avant impôt, fin 2024)",
+     "outil": "",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "n": 11,
+     "annonce": "Le versement programmé (SIP) équilibre le coût moyen",
+     "source": "M K Devidasan",
+     "controle": "100 par période aux prix 10, 5, 8 : coût moyen 7,06 contre prix moyen 7,67",
+     "outil": "cout_moyen_periodique",
+     "verdict": "incomplet",
+     "note": "N'augmente pas le rendement attendu."
+    },
+    {
+     "n": 12,
+     "annonce": "Peter Thiel : 500 000 $ dans Facebook en 2004, devenus des milliards",
+     "source": "M K Devidasan",
+     "controle": "Un seul exemple choisi après coup",
+     "outil": "proba_au_moins_un",
+     "verdict": "non vérifié",
+     "note": "Biais du survivant."
+    },
+    {
+     "n": 13,
+     "annonce": "500 actions achetées 100 ₹ revendues 110 ₹ : +5 000 ₹",
+     "source": "M K Devidasan",
+     "controle": "500 × 10 = 5 000 ; +10 % en deux semaines, avant frais et impôts",
+     "outil": "",
+     "verdict": "incomplet",
+     "note": "Arithmétique correcte."
+    },
+    {
+     "n": 14,
+     "annonce": "Nominal 10 %, inflation 6 %, réel ≈ 4 %",
+     "source": "M K Devidasan",
+     "controle": "Fisher exact : 1,10 ÷ 1,06 − 1 = 3,77 %",
+     "outil": "rendement_reel",
+     "verdict": "correct",
+     "note": "Approximation ; exact 3,77 %."
+    },
+    {
+     "n": 15,
+     "annonce": "50 000 ₹ par an à 12 % (tableau coupé sur la capture)",
+     "source": "M K Devidasan",
+     "controle": "10 ans : 877 437 ₹ (fin d'année) ou 982 729 ₹ (début d'année)",
+     "outil": "valeur_future_versements",
+     "verdict": "non vérifié",
+     "note": "Chiffre coupé ; la convention change le résultat de 12 %."
+    },
+    {
+     "n": 16,
+     "annonce": "Part internationale de 5–10, 15–20 ou 25–30 % selon le profil",
+     "source": "M K Devidasan",
+     "controle": "Règle d'usage sans source",
+     "outil": "",
+     "verdict": "non vérifié",
+     "note": "Inapplicable sans accès légal aux marchés étrangers."
+    },
+    {
+     "n": 17,
+     "annonce": "Dette / fonds propres > 2,0 ; liquidité générale < 1,0",
+     "source": "Pieter Slegers (Compounding Quality)",
+     "controle": "Seuils d'usage ; une banque ou une grande surface (BFR négatif) les franchit normalement",
+     "outil": "ratios_alerte",
+     "verdict": "incomplet",
+     "note": "Correct comme alerte, faux comme règle universelle."
+    },
+    {
+     "n": 18,
+     "annonce": "« Les diplômes de gestion ne rendent pas riche »",
+     "source": "racheltongng",
+     "controle": "Cinq cas choisis, aucun échantillon",
+     "outil": "",
+     "verdict": "trompeur",
+     "note": "Biais du survivant."
+    },
+    {
+     "n": 19,
+     "annonce": "Abonnés YouTube (1,37 M ; 1,23 M ; 1,03 M ; 372 k ; 186 k)",
+     "source": "chase_enloe",
+     "controle": "Lus sur les captures",
+     "outil": "",
+     "verdict": "non vérifié",
+     "note": "Sans incidence."
+    }
+   ]
+  }
+ ]
+}
