@@ -1,6 +1,6 @@
 {
  "_notice": "Faits relevés dans des sources secondaires (presse, cabinets, administrations étrangères) en attendant le texte officiel. Chaque fait porte sa source et sa date ; il doit être confirmé au Journal officiel ou au texte DGD avant d'être appliqué.",
- "releve_le": "2026-12-07",
+ "releve_le": "2026-12-08",
  "faits": [
   {
    "sujet": "DAPS — base légale",
@@ -268,6 +268,25 @@
    "date": "2026-12-06",
    "portee": "tous",
    "officiel_a_verifier": "texte du communiqué sur le site du ministère (commerce.gov.dz)"
+  },
+  {
+   "sujet": "UE — retrait de l'Algérie de la liste des pays tiers à haut risque (LBC/FT)",
+   "fait": "Le 07/12/2026, la Commission européenne annonce le retrait de l'Algérie (avec la Côte d'Ivoire, la RD Congo, Monaco et la Namibie) de la liste européenne des pays tiers à haut risque en matière de blanchiment et de financement du terrorisme ; ajout de l'Irak, du Koweït et de la Papouasie-Nouvelle-Guinée. Forme : règlement délégué, soumis au Parlement européen et au Conseil, applicable 20 jours après sa publication au JOUE. Suite de la sortie de la liste grise du GAFI le 19/06/2026. Effet attendu : fin de la vigilance renforcée obligatoire des banques européennes sur les opérations liées à l'Algérie (transferts, crédits documentaires).",
+   "source": "Algérie Eco (presse), 07/12/2026 ; TSA (presse), 07/12/2026, citant le communiqué de la Commission",
+   "url": "https://algerie-eco.com/2026/12/07/blanchiment-dargent-lalgerie-retiree-de-la-liste-noire-de-lunion-europeenne/",
+   "date": "2026-12-07",
+   "statut": "annoncé, règlement délégué non publié",
+   "portee": "tous",
+   "officiel_a_verifier": "communiqué de la Commission (finance.ec.europa.eu) et règlement délégué au JOUE"
+  },
+  {
+   "sujet": "Régularisation fiscale volontaire — fin du dispositif à 8 % le 31/12/2026, projet à 12 % en 2027",
+   "fait": "LF 2026, art. 93 (JO n° 88 du 31/12/2025, texte lu) : régularisation fiscale volontaire des personnes physiques ou morales résidentes en situation irrégulière, imposition unique libératoire de 8 %, sans sanctions fiscales, déclaration au plus tard le 31/12/2026. LF 2027, art. 151 (selon la réponse écrite du ministre des Finances du 02/12/2026, presse) : nouveau dispositif réservé aux personnes physiques non immatriculées, retenue unique de 12 %, jusqu'au 31/12/2027.",
+   "source": "JORADP n° 88 du 31/12/2025 (LF 2026, art. 93) ; Algérie Eco (presse), 06/12/2026, pour la LF 2027",
+   "url": "https://algerie-eco.com/2026/12/06/algerie-une-nouvelle-regularisation-fiscale-volontaire-prevue-en-2027-pour-les-sommes-non-declarees/",
+   "date": "2026-12-06",
+   "portee": "veille",
+   "officiel_a_verifier": "LF 2027 publiée au JORADP (art. 151)"
   }
  ]
 }
