@@ -11,6 +11,7 @@ Instructions permanentes pour Claude Code dans ce dépôt. Elles s'appliquent à
 ## Objectif (depuis le 05/12/2026, remplace les 10 M€)
 Une « vache » de **100 milliards de dollars** : 3 Md$ de lait par an à 3 % réel. L'ordre ne s'inverse pas : **apprendre** (monter au niveau, tout savoir) → **produire** → **investir**, et rivaliser avec l'Algérie entière, et plus. Repère vérifiable : une entreprise qui gagne plus que Sonatrach (résultat net 2025 ≈ 4,46 Md$ ; 100 Md$ à PER 20 = 5 Md$ par an). Détail, paliers et calculs : `knowledge-base/OBJECTIF.md` ; `python -m visite gestion objectif | valeur`.
 - Chaque projet, étude ou décision passe quatre questions : qu'est-ce qu'on apprend ? qu'est-ce qu'on produit, pour quel marché (au-delà de l'Algérie) ? de combien ça grandit par an ? quel palier ça fait franchir ?
+- Ordre géographique (précisé le 08/12/2026) : l'Europe d'abord, études dans les spécialités choisies jusqu'au niveau doctorat ; l'Algérie vient après, une fois installé en Europe. Elle n'est pas oubliée, elle est différée. Premier critère : être un homme productif et constant, comprendre le jeu du monde et ses spécialités, et bâtir le chiffre visé.
 
 ## Commande récurrente
 Quand j'écris **« شغل التحليل الجمركي »** (ou « analyse ce dossier ») avec un dossier scanné : lance immédiatement le flux ci-dessous, sans poser de questions, et annonce en une ligne l'hypothèse retenue si une information manque.
