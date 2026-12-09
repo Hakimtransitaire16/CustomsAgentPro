@@ -1,7 +1,7 @@
 {
   "_notice": "Radar des rentes du déclarant. Lu par l'Analyse 360° (visite/expertise.py) et par le moteur de recherche. Mis à jour par la veille quotidienne et mensuelle. Chaque chiffre porte sa source et sa date ; ce qui n'est pas confirmé par un texte officiel est marqué « à confirmer ».",
   "source": "Leçon 1 — La rente qui endort : Norvège × Algérie (knowledge-base/cours/LECON_01_RENTE_NORVEGE_ALGERIE.md)",
-  "maj": "2026-12-08",
+  "maj": "2026-12-09",
   "regles": [
     {"id": "R1", "fr": "Mesurer toute richesse en rente perpétuelle réelle, en monnaie forte (euro ou dollar) : C = r × V.", "ar": "قِس كل ثروة بريعها الدائم الحقيقي بعملة قوية (الأورو أو الدولار).", "application": "Objectif 100 Md$ à 3 % réel = 3 Md$ par an (knowledge-base/OBJECTIF.md) ; un plan se juge à ce qu'il rapporte sans entamer le capital.", "outil": "retrait_soutenable, capital_necessaire, rendement_reel"},
     {"id": "R2", "fr": "Classer chaque source de valeur : rente directe, rente indirecte ou compétence.", "ar": "صنّف كل مصدر قيمة: ريع مباشر، ريع غير مباشر، أو كفاءة.", "application": "On construit sur la compétence ; une rente indirecte s'utilise, on ne bâtit pas dessus.", "outil": "rente_economique"},
@@ -56,8 +56,8 @@
       "famille": "indirecte",
       "nom": "Écart entre change officiel et change parallèle",
       "fait": "L'accès au change officiel vaut l'écart avec le marché parallèle ; il pousse à la surfacturation ou à la sous-facturation selon le sens de l'opération.",
-      "releve": "Euro : 150,5294 DA (vente, Banque d'Algérie, ouverture du 08/12/2026, valeur 10/12) contre 278 DA au marché parallèle (vente, 08/12/2026) : rapport 1,847, écart 85 %. Dollar : 138,4178 DA (vente, Banque d'Algérie, 08/12/2026) ; le 04/12/2026 il avait touché 138,6313 DA, plus bas de l'année pour le dinar (Maghreb Emergent, 05/12/2026). Contrôle R3 : parité implicite officielle 150,4577 ÷ 138,4028 = 1,0871 contre 1,0818 le 07/12 : l'euro remonte face au dollar, sens cohérent avec le rebond de l'euro après l'emploi américain du 04/12 (chiffre de marché du jour non vérifié). Relevé précédent : 150,07 contre 277 DA (07/12/2026).",
-      "sources": ["Algérie 360, 08/12/2026", "Maghreb Emergent, 05/12/2026", "ObservAlgérie, 07/12/2026", "Banque de France, parités du 04/12/2026"],
+      "releve": "Euro : 150,39 DA (vente) et 150,34 DA (achat), Banque d'Algérie, 09/12/2026, contre 150,52 et 150,45 le 08/12 ; 278 DA au marché parallèle (vente, 09/12/2026) : rapport 278 ÷ 150,39 = 1,849, écart 85 %. Dollar : 138,49 DA (vente, Banque d'Algérie, 09/12/2026) contre 254,50 DA au parallèle (vente) : rapport 1,838, écart 84 %. Contrôle R3 : parité implicite officielle 150,39 ÷ 138,49 = 1,0859 ; parallèle 278 ÷ 254,50 = 1,0923 ; 0,6 % d'écart entre les deux marchés, cohérent. Relevé précédent : 150,53 contre 278 DA (08/12/2026).",
+      "sources": ["Voyager DZ, 09/12/2026", "Visas & Voyages Algérie, 09/12/2026", "Algérie 360, 08/12/2026", "Maghreb Emergent, 05/12/2026"],
       "risque": "Risque de valeur en douane : un prix unitaire anormal se repère par controle_coherence. Retrait de l'Algérie de la liste européenne des pays tiers à haut risque (annonce de la Commission du 07/12/2026, règlement délégué à adopter) : moins de vigilance renforcée des banques européennes sur les paiements, ce qui baisse le coût de l'accès au change officiel pour un importateur en règle.",
       "signal_dossier": ["controle:prix_unitaire"]
     },
@@ -68,6 +68,16 @@
       "fait": "Selon le déclarant, les nouveaux agréments sont bloqués depuis 2014 (à confirmer par un texte) : les détenteurs d'agrément captent une rente de rareté.",
       "risque": "Une réouverture des agréments supprimerait la rente du jour au lendemain.",
       "signal_dossier": []
+    },
+    {
+      "id": "complements_alimentaires_reseau_pharma",
+      "famille": "directe",
+      "nom": "Distribution exclusive des compléments alimentaires par le réseau pharmaceutique",
+      "fait": "Décret exécutif n° 26-381 du 22/11/2026 (JO n° 85, début décembre 2026 ; texte officiel non lu, presse) : compléments alimentaires commercialisés exclusivement par le réseau de distribution pharmaceutique (établissements de distribution pharmaceutique et pharmacies, art. 53) ; mise sur le marché soumise à une attestation de classification délivrée par une commission auprès du ministère de la Santé ; étiquetage obligatoire (« مكمل غذائي », « متعدد الفيتامينات » au-delà de 3 vitamines, « متعدد الأملاح المعدنية » au-delà de 3 sels minéraux, dose journalière, précautions) ; mise en conformité dans un délai de 6 mois au plus. La règle ferme les circuits hors pharmacie : la rente de canal passe aux distributeurs pharmaceutiques agréés.",
+      "sources": ["Algérie Eco, 08/12/2026", "Echorouk, 08/12/2026"],
+      "risque": "Un importateur ou revendeur hors réseau pharmaceutique perd son canal de vente ; marchandise mal étiquetée après le délai de 6 mois : blocage au contrôle de conformité.",
+      "opportunite": "Rente indirecte légale : dossier de conformité (attestation de classification, étiquetage arabe, contrat avec un distributeur pharmaceutique) pour les importateurs de compléments ; vérifier le classement SH (2106.90, chapitres 29 ou 30) avant chaque déclaration.",
+      "signal_dossier": ["complément alimentaire", "complements alimentaires", "2106.90", "multivitamines"]
     }
   ],
   "reference_etrangere": {
@@ -86,6 +96,7 @@
     "Toute mesure qui crée, modifie ou supprime un quota, un programme d'importation ou une exonération (loi de finances, décrets).",
     "Écart entre change officiel et parallèle (seulement de sources publiques citées).",
     "Part des hydrocarbures dans les exportations et le budget (loi de finances, Banque d'Algérie, ONS).",
-    "Retrait de l'Algérie de la liste européenne des pays tiers à haut risque (blanchiment) : publication du règlement délégué au JOUE, puis application 20 jours après."
+    "Retrait de l'Algérie de la liste européenne des pays tiers à haut risque (blanchiment) : publication du règlement délégué au JOUE, puis application 20 jours après.",
+    "Compléments alimentaires (décret 26-381, JO n° 85) : lire le texte officiel, date du JO, fin du délai de mise en conformité de 6 mois, décisions de la commission de classification."
   ]
 }
