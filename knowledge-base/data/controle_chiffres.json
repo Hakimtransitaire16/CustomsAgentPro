@@ -180,6 +180,104 @@
      "note": "Sans incidence."
     }
    ]
+  },
+  {
+   "id": "2026-12-11-sport-medias",
+   "date": "2026-12-11",
+   "objet": "Base Sport & médias : droits de diffusion, valorisations de clubs, opérations de fonds, Algérie",
+   "analyse": "knowledge-base/cours/SPORT_MEDIAS_2026-12-11.md ; données : knowledge-base/data/sport_medias.json",
+   "chiffres": [
+    {
+     "n": 1,
+     "annonce": "LaLiga vaut 24,25 Md€ (accord CVC)",
+     "source": "Reuters ; DTVE",
+     "controle": "1 994 M€ ÷ 8,2 % → 24 317 M€",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": "Écart de 0,3 % avec le chiffre annoncé : la valorisation n'est que le prix payé divisé par la part."
+    },
+    {
+     "n": 2,
+     "annonce": "LFP Media vaut ≈ 11,5 Md€ (CVC, 2022)",
+     "source": "CVC ; Maxifoot ; The Media Leader ; CB News",
+     "controle": "1 500 M€ ÷ 13 % ; puis 13 % × flux estimés 2025-26 (142 + 78,5 + 130 M€) ÷ 1 500 M€ → 11 538 M€ ; rendement implicite ≈ 3,0 % par an",
+     "outil": "taux_implicite",
+     "verdict": "trompeur",
+     "note": "Prix cohérent avec la part, mais non soutenu par les flux réalisés après l'effondrement des droits : rendement bien inférieur au coût du capital. Flux = estimation à partir de trois sources."
+    },
+    {
+     "n": 3,
+     "annonce": "Les Cowboys valent 17 Md$ (Forbes)",
+     "source": "Forbes ; Insider Sport ; NBC ; CBS Sports ; S&P Kagan",
+     "controle": "Moyenne de quatre évaluateurs ; 17 ÷ 1,28 ; 0,677 ÷ 17 → moyenne 16,0 Md$ (fourchette 15,4 à 17) ; 13,3 fois le CA ; rendement d'exploitation 4,0 %",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": "Estimation, pas un prix : l'écart entre évaluateurs dépasse 10 %."
+    },
+    {
+     "n": 4,
+     "annonce": "Le Real Madrid vaut 9,5 Md$ (Forbes)",
+     "source": "Forbes Colombia ; Bleacher Report ; S&P Global",
+     "controle": "9,5 ÷ 1,265 ; 7,7 ÷ 1,265 (Sportico) → 7,5 fois le CA chez Forbes, 6,1 chez Sportico",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": "Deux méthodes, 23 % d'écart ; repère de marché : grands clubs européens ≈ 6 fois le CA."
+    },
+    {
+     "n": 5,
+     "annonce": "Lakers : 10 Md$ puis 12,5 Md$ en 14 mois",
+     "source": "ESPN ; ESPN",
+     "controle": "tcac(10 ; 12,5 ; 14/12) → +25 % sur la période, soit ≈ 21,1 % par an",
+     "outil": "tcac",
+     "verdict": "correct",
+     "note": "Prix de transactions réelles ; la rareté (30 équipes) soutient la hausse."
+    },
+    {
+     "n": 6,
+     "annonce": "Ligue 1+ : 1,026 M d'abonnés et 158 M€ de recettes",
+     "source": "Maxifoot ; Ozap",
+     "controle": "158 M€ ÷ 1,026 M ; 142 ÷ 158 → 154 € par abonné et par an (≈ 12,83 € par mois) ; commission de distribution ≈ 10 %",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": "Inférieur au prix public de 14,99 € : promotions et abonnements via distributeurs."
+    },
+    {
+     "n": 7,
+     "annonce": "beIN : ≈ 300 M€ par saison pour 2027-2032",
+     "source": "Sud Radio / AFP ; Ozap ; The Media Leader ; PE Insights",
+     "controle": "300 ÷ (375 + 78,5) ; 300 ÷ 1 200 (Mediapro) → -34 % par rapport à 2024-25 ; -75 % par rapport au contrat Mediapro",
+     "outil": "taux_implicite",
+     "verdict": "correct",
+     "note": "La rente d'un propriétaire de droits peut fondre quand les acheteurs se retirent."
+    },
+    {
+     "n": 8,
+     "annonce": "Premier League : « record » de 6,7 Md£",
+     "source": "SportBusiness ; ESPN",
+     "controle": "1 670 ÷ 1 622 → +3,0 % nominal par saison",
+     "outil": "taux_implicite",
+     "verdict": "incomplet",
+     "note": "Record nominal, mais baisse en termes réels et par match (plus de matchs diffusés)."
+    },
+    {
+     "n": 9,
+     "annonce": "Apple paie la F1 +75 % plus cher qu'ESPN",
+     "source": "Sportcal ; City AM",
+     "controle": "140 ÷ 85 → +65 % avec 85 M$ pour ESPN (75 % avec 80 M$)",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": "Le pourcentage dépend du montant retenu pour ESPN (80 à 90 M$ selon les sources)."
+    },
+    {
+     "n": 10,
+     "annonce": "Un grand club algérien coûte 110 à 160 milliards de centimes par saison",
+     "source": "Maghreb Emergent ; Maxifoot",
+     "controle": "1 100 à 1 600 M DZD ÷ 151,3 → 7,3 à 10,6 M€ par saison, financés par des entreprises publiques",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": "À comparer aux 4,67 M€ de droits nationaux du champion de France 2025-26 : un grand club algérien dépense plus que ce que touche le champion de France en droits TV, sans marché des droits pour le financer."
+    }
+   ]
   }
  ]
 }

@@ -521,6 +521,23 @@ def referentiel_sources():
                                        + (f" Outil : visite/gestion.py {c['outil']}." if c.get("outil") else "")})
                 n += 1
         rapport.append(f"contrôle des chiffres (R3): {n} chiffres")
+    sport = DATA / "sport_medias.json"          # base Sport & médias (tools/sport_medias.py)
+    if sport.exists():
+        sm = json.loads(sport.read_text(encoding="utf-8"))
+        titres = {s["id"]: s["titre"] for s in sm["sources"]}
+        n = 0
+        for table, champs in (("droits", ("competition", "marche", "acheteurs", "debut", "fin", "annuel_calcule_M", "devise", "annuel_EUR_M", "statut", "note")),
+                              ("valorisations", ("entite", "ligue", "valeur_Md", "devise", "type", "evaluateur", "date", "multiple_CA", "note")),
+                              ("operations", ("date", "acheteur", "cible", "montant_M", "devise", "part_pct", "valorisation_implicite_M", "note")),
+                              ("marche", ("indicateur", "valeur", "unite", "periode", "note")),
+                              ("algerie", ("theme", "fait", "valeur_DZD_M", "valeur_EUR_M", "date", "statut")),
+                              ("chaine_valeur", ("maillon", "exemples", "qui_capte", "famille_R2", "barriere", "preuve", "acces"))):
+            for r in sm[table]:
+                texte = " ; ".join(f"{k} : {r[k]}" for k in champs if r.get(k) not in (None, ""))
+                chunks.append({"source": f"Sport & médias — {table}", "chunk": n,
+                               "text": texte + " Sources : " + "; ".join(titres[s] for s in r["sources"]) + "."})
+                n += 1
+        rapport.append(f"sport & médias: {n} lignes")
     return recueils, textes, chunks, rapport
 
 
