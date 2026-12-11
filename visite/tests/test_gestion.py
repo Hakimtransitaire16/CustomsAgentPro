@@ -260,3 +260,33 @@ class TestVeilleFinance(unittest.TestCase):
         self.assertEqual(g.ratios_alerte(dict(resultat_exploitation=50, charges_interets=10,
                                               dette_nette=200, flux_tresorerie_disponible=100)), [])
         self.assertEqual([a["code"] for a in g.ratios_alerte(dict(dette_nette=10, flux_tresorerie_disponible=-1))], ["DET-1"])
+
+
+class TestLecon1Seance2(unittest.TestCase):
+    """Leçon 1, séance 2 : la rente revient à celui qui sait (cours/LECON_01_SEANCE_2.md)."""
+
+    def test_redevance_irak_1935(self):
+        # 4 shillings-or par tonne, or à 35 $ l'once (1934), brut à 0,97 $ le baril (1935)
+        usd = g.redevance_or_usd(4, 35)
+        self.assertAlmostEqual(usd, 1.648, places=3)
+        self.assertAlmostEqual(g.part_valeur_brute(usd, 0.97), 0.232, places=3)
+
+    def test_redevance_irak_1931_avant_devaluation(self):
+        # livre-or à 4,8665 $ (avant septembre 1931) ↔ once à 20,67 $ ; brut à 0,65 $
+        usd = g.redevance_or_usd(4, 20.67)
+        self.assertAlmostEqual(usd, 0.973, places=3)
+        self.assertAlmostEqual(g.part_valeur_brute(usd, 0.65), 0.204, places=3)
+
+    def test_partage_norvege_et_irak_1952(self):
+        n = g.partage_rente(100, 0.78)
+        self.assertAlmostEqual(n["etat"], 78)
+        self.assertAlmostEqual(g.partage_rente(100, 0.78, 0.67)["etat"], 92.74)
+        self.assertAlmostEqual(g.partage_rente(100, 0.5)["part_etat"], 0.5)
+        # exercice final : rente 1 000, impôt 78 %, compagnie d'État à 30 %
+        e = g.partage_rente(1000, 0.78, 0.30)
+        self.assertAlmostEqual(e["etat"], 846)
+        self.assertAlmostEqual(e["exploitant"], 154)
+
+    def test_taux_special_norvege(self):
+        # 22 % + (1 − 22 %) × 71,8 % = 78 % (norskpetroleum.no)
+        self.assertAlmostEqual(0.22 + (1 - 0.22) * 0.718, 0.78, places=3)

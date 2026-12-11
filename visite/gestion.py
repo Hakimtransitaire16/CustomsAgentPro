@@ -35,6 +35,9 @@ Usage en ligne de commande :
   python -m visite gestion prevision   PREVU REEL                 # 1000 1400
   python -m visite gestion per         PER [SANS_RISQUE CROISSANCE]   # 20.5 0.045 0.04
   python -m visite gestion resistance  RESISTIVITE LONGUEUR SECTION [ALPHA TEMPERATURE]   # 2.82e-8 1000 120e-6
+  Leçon 1, séance 2 (cours/LECON_01_SEANCE_2.md) :
+  python -m visite gestion partage     RENTE TAUX_IMPOT [PART_ETAT_CAPITAL]   # 100 0.78 0.67
+  python -m visite gestion redevance-or SHILLINGS PRIX_ONCE [PRIX_BARIL]      # 4 35 0.97
 """
 from __future__ import annotations
 
@@ -474,6 +477,32 @@ def pertes_joule(courant: float, resistance: float) -> float:
     return resistance * courant ** 2
 
 
+# ------------------------------------------------------------------ Leçon 1, séance 2 : la rente revient à celui qui sait
+OR_FIN_LIVRE_G = 7.32238      # or fin d'un souverain (livre-or), en grammes
+GRAMMES_PAR_ONCE = 31.1035    # once troy
+BARILS_PAR_TONNE = 7.33       # brut moyen (facteur de conversion usuel)
+
+
+def redevance_or_usd(shillings_or: float, prix_once_usd: float) -> float:
+    """Valeur en dollars d'une redevance fixée en shillings-or (20 shillings = 1 livre-or = 7,32238 g d'or fin)."""
+    return shillings_or / 20 * OR_FIN_LIVRE_G / GRAMMES_PAR_ONCE * prix_once_usd
+
+
+def part_valeur_brute(redevance_par_tonne: float, prix_baril: float, barils_par_tonne: float = BARILS_PAR_TONNE) -> float:
+    """Part de la valeur brute d'une tonne de brut payée au propriétaire du sol (redevance ÷ valeur de la tonne)."""
+    return redevance_par_tonne / (prix_baril * barils_par_tonne)
+
+
+def partage_rente(rente: float, taux_impot: float, part_etat_capital: float = 0.0) -> dict:
+    """Partage d'une rente (bénéfice après tous les coûts) entre l'État et l'exploitant.
+    L'État prend l'impôt, puis sa part du capital de l'exploitant sur ce qui reste."""
+    impot = rente * taux_impot
+    dividende_etat = (rente - impot) * part_etat_capital
+    etat = impot + dividende_etat
+    return dict(rente=rente, impot=impot, dividende_etat=dividende_etat, etat=etat,
+                exploitant=rente - etat, part_etat=etat / rente if rente else 0.0)
+
+
 # ------------------------------------------------------------------ ligne de commande
 def main(argv: list[str]) -> int:
     if not argv:
@@ -558,6 +587,15 @@ def main(argv: list[str]) -> int:
     elif op == "resistance":
         r = resistance_conducteur(n[0], n[1], n[2], *(n[3:5]))
         print(f"Résistance : {r:.4f} Ω")
+    elif op == "partage":
+        r = partage_rente(n[0], n[1], n[2] if len(n) > 2 else 0.0)
+        print(f"Rente {r['rente']:,.2f} : État {r['etat']:,.2f} ({r['part_etat']:.1%}), exploitant {r['exploitant']:,.2f}")
+    elif op == "redevance-or":
+        usd = redevance_or_usd(n[0], n[1])
+        msg = f"Redevance : {usd:.3f} $ par tonne"
+        if len(n) > 2:
+            msg += f" ; part de la valeur brute : {part_valeur_brute(usd, n[2]):.1%}"
+        print(msg)
     else:
         print(__doc__)
         return 1

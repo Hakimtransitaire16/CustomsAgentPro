@@ -1,7 +1,7 @@
 {
  "_notice": "Notions tirées du cours « Cours expliqués page par page » (knowledge-base/cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md). Les calculs passent par visite/gestion.py (fonction indiquée dans « outil »).",
  "source": "knowledge-base/cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md",
- "count": 53,
+ "count": 54,
  "notions": [
   {
    "id": "rarete",
@@ -585,6 +585,17 @@
    "regle": "Un prix unitaire hors fourchette est un signal à expliquer, pas une preuve.",
    "usage_metier": "Contrôle R3 de chaque article d'un dossier (prix_reference) ; protège le déclarant.",
    "outil": "taux_implicite, controle_coherence"
+  },
+  {
+   "id": "partage_rente",
+   "matiere": "economie",
+   "pages": "Leçon 1, séance 2 — cours/LECON_01_SEANCE_2.md",
+   "fr": "Partage de la rente : la rente (valeur − coût complet, rémunération normale du capital comprise) revient à celui qui détient la clé manquante parmi la ressource, le droit d'exploiter, la compétence et le capital.",
+   "ar": "تقسيم الريع: الريع (القيمة − التكلفة الكاملة) يروح لاللي يملك المفتاح الناقص من بين الثروة والحق والمعرفة ورأس المال.",
+   "formule": "rente = valeur − coût complet ; part = recette ÷ rente ; État = impôt + part du capital × (rente − impôt) ; redevance or = shillings ÷ 20 × 7,32238 g ÷ 31,1035 × prix de l'once",
+   "regle": "Compter les quatre clés avant toute affaire ; investir d'abord dans la clé qui dure, la compétence. Une part de la valeur brute n'est pas une part de la rente.",
+   "usage_metier": "Lire un contrat de concession, une exonération ou un agrément : qui tient la clé rare capte la marge (ex. agrément de commissionnaire, décret 10-288).",
+   "outil": "partage_rente, redevance_or_usd, part_valeur_brute"
   }
  ]
 }
