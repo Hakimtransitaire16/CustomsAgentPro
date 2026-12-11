@@ -1,7 +1,7 @@
 {
  "_notice": "Notions tirées du cours « Cours expliqués page par page » (knowledge-base/cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md). Les calculs passent par visite/gestion.py (fonction indiquée dans « outil »).",
  "source": "knowledge-base/cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md",
- "count": 56,
+ "count": 57,
  "notions": [
   {
    "id": "rarete",
@@ -618,6 +618,17 @@
    "regle": "Le classement suit le texte (fonction, notes, RGI), pas le prix : la bonne position peut coûter plus cher (RTC 62/2020, seringues à 30 %).",
    "usage_metier": "Chiffrer le risque d'un classement contesté avant la visite ; comparer avec une décision RTC de même désignation (contrôle RTC-n).",
    "outil": "ecart_classement ; python -m visite gestion ecart-classement V A B [TVA]"
+  },
+  {
+   "id": "pression_ligne",
+   "matiere": "classement",
+   "pages": "Livre, partie 1, séance 2 — cours/LIVRE_P1_SEANCE_2.md",
+   "fr": "Lire une ligne du tarif en entier : charges (DD, TVA, DAPS), formalités (colonne FAP : C.C, D.R.C.P, V.I.M, H.I.E.T, A.D.L.O, V.S.R…) et décisions de classement. La charge exacte se calcule en chaîne, car la TVA porte sur valeur + DD + DAPS.",
+   "ar": "قراءة السطر كامل: الكراء (الحقوق والرسوم)، المفاتيح (الإجراءات)، والسكان القدام (القرارات). الكراء الحقيقي بالضرب ماشي بالجمع.",
+   "formule": "charge = (1 + DD + DAPS) × (1 + TVA) − 1 ; ex. 30 % et 19 % → 54,7 % (addition : 49 %)",
+   "regle": "Avant l'expédition, donner au client le montant exact, les formalités de la ligne et la décision qui le protège ; une ligne sans formalité dans la base n'en est pas forcément dispensée (FAP connue pour 923 lignes de la mise à jour 2020).",
+   "usage_metier": "Devis de dédouanement, liste des documents à réunir avant l'arrivée (éviter séjour et surestaries) ; même réflexe que la consultation TARIC dans l'UE.",
+   "outil": "pression_ligne ; python -m visite gestion pression DD TVA [DAPS] [VALEUR] ; python -m visite tarif CODE"
   }
  ]
 }

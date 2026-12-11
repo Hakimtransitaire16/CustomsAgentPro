@@ -1,4 +1,4 @@
-# الحصة 1 من 8 — الرمز عنوان السلعة في العالم
+# الحصة 1 من 9 — الرمز عنوان السلعة في العالم
 
 Livre, partie 1 (classement tarifaire), séance 1 — la structure du Système harmonisé. Méthode HAKIM v2 (`METHODE_HAKIM.md`), plan du livre : `LIVRE_00_PLAN.md`. Préparée le 11/12/2026 pour ABDEL HAKIM HADJALLAH, déclarant en douane.
 Calculs : `visite/gestion.py` (`niveaux_sh`, `ecart_classement`) ; tests : `visite/tests/test_gestion.py`, classe `TestLivreP1Seance1`.
@@ -179,6 +179,6 @@ Calculs : `visite/gestion.py` (`niveaux_sh`, `ecart_classement`) ; tests : `visi
 
 </details>
 
-**الحصة 2 من 8:** القانون يقرا نص البند والملاحظات، ماشي العنوان (⁦RGI 1⁩).
+**الحصة 2 من 9:** اقرا السطر كامل: الحقوق، الإجراءات، والقرارات.
 
 Sources : OMD, « What is the Harmonized System (HS)? » (wcoomd.org, consulté le 11/12/2026) ; tarif douanier DGD 2016 (`data/tarif_2016.json`) ; recueils des décisions de classement 2020 et 2025 (RTC 62/2020, RTC 001/2025, RTC 062/2025) ; moteur `visite/tarif.py`. Valeurs de 60 000 000 DA et 2 500 000 DA : exemples fictifs.

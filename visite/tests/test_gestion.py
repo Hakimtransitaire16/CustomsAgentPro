@@ -330,3 +330,25 @@ class TestLivreP1Seance1(unittest.TestCase):
         # tarif 2016 : 15 946 lignes nationales pour 5 205 sous-positions SH
         self.assertAlmostEqual(15_946 / 5_205, 3.06, places=2)
 
+
+class TestLivreP1Seance2(unittest.TestCase):
+    """Livre, partie 1, séance 2 : lire la ligne entière (cours/LIVRE_P1_SEANCE_2.md)."""
+
+    def test_tablette_30_pour_cent(self):
+        # 8471.30.91.10 : DD 30 %, TVA 19 % (mise à jour du tarif 2020)
+        r = g.pression_ligne(0.30, 0.19)
+        self.assertAlmostEqual(r["exact"], 0.547)
+        self.assertAlmostEqual(r["approximation"], 0.49)
+        self.assertAlmostEqual(1_000_000 * r["exact"], 547_000)
+
+    def test_trois_cas(self):
+        self.assertAlmostEqual(g.pression_ligne(0.0, 0.19)["exact"], 0.19)
+        self.assertAlmostEqual(g.pression_ligne(0.05, 0.19)["exact"], 0.2495)
+        self.assertAlmostEqual(g.pression_ligne(0.30, 0.19)["exact"], 0.547)
+
+    def test_exercice_final_avec_daps(self):
+        # exercice : DD 30 %, DAPS 60 %, TVA 19 % sur 2 000 000 DA (cas fictif)
+        r = g.pression_ligne(0.30, 0.19, 0.60)
+        self.assertAlmostEqual(r["exact"], 1.261)
+        self.assertAlmostEqual(2_000_000 * r["exact"], 2_522_000)
+

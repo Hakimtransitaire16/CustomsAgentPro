@@ -41,6 +41,8 @@ Usage en ligne de commande :
   Livre, partie 1, séance 1 (cours/LIVRE_P1_SEANCE_1.md) :
   python -m visite gestion niveaux     CODE                       # 8415.90.19.00 → 84 | 84.15 | 8415.90 | .19.00
   python -m visite gestion ecart-classement VALEUR DD_A DD_B [TVA] # 60000000 0.15 0.05 → 7 140 000
+  Livre, partie 1, séance 2 (cours/LIVRE_P1_SEANCE_2.md) :
+  python -m visite gestion pression    DD TVA [DAPS] [VALEUR]     # 0.30 0.19 0 1000000 → 54,7 %
 """
 from __future__ import annotations
 
@@ -535,6 +537,15 @@ def ecart_classement(valeur: float, dd_a: float, dd_b: float, tva: float = 0.19)
     return {"ecart_dd": ecart_dd, "ecart_tva": ecart_tva, "total": ecart_dd + ecart_tva,
             "approximation": ecart_dd}
 
+
+def pression_ligne(dd: float, tva: float, daps: float = 0.0) -> dict:
+    """Charge à l'importation lue sur une ligne du tarif, en % de la valeur en douane.
+    La TVA porte sur (valeur + DD + DAPS) : exact = (1 + DD + DAPS) × (1 + TVA) − 1.
+    L'approximation courante additionne les taux (DD + DAPS + TVA) et oublie la TVA sur le droit."""
+    exact = (1 + dd + daps) * (1 + tva) - 1
+    approx = dd + daps + tva
+    return {"exact": exact, "approximation": approx, "ecart": exact - approx}
+
 # ------------------------------------------------------------------ ligne de commande
 def main(argv: list[str]) -> int:
     if not argv:
@@ -577,6 +588,14 @@ def main(argv: list[str]) -> int:
         r = ecart_classement(*n)
         print(f"Écart de droit : {r['ecart_dd']:,.0f} ; TVA induite : {r['ecart_tva']:,.0f} ; "
               f"total : {r['total']:,.0f} (approximation droit seul : {r['approximation']:,.0f})")
+    elif op == "pression":
+        dd, tva, *reste = n
+        daps = reste[0] if reste else 0.0
+        r = pression_ligne(dd, tva, daps)
+        msg = f"Charge exacte : {r['exact']:.2%} de la valeur (addition des taux : {r['approximation']:.2%}, écart {r['ecart']:.2%})"
+        if len(reste) > 1:
+            msg += f" ; sur {reste[1]:,.0f} : {reste[1] * r['exact']:,.0f}"
+        print(msg)
     elif op == "epuisement":
         d = duree_epuisement(*n)
         print("Le fonds ne s'épuise jamais (retrait ≤ rendement)" if math.isinf(d) else f"Épuisement en {d:,.1f} ans")
