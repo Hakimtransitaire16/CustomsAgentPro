@@ -290,3 +290,43 @@ class TestLecon1Seance2(unittest.TestCase):
     def test_taux_special_norvege(self):
         # 22 % + (1 − 22 %) × 71,8 % = 78 % (norskpetroleum.no)
         self.assertAlmostEqual(0.22 + (1 - 0.22) * 0.718, 0.78, places=3)
+
+
+class TestLivreP1Seance1(unittest.TestCase):
+    """Livre, partie 1, séance 1 : le code SH, adresse mondiale de la marchandise (cours/LIVRE_P1_SEANCE_1.md)."""
+
+    def test_niveaux_climatiseur_rtc_001(self):
+        r = g.niveaux_sh("8415.90.19.00")
+        self.assertEqual((r["chapitre"], r["position"], r["sous_position_sh"], r["nationale"]),
+                         ("84", "84.15", "8415.90", "1900"))
+        self.assertEqual((r["chiffres_mondiaux"], r["chiffres_nationaux"]), (6, 4))
+        self.assertTrue(r["declarable"])
+
+    def test_code_incomplet_non_declarable(self):
+        r = g.niveaux_sh("84.15")
+        self.assertFalse(r["declarable"])
+        self.assertIsNone(r["sous_position_sh"])
+
+    def test_ecart_classement_stylo_doseur(self):
+        # 3926.90.99 (15 %, tarif 2016) contre 9018.39.99 (5 %, RTC 062/2025), valeur fictive 60 000 000 DA
+        r = g.ecart_classement(60_000_000, 0.15, 0.05)
+        self.assertAlmostEqual(r["ecart_dd"], 6_000_000)
+        self.assertAlmostEqual(r["ecart_tva"], 1_140_000)
+        self.assertAlmostEqual(r["total"], 7_140_000)
+
+    def test_exercice_final_corps_de_seringue(self):
+        # RTC 62/2020 : 9018.31.10.00 (30 %) contre 3926.90.99.00 (15 %), valeur fictive 2 500 000 DA
+        r = g.ecart_classement(2_500_000, 0.30, 0.15)
+        self.assertAlmostEqual(r["ecart_dd"], 375_000)
+        self.assertAlmostEqual(r["ecart_tva"], 71_250)
+        self.assertAlmostEqual(r["total"], 446_250)
+
+    def test_pause_2(self):
+        r = g.ecart_classement(10_000_000, 0.15, 0.05)
+        self.assertAlmostEqual(r["approximation"], 1_000_000)
+        self.assertAlmostEqual(r["total"], 1_190_000)
+
+    def test_lignes_nationales_par_sous_position(self):
+        # tarif 2016 : 15 946 lignes nationales pour 5 205 sous-positions SH
+        self.assertAlmostEqual(15_946 / 5_205, 3.06, places=2)
+

@@ -38,6 +38,9 @@ Usage en ligne de commande :
   Leçon 1, séance 2 (cours/LECON_01_SEANCE_2.md) :
   python -m visite gestion partage     RENTE TAUX_IMPOT [PART_ETAT_CAPITAL]   # 100 0.78 0.67
   python -m visite gestion redevance-or SHILLINGS PRIX_ONCE [PRIX_BARIL]      # 4 35 0.97
+  Livre, partie 1, séance 1 (cours/LIVRE_P1_SEANCE_1.md) :
+  python -m visite gestion niveaux     CODE                       # 8415.90.19.00 → 84 | 84.15 | 8415.90 | .19.00
+  python -m visite gestion ecart-classement VALEUR DD_A DD_B [TVA] # 60000000 0.15 0.05 → 7 140 000
 """
 from __future__ import annotations
 
@@ -503,12 +506,47 @@ def partage_rente(rente: float, taux_impot: float, part_etat_capital: float = 0.
                 exploitant=rente - etat, part_etat=etat / rente if rente else 0.0)
 
 
+
+# ------------------------------------------------------------------ Livre, partie 1 : le Système harmonisé
+def niveaux_sh(code: str) -> dict:
+    """Découpe un code tarifaire en ses niveaux : chapitre (2 chiffres), position (4),
+    sous-position SH (6, identique dans tous les pays du SH) et partie nationale (au-delà de 6).
+    Un code de moins de 6 chiffres n'est pas une sous-position complète : il ne se déclare pas."""
+    c = "".join(ch for ch in str(code) if ch.isdigit())
+    if len(c) < 2:
+        raise ValueError("Un code SH compte au moins 2 chiffres (le chapitre).")
+    return {
+        "chapitre": c[:2],
+        "position": f"{c[:2]}.{c[2:4]}" if len(c) >= 4 else None,
+        "sous_position_sh": f"{c[:4]}.{c[4:6]}" if len(c) >= 6 else None,
+        "nationale": c[6:] or None,
+        "chiffres_mondiaux": min(len(c), 6),
+        "chiffres_nationaux": max(len(c) - 6, 0),
+        "declarable": len(c) >= 6,
+    }
+
+
+def ecart_classement(valeur: float, dd_a: float, dd_b: float, tva: float = 0.19) -> dict:
+    """Coût d'un classement dans la position A plutôt que B, à valeur en douane égale.
+    La TVA se calcule sur (valeur + droit de douane) : l'écart de droit est donc aussi taxé à la TVA.
+    Approximation (droit seul) : V × (A − B). Exact (droit + TVA induite) : V × (A − B) × (1 + TVA)."""
+    ecart_dd = valeur * (dd_a - dd_b)
+    ecart_tva = ecart_dd * tva
+    return {"ecart_dd": ecart_dd, "ecart_tva": ecart_tva, "total": ecart_dd + ecart_tva,
+            "approximation": ecart_dd}
+
 # ------------------------------------------------------------------ ligne de commande
 def main(argv: list[str]) -> int:
     if not argv:
         print(__doc__)
         return 1
     op, *v = argv
+    if op == "niveaux":
+        r = niveaux_sh(v[0])
+        print(f"Chapitre {r['chapitre']} | position {r['position'] or '—'} | sous-position SH {r['sous_position_sh'] or '—'}"
+              f" | partie nationale {r['nationale'] or '—'} ({r['chiffres_mondiaux']} chiffres mondiaux,"
+              f" {r['chiffres_nationaux']} nationaux{'' if r['declarable'] else ' ; incomplet, non déclarable'})")
+        return 0
     if op == "ratios":
         comptes = {k: float(x) for k, x in (a.split("=", 1) for a in v)}
         res = ratios_alerte(comptes)
@@ -535,6 +573,10 @@ def main(argv: list[str]) -> int:
         print(f"Retrait soutenable : {retrait_soutenable(n[0], n[1]):,.2f} par an, pour toujours")
     elif op == "capital":
         print(f"Capital nécessaire : {capital_necessaire(n[0], n[1]):,.2f}")
+    elif op == "ecart-classement":
+        r = ecart_classement(*n)
+        print(f"Écart de droit : {r['ecart_dd']:,.0f} ; TVA induite : {r['ecart_tva']:,.0f} ; "
+              f"total : {r['total']:,.0f} (approximation droit seul : {r['approximation']:,.0f})")
     elif op == "epuisement":
         d = duree_epuisement(*n)
         print("Le fonds ne s'épuise jamais (retrait ≤ rendement)" if math.isinf(d) else f"Épuisement en {d:,.1f} ans")

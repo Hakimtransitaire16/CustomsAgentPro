@@ -214,6 +214,9 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] == "tarif":
         return cmd_tarif(argv[1:])
+    if argv and argv[0] == "livre":
+        from . import livre
+        return livre.main(argv[1:])
     if argv and argv[0] == "gestion":
         from . import gestion
         return gestion.main(argv[1:])

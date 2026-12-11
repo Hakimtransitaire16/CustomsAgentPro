@@ -1,7 +1,7 @@
 {
  "_notice": "Notions tirées du cours « Cours expliqués page par page » (knowledge-base/cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md). Les calculs passent par visite/gestion.py (fonction indiquée dans « outil »).",
  "source": "knowledge-base/cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md",
- "count": 54,
+ "count": 56,
  "notions": [
   {
    "id": "rarete",
@@ -596,6 +596,28 @@
    "regle": "Compter les quatre clés avant toute affaire ; investir d'abord dans la clé qui dure, la compétence. Une part de la valeur brute n'est pas une part de la rente.",
    "usage_metier": "Lire un contrat de concession, une exonération ou un agrément : qui tient la clé rare capte la marge (ex. agrément de commissionnaire, décret 10-288).",
    "outil": "partage_rente, redevance_or_usd, part_valeur_brute"
+  },
+  {
+   "id": "structure_sh",
+   "matiere": "classement",
+   "pages": "Livre, partie 1, séance 1 — cours/LIVRE_P1_SEANCE_1.md",
+   "fr": "Structure du Système harmonisé : chapitre (2 chiffres), position (4), sous-position SH (6, identique dans plus de 200 pays), puis partie nationale (10 chiffres en Algérie, 8 dans la NC de l'UE).",
+   "ar": "بنية النظام المنسق: الفصل (رقمين)، البند (4)، الرمز العالمي (6، نفسو في أكثر من 200 بلد)، ثم الجزء الوطني (10 أرقام في الجزائر، 8 في أوروبا).",
+   "formule": "code = chapitre | position | sous-position SH | ligne nationale (2 | 2 | 2 | 4) ; tarif 2016 : 15 946 lignes ÷ 5 205 sous-positions = 3,06",
+   "regle": "Toujours découper 2 | 2 | 2 | 4 ; ne recopier que les 6 premiers chiffres d'un code étranger ; vérifier la version du SH (tarif 2016 = SH 2012).",
+   "usage_metier": "Case 33 du D10 ; comparer le code de la facture étrangère et la ligne algérienne ; lire les règles d'origine (changement de position) et les listes UE (CBAM, EUDR).",
+   "outil": "niveaux_sh ; python -m visite gestion niveaux CODE ; python -m visite tarif CODE"
+  },
+  {
+   "id": "ecart_classement",
+   "matiere": "classement",
+   "pages": "Livre, partie 1, séance 1 — cours/LIVRE_P1_SEANCE_1.md",
+   "fr": "Coût d'un écart de classement : à valeur égale, l'écart de droit V × (A − B) est lui-même taxé à la TVA, car la TVA se calcule sur valeur + droit.",
+   "ar": "كلفة الفرق في التصنيف: الفرق في الحق ⁦V × (A − B)⁩ يزيد عليه الرسم على القيمة المضافة، لأنو يتحسب على القيمة + الحق.",
+   "formule": "exact = V × (A − B) × (1 + TVA) ; approximation = V × (A − B) ; ex. 60 000 000 × 10 % × 1,19 = 7 140 000",
+   "regle": "Le classement suit le texte (fonction, notes, RGI), pas le prix : la bonne position peut coûter plus cher (RTC 62/2020, seringues à 30 %).",
+   "usage_metier": "Chiffrer le risque d'un classement contesté avant la visite ; comparer avec une décision RTC de même désignation (contrôle RTC-n).",
+   "outil": "ecart_classement ; python -m visite gestion ecart-classement V A B [TVA]"
   }
  ]
 }
