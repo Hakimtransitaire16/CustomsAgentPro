@@ -1,7 +1,7 @@
 {
  "_notice": "Notions tirées du cours « Cours expliqués page par page » (knowledge-base/cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md). Les calculs passent par visite/gestion.py (fonction indiquée dans « outil »).",
  "source": "knowledge-base/cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md",
- "count": 44,
+ "count": 53,
  "notions": [
   {
    "id": "rarete",
@@ -486,6 +486,105 @@
    "regle": "Un exemple choisi après coup (un investissement devenu milliardaire, un dirigeant diplômé) ne prouve rien : il faut le taux de réussite de tous ceux qui ont essayé.",
    "usage_metier": "Contrôle des contenus des réseaux sociaux (R3) ; dimensionner les petits paris du barbell (R4).",
    "outil": "proba_au_moins_un, tentatives_pour"
+  },
+  {
+   "id": "separation_propriete_controle",
+   "matiere": "finance",
+   "pages": "Veille du 11/12/2026 — cours/VEILLE_CAPTURES_2026-12-11.md",
+   "fr": "Séparation de la propriété et du contrôle : tenir la majorité des voix avec une petite part de la valeur (cascade de holdings, participations croisées, autocontrôle, droits de vote double).",
+   "ar": "الفصل بين الملكية والسيطرة: تملك أغلبية الأصوات بحصة صغيرة من القيمة (سلسلة شركات قابضة، مساهمات متقاطعة، رقابة ذاتية، أصوات مضاعفة).",
+   "formule": "chaîne : produit des parts ; avec participations croisées : v = b + A·v (participations intégrées) ; écart = voix ÷ intérêt économique",
+   "regle": "Lire un organigramme en deux colonnes : capital (la valeur) et voix (le pouvoir). Le chiffre affiché à un étage ne dit ni l'un ni l'autre pour le propriétaire final.",
+   "usage_metier": "Identifier le vrai décideur d'un importateur ou d'un client (groupe, holding) ; risque client ; lecture des rachats et des seuils d'offre publique (30 % en France).",
+   "outil": "interet_chaine, interet_integre"
+  },
+  {
+   "id": "stock_securite",
+   "matiere": "logistique",
+   "pages": "Veille du 11/12/2026 — cours/VEILLE_CAPTURES_2026-12-11.md",
+   "fr": "Stock de sécurité : la réserve qui absorbe la variabilité de la demande et du délai, pas la moyenne.",
+   "ar": "مخزون الأمان: الاحتياط الذي يمتص تقلب الطلب ومدة التوريد، وليس المتوسط.",
+   "formule": "SS = z · √(L·σ_d² + d̄²·σ_L²) ; délai fixe : z·σ_d·√L ; z = 1,65 pour 95 %",
+   "regle": "Deux produits de même moyenne n'ont pas le même besoin de stock : mesurer l'écart-type avant de commander.",
+   "usage_metier": "Conseil au client importateur : un délai de dédouanement incertain (σ_L) coûte du stock ; le réduire libère de la trésorerie.",
+   "outil": "variabilite, stock_securite"
+  },
+  {
+   "id": "erreur_prevision",
+   "matiere": "logistique",
+   "pages": "Veille du 11/12/2026 — cours/VEILLE_CAPTURES_2026-12-11.md",
+   "fr": "Erreur de prévision : écart entre la demande prévue et la demande réelle, en biais (sens) et en erreur relative (ampleur).",
+   "ar": "خطأ التنبؤ: الفرق بين الطلب المتوقع والطلب الفعلي، من حيث الانحياز (الاتجاه) والخطأ النسبي (الحجم).",
+   "formule": "biais = (réel − prévu) ÷ prévu ; erreur = |réel − prévu| ÷ réel ; MAPE = moyenne des erreurs",
+   "regle": "Annoncer la base du pourcentage : +40 % de la prévision et 28,6 % du réel décrivent le même écart.",
+   "usage_metier": "Programme d'importation (quantités autorisées) contre consommation réelle ; ajuster les commandes à chaque arrivage.",
+   "outil": "erreur_prevision, mape"
+  },
+  {
+   "id": "goulot_etranglement",
+   "matiere": "logistique",
+   "pages": "Veille du 11/12/2026 — cours/VEILLE_CAPTURES_2026-12-11.md",
+   "fr": "Goulot d'étranglement : le poste le plus lent fixe la cadence de toute la chaîne (théorie des contraintes, Goldratt, 1984).",
+   "ar": "عنق الزجاجة: أبطأ مرحلة تحدد سرعة السلسلة كلها (نظرية القيود، غولدرات 1984).",
+   "formule": "débit de la chaîne = min(débit de chaque poste)",
+   "regle": "Trouver la contrainte avant d'optimiser ; une heure gagnée ailleurs ne sert à rien.",
+   "usage_metier": "Dans le dédouanement, la visite et la mainlevée sont souvent la contrainte : un dossier de visite prêt raccourcit le séjour du conteneur.",
+   "outil": ""
+  },
+  {
+   "id": "effet_coup_de_fouet",
+   "matiere": "logistique",
+   "pages": "Veille du 11/12/2026 — cours/VEILLE_CAPTURES_2026-12-11.md",
+   "fr": "Effet coup de fouet : une petite perturbation en amont s'amplifie en aval (Forrester, 1961 ; Lee, Padmanabhan et Whang, 1997).",
+   "ar": "أثر السوط: اضطراب صغير في بداية السلسلة يتضخم في نهايتها.",
+   "formule": "variance des commandes en amont > variance de la demande finale",
+   "regle": "Mesurer l'impact d'un retard sur toute la chaîne, pas seulement là où il commence.",
+   "usage_metier": "Un retard de navire ou de visite se transforme en surestaries, magasinage, rupture et perte de vente chez le client.",
+   "outil": ""
+  },
+  {
+   "id": "rendement_benefices",
+   "matiere": "finance",
+   "pages": "Veille du 11/12/2026 — cours/VEILLE_CAPTURES_2026-12-11.md",
+   "fr": "Rendement des bénéfices : l'inverse du PER ; comparé au taux sans risque, il donne la prime de risque implicite.",
+   "ar": "عائد الأرباح: مقلوب مضاعف الربحية؛ مقارنته بالعائد الخالي من المخاطر تعطي علاوة المخاطر الضمنية.",
+   "formule": "E/P = 1 ÷ PER ; prime ≈ E/P + g − taux sans risque (Gordon)",
+   "regle": "Un PER se lit en rendement : PER 20 = 5 % par an avant croissance.",
+   "usage_metier": "Comparer une action, un club (Cowboys 4,0 %) ou un projet à l'obligation sûre ; contrôle R3 des marchés.",
+   "outil": "rendement_benefices, prime_risque_implicite"
+  },
+  {
+   "id": "paradoxe_jevons",
+   "matiere": "economie",
+   "pages": "Veille du 11/12/2026 — cours/VEILLE_CAPTURES_2026-12-11.md",
+   "fr": "Paradoxe de Jevons : un gain d'efficacité qui baisse le coût d'usage peut augmenter la consommation totale (Jevons, The Coal Question, 1865).",
+   "ar": "مفارقة جيفونز: تحسن الكفاءة الذي يخفض تكلفة الاستعمال قد يرفع الاستهلاك الكلي.",
+   "formule": "dépense totale ↑ si l'élasticité-prix de la demande est supérieure à 1 en valeur absolue",
+   "regle": "Ne pas conclure qu'un outil moins cher réduit le marché : il peut l'élargir.",
+   "usage_metier": "La déclaration numérique moins chère peut multiplier les petits envois (micro-importation) et donc les dossiers.",
+   "outil": "elasticite"
+  },
+  {
+   "id": "loi_pouillet",
+   "matiere": "physique",
+   "pages": "Veille du 11/12/2026 — cours/VEILLE_CAPTURES_2026-12-11.md",
+   "fr": "Résistance d'un conducteur : proportionnelle à la longueur, inverse de la section, propre au métal (Ohm, 1827 ; Pouillet, 1837).",
+   "ar": "مقاومة الناقل: تتناسب مع الطول وعكسيا مع المقطع، وتتعلق بنوع المعدن.",
+   "formule": "R = ρ·L/A · [1 + α(T − T0)] ; pertes P = R·I²",
+   "regle": "Doubler la section divise la résistance et les pertes par deux, à métal, longueur et température égaux.",
+   "usage_metier": "Décrire un câble à la visite (section, brins, âme acier) et le classer : nu en aluminium 76.14, isolé 85.44.",
+   "outil": "resistance_conducteur, pertes_joule"
+  },
+  {
+   "id": "blanchiment_commercial",
+   "matiere": "douane",
+   "pages": "Veille du 11/12/2026 — cours/VEILLE_CAPTURES_2026-12-11.md",
+   "fr": "Blanchiment commercial : faire passer de la valeur par la sur- ou sous-facturation, la fausse quantité ou la fausse désignation.",
+   "ar": "غسل الأموال عبر التجارة: نقل القيمة بتضخيم الفاتورة أو تخفيضها أو تزوير الكمية أو الوصف.",
+   "formule": "prix unitaire implicite = valeur ÷ quantité (ou poids), comparé à une fourchette de référence",
+   "regle": "Un prix unitaire hors fourchette est un signal à expliquer, pas une preuve.",
+   "usage_metier": "Contrôle R3 de chaque article d'un dossier (prix_reference) ; protège le déclarant.",
+   "outil": "taux_implicite, controle_coherence"
   }
  ]
 }

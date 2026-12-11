@@ -29,6 +29,12 @@ Usage en ligne de commande :
   python -m visite gestion devise      RENDEMENT_LOCAL DEPRECIATION
   python -m visite gestion decomposition CA0 MULTIPLE0 CA1 MULTIPLE1
   python -m visite gestion ratios      cle=valeur …               # dette=3 fonds_propres=1 ca=90 ca_n1=100
+  Captures du 11/12/2026 (knowledge-base/cours/VEILLE_CAPTURES_2026-12-11.md) :
+  python -m visite gestion cascade     P1 P2 P3 …                 # 0.502 0.503 0.511 → part au bout de la chaîne
+  python -m visite gestion stock-securite Z ECART_TYPE DELAI [ECART_TYPE_DELAI DEMANDE_MOY]   # 1.65 80 2
+  python -m visite gestion prevision   PREVU REEL                 # 1000 1400
+  python -m visite gestion per         PER [SANS_RISQUE CROISSANCE]   # 20.5 0.045 0.04
+  python -m visite gestion resistance  RESISTIVITE LONGUEUR SECTION [ALPHA TEMPERATURE]   # 2.82e-8 1000 120e-6
 """
 from __future__ import annotations
 
@@ -322,7 +328,7 @@ def decomposition_valeur(ca0: float, multiple0: float, ca1: float, multiple1: fl
                 facteur_ca=f_ca, facteur_multiple=f_m, part_multiple=part_m)
 
 
-SEUILS_ALERTE = dict(endettement=2.0, liquidite=1.0, incorporels=0.5)
+SEUILS_ALERTE = dict(endettement=2.0, liquidite=1.0, incorporels=0.5, couverture_interets=3.0, dette_nette_fcf=5.0)
 
 
 def _croissance(x1: float | None, x0: float | None) -> float | None:
@@ -371,7 +377,101 @@ def ratios_alerte(c: dict, seuils: dict | None = None) -> list[dict]:
         elif g("resultat_net") is not None and g("resultat_net") > 0 and g("flux_exploitation") < g("resultat_net"):
             alerte("TFT-2", g("flux_exploitation") / g("resultat_net"), 1.0,
                    "Bénéfice non converti en trésorerie (flux d'exploitation < résultat net)")
+    # Slegers, « How to analyze a balance sheet » (captures du 11/12/2026) : couverture des intérêts, dette nette / FCF
+    if g("resultat_exploitation") is not None and g("charges_interets"):
+        r = g("resultat_exploitation") / g("charges_interets")
+        if r < s["couverture_interets"]:
+            alerte("COUV-1", r, s["couverture_interets"], "Intérêts mal couverts par le résultat d'exploitation")
+    if g("dette_nette") is not None and g("dette_nette") > 0 and g("flux_tresorerie_disponible") is not None:
+        fcf = g("flux_tresorerie_disponible")
+        r = math.inf if fcf <= 0 else g("dette_nette") / fcf
+        if r > s["dette_nette_fcf"]:
+            alerte("DET-1", r, s["dette_nette_fcf"], "Dette nette longue à rembourser avec le flux de trésorerie disponible (années)")
     return alertes
+
+
+# ------------------------------------------------------------------ captures du 11/12/2026
+def interet_chaine(parts: list[float]) -> float:
+    """Part économique au bout d'une cascade de holdings : produit des parts de capital (sans participations croisées)."""
+    return math.prod(parts)
+
+
+def interet_integre(detentions: dict[str, dict[str, float]], ultime: str) -> dict[str, float]:
+    """Part économique ultime de `ultime` dans chaque société, participations croisées et autodétention comprises.
+
+    detentions[societe][detenteur] = part du capital (0 à 1). Un détenteur qui n'est ni `ultime` ni une société
+    de `detentions` est un porteur extérieur (flottant). On résout v = b + A·v (v : part de `ultime` dans chaque
+    société) par élimination de Gauss-Jordan. Méthode des participations intégrées (Brioschi, Buzzacchi et
+    Colombo, 1989)."""
+    soc = list(detentions)
+    idx = {s: i for i, s in enumerate(soc)}
+    n = len(soc)
+    m = [[0.0] * (n + 1) for _ in range(n)]
+    for i, s in enumerate(soc):
+        m[i][i] += 1.0
+        for h, p in detentions[s].items():
+            if h == ultime:
+                m[i][n] += p
+            elif h in idx:
+                m[i][idx[h]] -= p
+    for c in range(n):
+        piv = max(range(c, n), key=lambda r: abs(m[r][c]))
+        if abs(m[piv][c]) < 1e-12:
+            raise ValueError("système singulier : cercle de participations sans porteur extérieur")
+        m[c], m[piv] = m[piv], m[c]
+        for r in range(n):
+            if r != c and m[r][c]:
+                f = m[r][c] / m[c][c]
+                for k in range(c, n + 1):
+                    m[r][k] -= f * m[c][k]
+    return {s: m[i][n] / m[i][i] for i, s in enumerate(soc)}
+
+
+def variabilite(serie: list[float]) -> dict:
+    """Moyenne, écart-type (population) et coefficient de variation d'une série de demande."""
+    moy = sum(serie) / len(serie)
+    et = math.sqrt(sum((x - moy) ** 2 for x in serie) / len(serie))
+    return dict(moyenne=moy, ecart_type=et, cv=et / moy if moy else math.inf)
+
+
+def stock_securite(z: float, ecart_type: float, delai: float, ecart_type_delai: float = 0.0,
+                   demande_moyenne: float = 0.0) -> float:
+    """Stock de sécurité : z · √(L·σ_d² + d̄²·σ_L²). Avec un délai fixe : z · σ_d · √L.
+    z = 1,65 pour 95 % de service (loi normale) ; σ_d et d̄ par période ; L et σ_L en périodes."""
+    return z * math.sqrt(delai * ecart_type ** 2 + demande_moyenne ** 2 * ecart_type_delai ** 2)
+
+
+def erreur_prevision(prevu: float, reel: float) -> dict:
+    """Écart, biais (rapporté à la prévision) et erreur absolue en % du réel (base de la MAPE)."""
+    ecart = reel - prevu
+    return dict(ecart=ecart, biais=ecart / prevu if prevu else math.inf, erreur_relative=abs(ecart) / reel if reel else math.inf)
+
+
+def mape(prevus: list[float], reels: list[float]) -> float:
+    """Erreur absolue moyenne en pourcentage (périodes à demande nulle exclues)."""
+    e = [abs(r - p) / r for p, r in zip(prevus, reels) if r]
+    return sum(e) / len(e)
+
+
+def rendement_benefices(per: float) -> float:
+    """Rendement des bénéfices (earnings yield) : 1 / PER."""
+    return 1 / per
+
+
+def prime_risque_implicite(per: float, sans_risque: float, croissance: float = 0.0) -> float:
+    """Prime de risque actions implicite ≈ 1/PER + g − taux sans risque (Gordon, bénéfice entièrement distribuable)."""
+    return 1 / per + croissance - sans_risque
+
+
+def resistance_conducteur(resistivite: float, longueur: float, section: float, alpha: float = 0.0,
+                          temperature: float = 20.0, reference: float = 20.0) -> float:
+    """R = ρ·L/A · [1 + α(T − T0)] (Pouillet). ρ en Ω·m, L en m, A en m², α en 1/°C."""
+    return resistivite * longueur / section * (1 + alpha * (temperature - reference))
+
+
+def pertes_joule(courant: float, resistance: float) -> float:
+    """Puissance perdue en chaleur : P = R·I² (watts)."""
+    return resistance * courant ** 2
 
 
 # ------------------------------------------------------------------ ligne de commande
@@ -442,6 +542,22 @@ def main(argv: list[str]) -> int:
         r = decomposition_valeur(*n)
         print(f"Valeur × {r['facteur_total']:,.2f} : activité × {r['facteur_ca']:,.2f}, multiple × {r['facteur_multiple']:,.2f} "
               f"(part du multiple : {r['part_multiple']:.0%})")
+    elif op == "cascade":
+        p = interet_chaine(n)
+        print(f"Part économique au bout de la chaîne : {p:.2%} ; levier de contrôle : × {1 / p:,.1f}")
+    elif op == "stock-securite":
+        print(f"Stock de sécurité : {stock_securite(*n):,.1f} unités")
+    elif op == "prevision":
+        r = erreur_prevision(*n)
+        print(f"Écart : {r['ecart']:+,.0f} ; biais : {r['biais']:+.1%} de la prévision ; erreur : {r['erreur_relative']:.1%} du réel")
+    elif op == "per":
+        msg = f"Rendement des bénéfices : {rendement_benefices(n[0]):.2%}"
+        if len(n) > 1:
+            msg += f" ; prime de risque implicite : {prime_risque_implicite(n[0], n[1], n[2] if len(n) > 2 else 0.0):+.2%}"
+        print(msg)
+    elif op == "resistance":
+        r = resistance_conducteur(n[0], n[1], n[2], *(n[3:5]))
+        print(f"Résistance : {r:.4f} Ω")
     else:
         print(__doc__)
         return 1

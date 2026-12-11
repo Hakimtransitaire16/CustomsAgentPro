@@ -212,3 +212,51 @@ class TestVeilleFinance(unittest.TestCase):
         tft2 = g.ratios_alerte(dict(resultat_net=10, flux_exploitation=4))
         self.assertEqual([a["code"] for a in tft2], ["TFT-2"])
         self.assertEqual(len(g.ratios_alerte(dict(dette=3, fonds_propres=1), seuils=dict(endettement=4))), 0)
+
+    # ---------------------------------------------------------------- captures du 11/12/2026
+    def test_interet_chaine_et_integre(self):
+        self.assertAlmostEqual(g.interet_chaine([0.5, 0.5]), 0.25)
+        # F détient 50 % de H, G détient 50 % de H, H détient 60 % de G (40 % flottant)
+        v = g.interet_integre({"H": {"F": 0.5, "G": 0.5}, "G": {"H": 0.6}}, "F")
+        self.assertAlmostEqual(v["H"], 0.5 / 0.7)
+        self.assertAlmostEqual(v["G"], 0.6 * 0.5 / 0.7)
+        # autodétention : 10 % de ses propres titres, 45 % au porteur F, 45 % flottant → F a 50 %
+        self.assertAlmostEqual(g.interet_integre({"S": {"S": 0.1, "F": 0.45}}, "F")["S"], 0.5)
+        with self.assertRaises(ValueError):
+            g.interet_integre({"A": {"B": 1.0}, "B": {"A": 1.0}}, "F")
+
+    def test_bollore_somme_des_porteurs(self):
+        d = {"O": {"BP": .502, "BSE": .498}, "BSE": {"O": .669, "BSE": .039, "FLOT": .292}}
+        tot = sum(g.interet_integre(d, u)["BSE"] for u in ("BP", "FLOT"))
+        self.assertAlmostEqual(tot, 1.0)
+
+    def test_supply_chain(self):
+        b = g.variabilite([20, 180, 20, 180])
+        self.assertAlmostEqual(b["moyenne"], 100)
+        self.assertAlmostEqual(b["ecart_type"], 80)
+        self.assertAlmostEqual(g.variabilite([100, 100])["ecart_type"], 0)
+        self.assertAlmostEqual(g.stock_securite(1.65, 80, 2), 1.65 * 80 * 2 ** 0.5)
+        self.assertAlmostEqual(g.stock_securite(1.65, 0, 2, 0.5, 100), 1.65 * 50)
+        e = g.erreur_prevision(1000, 1400)
+        self.assertAlmostEqual(e["biais"], 0.4)
+        self.assertAlmostEqual(e["erreur_relative"], 400 / 1400)
+        self.assertAlmostEqual(g.mape([100, 100], [80, 0]), 0.25)
+
+    def test_per_et_prime(self):
+        self.assertAlmostEqual(g.rendement_benefices(20), 0.05)
+        self.assertAlmostEqual(g.prime_risque_implicite(20, 0.05, 0.04), 0.04)
+
+    def test_resistance_conducteur(self):
+        r120 = g.resistance_conducteur(2.82e-8, 1000, 120e-6)
+        self.assertAlmostEqual(r120, 0.235, places=4)
+        self.assertAlmostEqual(g.resistance_conducteur(2.82e-8, 1000, 240e-6), r120 / 2)
+        self.assertAlmostEqual(g.resistance_conducteur(1, 1, 1, 0.004, 70), 1.2)
+        self.assertAlmostEqual(g.pertes_joule(300, 0.1), 9000)
+
+    def test_ratios_couverture_dette_nette(self):
+        codes = [a["code"] for a in g.ratios_alerte(dict(resultat_exploitation=20, charges_interets=10,
+                                                          dette_nette=600, flux_tresorerie_disponible=100))]
+        self.assertEqual(codes, ["COUV-1", "DET-1"])
+        self.assertEqual(g.ratios_alerte(dict(resultat_exploitation=50, charges_interets=10,
+                                              dette_nette=200, flux_tresorerie_disponible=100)), [])
+        self.assertEqual([a["code"] for a in g.ratios_alerte(dict(dette_nette=10, flux_tresorerie_disponible=-1))], ["DET-1"])
