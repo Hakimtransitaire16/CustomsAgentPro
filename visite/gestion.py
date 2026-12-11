@@ -38,6 +38,9 @@ Usage en ligne de commande :
   Leçon 1, séance 2 (cours/LECON_01_SEANCE_2.md) :
   python -m visite gestion partage     RENTE TAUX_IMPOT [PART_ETAT_CAPITAL]   # 100 0.78 0.67
   python -m visite gestion redevance-or SHILLINGS PRIX_ONCE [PRIX_BARIL]      # 4 35 0.97
+  Leçon 1, séance 3 (cours/LECON_01_SEANCE_3.md) :
+  python -m visite gestion fonds       VALEUR RENDEMENT RETRAIT ANNEES [pourcentage]   # 1000 0.03 60 30
+  python -m visite gestion regle       DEPENSE VALEUR [TAUX_REGLE]                     # 579.4 20500 0.03
 """
 from __future__ import annotations
 
@@ -503,6 +506,46 @@ def partage_rente(rente: float, taux_impot: float, part_etat_capital: float = 0.
                 exploitant=rente - etat, part_etat=etat / rente if rente else 0.0)
 
 
+# ------------------------------------------------------------------ Leçon 1, séance 3 : la règle écrite (R5)
+REGLE_NORVEGE = 0.03          # retrait annuel = rendement réel attendu du fonds (4 % de 2001 à 2016, 3 % depuis 2017)
+
+
+def trajectoire_fonds(valeur: float, rendement: float, retrait: float, annees: int,
+                      regle: str = "fixe") -> dict:
+    """Valeur d'un fonds année par année selon la règle de retrait.
+    « fixe » : le même montant D chaque année, V' = V·(1 + r) − D (le trou D − r·V grossit de r par an) ;
+    « pourcentage » : la part s du fonds en début d'année, V' = V·(1 + r − s) (règle norvégienne) :
+    le fonds peut baisser mais n'atteint jamais zéro.
+    L'année où un retrait fixe ne peut plus être payé en entier est notée ; le fonds reste alors à zéro."""
+    if regle not in ("fixe", "pourcentage"):
+        raise ValueError("règle « fixe » ou « pourcentage »")
+    v, valeurs, retraits, epuise = float(valeur), [float(valeur)], [], None
+    for an in range(1, annees + 1):
+        disponible = v * (1 + rendement)
+        voulu = retrait if regle == "fixe" else retrait * v
+        paye = min(voulu, disponible)
+        if paye < voulu and epuise is None:
+            epuise = an
+        v = disponible - paye
+        valeurs.append(v)
+        retraits.append(paye)
+    return dict(valeurs=valeurs, retraits=retraits, total_retire=sum(retraits),
+                valeur_finale=v, annee_epuisement=epuise)
+
+
+def duree_approx_lineaire(stock: float, retrait_annuel: float, rendement: float) -> float:
+    """Piège : durée « à la louche » V ÷ (D − r·V), comme si le rendement ne baissait pas avec le fonds.
+    Elle surestime toujours la durée exacte (duree_epuisement)."""
+    trou = retrait_annuel - rendement * stock
+    return math.inf if trou <= 0 else stock / trou
+
+
+def controle_regle_depense(depense: float, valeur: float, taux_regle: float = REGLE_NORVEGE) -> dict:
+    """Taux implicite d'une dépense tirée d'un fonds, comparé à la règle écrite (R3 + R5)."""
+    taux = depense / valeur
+    return dict(taux=taux, regle=taux_regle, ecart=taux - taux_regle, respectee=taux <= taux_regle + 1e-12)
+
+
 # ------------------------------------------------------------------ ligne de commande
 def main(argv: list[str]) -> int:
     if not argv:
@@ -517,7 +560,8 @@ def main(argv: list[str]) -> int:
         for a in res:
             print(f"{a['code']} : {a['message']} (mesure {a['valeur']:,.3f} ; repère {a['seuil']:,.3f})")
         return 0
-    n = [float(x) for x in v]
+    mots = [x for x in v if not x.replace(".", "", 1).replace("e", "", 1).replace("-", "").isdigit()]
+    n = [float(x) for x in v if x not in mots]
     if op == "point-mort":
         r = point_mort(*n)
         print(f"Point mort : {r['quantite']:,.2f} unités, CA {r['chiffre_affaires']:,.2f} "
@@ -590,6 +634,19 @@ def main(argv: list[str]) -> int:
     elif op == "partage":
         r = partage_rente(n[0], n[1], n[2] if len(n) > 2 else 0.0)
         print(f"Rente {r['rente']:,.2f} : État {r['etat']:,.2f} ({r['part_etat']:.1%}), exploitant {r['exploitant']:,.2f}")
+    elif op == "fonds":
+        regle = "pourcentage" if any(m.startswith("p") for m in mots) else "fixe"
+        t = trajectoire_fonds(n[0], n[1], n[2], int(n[3]), regle)
+        msg = f"Règle {regle} : valeur après {int(n[3])} ans = {t['valeur_finale']:,.2f} ; retiré au total {t['total_retire']:,.2f}"
+        if t["annee_epuisement"]:
+            msg += f" ; fonds vide pendant l'année {t['annee_epuisement']}"
+        if regle == "fixe":
+            msg += f" ; durée exacte {duree_epuisement(n[0], n[2], n[1]):.2f} ans (approximation linéaire {duree_approx_lineaire(n[0], n[2], n[1]):.2f})"
+        print(msg)
+    elif op == "regle":
+        c = controle_regle_depense(n[0], n[1], n[2] if len(n) > 2 else REGLE_NORVEGE)
+        etat = "respectée" if c["respectee"] else f"dépassée de {c['ecart'] * 100:.2f} points"
+        print(f"Dépense = {c['taux']:.2%} du fonds ; règle {c['regle']:.1%} : {etat}")
     elif op == "redevance-or":
         usd = redevance_or_usd(n[0], n[1])
         msg = f"Redevance : {usd:.3f} $ par tonne"

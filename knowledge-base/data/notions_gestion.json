@@ -1,7 +1,7 @@
 {
  "_notice": "Notions tirées du cours « Cours expliqués page par page » (knowledge-base/cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md). Les calculs passent par visite/gestion.py (fonction indiquée dans « outil »).",
  "source": "knowledge-base/cours/COURS_ECONOMIE_COMPTA_ALGEBRE.md",
- "count": 54,
+ "count": 55,
  "notions": [
   {
    "id": "rarete",
@@ -596,6 +596,17 @@
    "regle": "Compter les quatre clés avant toute affaire ; investir d'abord dans la clé qui dure, la compétence. Une part de la valeur brute n'est pas une part de la rente.",
    "usage_metier": "Lire un contrat de concession, une exonération ou un agrément : qui tient la clé rare capte la marge (ex. agrément de commissionnaire, décret 10-288).",
    "outil": "partage_rente, redevance_or_usd, part_valeur_brute"
+  },
+  {
+   "id": "regle_engagement_ecrite",
+   "matiere": "economie",
+   "pages": "Leçon 1, séance 3 — cours/LECON_01_SEANCE_3.md",
+   "fr": "Règle d'engagement écrite (R5) : décider avant la tentation combien on peut retirer d'un capital, et rendre la règle difficile à changer par celui qui retire. Elle répond à l'incohérence temporelle (Kydland et Prescott, 1977).",
+   "ar": "القاعدة المكتوبة: نقررو قبل الإغراء شحال نسحبو من رأس المال، ونصعّبو تبديلها على اللي يسحب. تجاوب على عدم الاتساق الزمني.",
+   "formule": "retrait fixe : V' = V·(1 + r) − D ; trou H' = (1 + r)·H ; durée n = ln(D ÷ (D − r·V)) ÷ ln(1 + r) ; règle en pourcentage : V' = V·(1 + r − s), jamais zéro ; D = 2·r·V ⇒ n ≈ 70 ÷ r(%)",
+   "regle": "Retirer une part du capital (s ≤ r réel), jamais un montant fixe ; écrire la règle en période favorable et confier la clé de son changement à un tiers (délai, écrit, témoin). La durée « à la louche » V ÷ (D − r·V) surestime toujours la durée réelle.",
+   "usage_metier": "Trésorerie d'une société, épargne personnelle, fonds de l'objectif (100 Md$ à 3 % = 3 Md$ par an) ; lecture d'un fonds public : Norvège (3 % du fonds) contre FRR algérien (seuil de 740 Md DA supprimé, fonds épuisé début 2017).",
+   "outil": "trajectoire_fonds, duree_epuisement, duree_approx_lineaire, controle_regle_depense"
   }
  ]
 }

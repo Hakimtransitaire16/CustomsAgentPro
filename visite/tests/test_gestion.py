@@ -1,4 +1,5 @@
 """Tests des outils de gestion : chaque cas reprend un exercice corrigé du cours."""
+import math
 import unittest
 
 from visite import gestion as g
@@ -290,3 +291,76 @@ class TestLecon1Seance2(unittest.TestCase):
     def test_taux_special_norvege(self):
         # 22 % + (1 − 22 %) × 71,8 % = 78 % (norskpetroleum.no)
         self.assertAlmostEqual(0.22 + (1 - 0.22) * 0.718, 0.78, places=3)
+
+
+class TestLecon1Seance3(unittest.TestCase):
+    """Leçon 1, séance 3 : la règle écrite protège la vache (cours/LECON_01_SEANCE_3.md)."""
+
+    def test_pause_1_tableau(self):
+        # fonds 1 000, rendement réel 3 %, retrait fixe 60 : 1 000 → 970 → 939,1
+        t = g.trajectoire_fonds(1000, 0.03, 60, 2)
+        self.assertAlmostEqual(t["valeurs"][1], 970)
+        self.assertAlmostEqual(t["valeurs"][2], 939.1)
+
+    def test_duree_exacte_contre_tableau(self):
+        # n = ln(D ÷ (D − r·V)) ÷ ln(1 + r) = ln 2 ÷ ln 1,03 = 23,45 ans ; le tableau vide le fonds pendant l'année 24
+        self.assertAlmostEqual(g.duree_epuisement(1000, 60, 0.03), 23.45, places=2)
+        self.assertEqual(g.trajectoire_fonds(1000, 0.03, 60, 30)["annee_epuisement"], 24)
+        # le trou D − r·V grossit de 3 % par an : 30 ; 30,9
+        t = g.trajectoire_fonds(1000, 0.03, 60, 2)
+        self.assertAlmostEqual(60 - 0.03 * t["valeurs"][1], 30.9)
+
+    def test_piege_approximation_lineaire(self):
+        # « à la louche » 1 000 ÷ 30 = 33,3 ans : dix ans de trop
+        self.assertAlmostEqual(g.duree_approx_lineaire(1000, 60, 0.03), 33.333, places=3)
+        self.assertGreater(g.duree_approx_lineaire(1000, 60, 0.03), g.duree_epuisement(1000, 60, 0.03))
+
+    def test_astuce_70(self):
+        # retirer le double du rendement : n ≈ 70 ÷ r(%) ; 70 ÷ 3 = 23,3 contre 23,45 exact
+        self.assertLess(abs(70 / 3 - g.duree_epuisement(1000, 60, 0.03)) / g.duree_epuisement(1000, 60, 0.03), 0.01)
+
+    def test_regle_egale_au_rendement(self):
+        # D = r·V : la vache vit pour toujours ; règle en pourcentage égale au rendement : idem
+        self.assertAlmostEqual(g.trajectoire_fonds(1000, 0.03, 30, 50)["valeur_finale"], 1000, places=6)
+        self.assertAlmostEqual(g.trajectoire_fonds(1000, 0.03, 0.03, 50, "pourcentage")["valeur_finale"], 1000, places=6)
+        self.assertTrue(math.isinf(g.duree_epuisement(1000, 30, 0.03)))
+
+    def test_pauses(self):
+        # pause 1 : 2 000, 3 %, 90 par an → 1 970 ; 1 939,1 ; ln 3 ÷ ln 1,03 = 37,17 ans (vide pendant l'année 38)
+        t = g.trajectoire_fonds(2000, 0.03, 90, 40)
+        self.assertAlmostEqual(t["valeurs"][1], 1970)
+        self.assertAlmostEqual(t["valeurs"][2], 1939.1)
+        self.assertAlmostEqual(g.duree_epuisement(2000, 90, 0.03), 37.17, places=2)
+        self.assertEqual(t["annee_epuisement"], 38)
+        # pause 2 : 10 000, 3 %, 500 → linéaire 50 ans, exact 31,0 ans
+        self.assertAlmostEqual(g.duree_approx_lineaire(10000, 500, 0.03), 50)
+        self.assertAlmostEqual(g.duree_epuisement(10000, 500, 0.03), 31.0, places=2)
+
+    def test_vache_100_milliards(self):
+        # 100 Md$ à 3 % : 3 Md$ par an ; dépenser 6 Md$ fixes la tue en 23,45 ans
+        self.assertAlmostEqual(g.retrait_soutenable(100, 0.03), 3)
+        self.assertAlmostEqual(g.duree_epuisement(100, 6, 0.03), 23.45, places=2)
+
+    def test_exercice_final(self):
+        # 20 000 € à 3 % réel : retrait soutenable 600 ; 800 fixes : 46,9 ans (à la louche 100) ; 5 % par an : 16 341,46 après 10 ans
+        self.assertAlmostEqual(g.retrait_soutenable(20000, 0.03), 600)
+        self.assertAlmostEqual(g.duree_epuisement(20000, 800, 0.03), 46.90, places=2)
+        self.assertAlmostEqual(g.duree_approx_lineaire(20000, 800, 0.03), 100)
+        p = g.trajectoire_fonds(20000, 0.03, 0.05, 10, "pourcentage")
+        self.assertAlmostEqual(p["valeur_finale"], 16341.46, places=2)
+        self.assertIsNone(p["annee_epuisement"])
+
+    def test_norvege_2026_et_2020(self):
+        # budget 2026 : 579,4 Md NOK pour un fonds supposé à 20 500 Md NOK en début d'année
+        c = g.controle_regle_depense(579.4, 20500)
+        self.assertAlmostEqual(c["taux"], 0.0283, places=4)
+        self.assertTrue(c["respectee"])
+        # budget révisé 2020 (Covid) : 419,6 Md pour un fonds d'environ 10 000 Md : au-dessus de la règle
+        self.assertFalse(g.controle_regle_depense(419.6, 9990)["respectee"])
+
+    def test_frr_algerie(self):
+        # FRR : 4 408,5 Md DA fin 2014 ; 2 072,5 fin 2015 ; 840 fin 2016
+        self.assertAlmostEqual(4408.5 - 2072.5, 2336)
+        self.assertAlmostEqual(2072.5 - 840, 1232.5)
+        self.assertAlmostEqual(g.controle_regle_depense(2336, 4408.5)["taux"], 0.5299, places=4)
+        self.assertAlmostEqual(g.duree_epuisement(4408.5, 2336), 1.887, places=3)

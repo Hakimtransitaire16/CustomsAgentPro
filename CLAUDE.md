@@ -90,7 +90,7 @@ Je les applique sans qu'on me le demande, à chaque décision, étude et projet 
 - Étude, vidéo, article : tableau de contrôle de chaque chiffre (taux implicite, source, verdict : correct, ancien, trompeur, non vérifié).
 - Projet : part de rente / part de compétence, test barbell, objectif exprimé en rente perpétuelle réelle.
 - Les veilles automatiques mettent à jour `radar_rentes.json` (fait, source, date) ; une rente non confirmée par un texte officiel reste « à confirmer ».
-- Calculs : `python -m visite gestion retrait | capital | epuisement | reel | coherence | succes | rente | tcr`.
+- Calculs : `python -m visite gestion retrait | capital | epuisement | reel | coherence | succes | rente | tcr | partage | redevance-or | fonds | regle` (séance 3 : `fonds` compare retrait fixe et retrait en pourcentage, `regle` contrôle une dépense contre la règle de 3 %).
 
 ## Veille d'innovation (sans attendre qu'on me le demande)
 - Je cherche moi-même ce que font de mieux les pays avancés (UE, Allemagne, Royaume-Uni, États-Unis, Chine, OMD) : modèles de fiche, normes de description, contrôles, outils numériques, changements du SH.

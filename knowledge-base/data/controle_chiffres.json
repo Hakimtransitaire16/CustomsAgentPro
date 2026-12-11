@@ -448,6 +448,59 @@
      "note": "Simplification ; ordre inexact."
     }
    ]
+  },
+  {
+   "id": "2026-12-11-seance-3-regle",
+   "date": "2026-12-11",
+   "objet": "Leçon 1, séance 3 : règle de retrait norvégienne contre FRR algérien",
+   "analyse": "knowledge-base/cours/LECON_01_SEANCE_3.md",
+   "chiffres": [
+    {
+     "n": 1,
+     "annonce": "Retrait 2026 du fonds norvégien : 579,4 Md NOK",
+     "source": "National Budget 2026, chap. 3.1 (regjeringen.no)",
+     "controle": "579,4 ÷ 20 500 (valeur supposée au 1er janvier 2026) = 2,83 % < 3 %",
+     "outil": "controle_regle_depense",
+     "verdict": "cohérent",
+     "note": "Règle de 3 % depuis 2017 (4 % de 2001 à 2016)."
+    },
+    {
+     "n": 2,
+     "annonce": "2020 : 419,6 Md NOK = 4,2 % du fonds",
+     "source": "Revised National Budget 2020 (regjeringen.no)",
+     "controle": "419,6 ÷ 4,2 % ≈ 9 990 Md NOK de fonds en début d'année ; retour à 3 % au budget 2021",
+     "outil": "controle_regle_depense",
+     "verdict": "cohérent",
+     "note": "La règle vaut « sur la durée » : dépassement de crise admis."
+    },
+    {
+     "n": 3,
+     "annonce": "Fonds : entrées nettes 5 420 Md NOK, rendement cumulé 13 457 Md NOK à fin 2025",
+     "source": "norskpetroleum.no",
+     "controle": "13 457 ÷ 5 420 = 2,48 fois les entrées nettes",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": "Le reste de la valeur vient du change."
+    },
+    {
+     "n": 4,
+     "annonce": "FRR : 4 408,5 Md DA fin 2014, 2 072,5 fin 2015, 840 fin 2016",
+     "source": "Le360 Afrique, 10/01/2017",
+     "controle": "4 408,5 − 2 072,5 = 2 336 (53 % du fonds en un an) ; 2 072,5 − 1 232,5 = 840 (prélèvement 2016 annoncé : 1 232,5)",
+     "outil": "controle_regle_depense",
+     "verdict": "cohérent",
+     "note": "Presse : à confirmer par la situation officielle du Trésor."
+    },
+    {
+     "n": 5,
+     "annonce": "Prélèvements sur le FRR 2000-2015 : 17 575 Md DA, 90 % des excédents",
+     "source": "Algérie360, d'après le ministre des Finances",
+     "controle": "14 567 (déficit) ≈ 82 % ; 2 600 (dette) ≈ 15 % ; 608 (Banque d'Algérie) ≈ 3 % ; total 17 775 ≠ 17 575",
+     "outil": "taux_implicite",
+     "verdict": "non vérifié",
+     "note": "Les trois postes dépassent le total annoncé de 200 Md DA : coquille possible dans la source secondaire."
+    }
+   ]
   }
  ]
 }

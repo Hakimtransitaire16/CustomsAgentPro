@@ -74,5 +74,6 @@ Outil : `visite/texte_ar.py` (`nombre`, `calcul`, `corriger_milliers`), testé d
 | 1 | La rente : Norvège × Algérie (version 1, un seul document) | `LECON_01_RENTE_NORVEGE_ALGERIE.md` | archive, remplacée par les séances |
 | 1.1 | Séance 1 — البقرة والحليب : la rente perpétuelle (C = V × r, V = C ÷ r) | `LECON_01_SEANCE_1.md` | livrée |
 | 1.2 | Séance 2 — البير والدلو : la rente revient à celui qui sait (ressource, droit, compétence, capital ; Irak 1935, Irak 1952, Norvège) | `LECON_01_SEANCE_2.md` | livrée (PDF, 11/12/2026) |
-| 1.3 | Séance 3 — les règles d'engagement écrites (R5) : pourquoi la Norvège n'a pas tué la vache ; la clause or du contrat irakien | à écrire | quand il est prêt |
-| 1.3–1.7 | Rendement réel et change, maladie hollandaise et TCR, recherche de rente, barbell et loi de puissance, taux implicite | à écrire | à venir |
+| 1.3 | Séance 3 — البقرة والعام الصعيب : la règle écrite (R5) ; retrait fixe contre retrait en pourcentage ; Norvège (3 % du fonds) contre FRR algérien (seuil supprimé, épuisé en 2017) ; clause or | `LECON_01_SEANCE_3.md` | livrée (PDF, 11/12/2026) |
+| 1.4 | Séance 4 — rendement réel et change : pourquoi 3 % en dinars ne sont pas 3 % en euros (R1) | à écrire | quand il est prêt |
+| 1.5–1.7 | Maladie hollandaise et TCR, recherche de rente, barbell et loi de puissance, taux implicite | à écrire | à venir |
