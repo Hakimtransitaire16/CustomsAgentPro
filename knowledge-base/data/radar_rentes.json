@@ -1,7 +1,7 @@
 {
   "_notice": "Radar des rentes du déclarant. Lu par l'Analyse 360° (visite/expertise.py) et par le moteur de recherche. Mis à jour par la veille quotidienne et mensuelle. Chaque chiffre porte sa source et sa date ; ce qui n'est pas confirmé par un texte officiel est marqué « à confirmer ».",
   "source": "Leçon 1 — La rente qui endort : Norvège × Algérie (knowledge-base/cours/LECON_01_RENTE_NORVEGE_ALGERIE.md)",
-  "maj": "2026-12-10",
+  "maj": "2026-12-11",
   "regles": [
     {"id": "R1", "fr": "Mesurer toute richesse en rente perpétuelle réelle, en monnaie forte (euro ou dollar) : C = r × V.", "ar": "قِس كل ثروة بريعها الدائم الحقيقي بعملة قوية (الأورو أو الدولار).", "application": "Objectif 100 Md$ à 3 % réel = 3 Md$ par an (knowledge-base/OBJECTIF.md) ; un plan se juge à ce qu'il rapporte sans entamer le capital.", "outil": "retrait_soutenable, capital_necessaire, rendement_reel"},
     {"id": "R2", "fr": "Classer chaque source de valeur : rente directe, rente indirecte ou compétence.", "ar": "صنّف كل مصدر قيمة: ريع مباشر، ريع غير مباشر، أو كفاءة.", "application": "On construit sur la compétence ; une rente indirecte s'utilise, on ne bâtit pas dessus.", "outil": "rente_economique"},
@@ -28,8 +28,8 @@
       "famille": "directe",
       "statut": "en construction",
       "nom": "Phosphate intégré de Bled El Hadba (Tébessa, Souk Ahras, Annaba)",
-      "fait": "Environ 1,2 milliard de tonnes de ressources (840 Mt de réserves exploitables selon Zawya) ; objectif 10,5 Mt/an de phosphate brut ; contrat Saipem du 12/08/2026 ; démarrage visé au premier trimestre 2027 ; voie ferrée minière de 422 km vers Annaba.",
-      "sources": ["Algérie Eco, 24/09/2026", "Capmad, 18/08/2026", "Zawya, 2026", "TSA (10,5 Mt/an)"],
+      "fait": "Environ 1,2 milliard de tonnes de ressources (840 Mt de réserves exploitables selon Zawya, environ 900 Mt selon la presse du 07/12/2026) ; extraction visée 10,5 Mt/an de phosphate brut, donnant 5,5 Mt/an de concentré commercialisable, dont 3,2 Mt/an pour le complexe chimique d'Oued Kebrit (Souk Ahras) ; démarrage de la mine visé au premier trimestre 2027 ; Oued Kebrit, première phase : 2,4 Mt/an d'engrais phosphatés et 570 000 t/an d'engrais azotés, achèvement visé fin 2027 ; lot Saipem d'Oued Kebrit 500 M€ (contrat du 12/08/2026) ; ligne minière Est de 422 km (10 Mt/an) et premier quai minier du port d'Annaba annoncés pour fin mars 2027 (ministre des Travaux publics, visite du 06/12/2026) ; entreprises : filiales de Sonatrach, Cosider, Saipem, CHEC ; projet classé parmi les priorités à achever avant 2028.",
+      "sources": ["Algérie Eco, 24/09/2026", "Capmad, 18/08/2026", "Zawya, 2026", "TSA (10,5 Mt/an)", "Communiqué du ministère de l'Énergie et des Hydrocarbures relayé par Madar, 05/12/2026", "Algérie Brèves News (presse), 07/12/2026"],
       "risque": "Retards, prix des engrais, dépendance d'un partenaire.",
       "opportunite": "Vague d'importations d'équipements miniers et chimiques par Annaba avant 2027 : régimes économiques, classement des machines, admission temporaire.",
       "signal_dossier": ["phosphate", "bled el hadba", "oued el kebrit", "saipem", "sonarem", "acide phosphorique", "engrais"]
