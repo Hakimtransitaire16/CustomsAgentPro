@@ -1,0 +1,2248 @@
+{
+ "_notice": "Base Sport & médias (investissement dans le sport, droits de diffusion, chaînes). Chaque ligne cite ses sources (table sources). Montants dans la devise d'origine puis convertis en euros (R1). Contrôles des chiffres : table controles_r3 (R3). Classement des maillons selon R2 (définitions du radar des rentes : directe = ressource naturelle ; indirecte = rareté créée par une règle, une licence ou un monopole ; compétence) : table chaine_valeur.",
+ "version": "2026-12-11",
+ "change": {
+  "date": "2026-12-07",
+  "source": "bdf_change",
+  "unites_pour_1_EUR": {
+   "EUR": 1.0,
+   "USD": 1.0865,
+   "GBP": 0.8367,
+   "CHF": 0.9259,
+   "DZD": 151.3
+  },
+  "note": "USD, GBP, CHF : Banque de France, parités du 07/12/2026. DZD : 151,3 DZD pour 1 EUR, chiffre de notre tableau PIB du 07/12/2026 (à confirmer par la Banque d'Algérie)."
+ },
+ "droits": [
+  {
+   "id": "epl_dom_2025",
+   "competition": "Premier League",
+   "sport": "football",
+   "marche": "Royaume-Uni (domestique)",
+   "acheteurs": "Sky (≥ 215 matchs/saison), TNT Sports (52), BBC (résumés)",
+   "debut": "2025-26",
+   "fin": "2028-29",
+   "saisons": 4,
+   "total_M": 6700,
+   "annuel_M": 1670,
+   "devise": "GBP",
+   "precedent_annuel_M": 1622,
+   "statut": "officiel",
+   "note": "Record nominal ; Amazon n'a pas enchéri ; plus de matchs, donc moins cher par match.",
+   "sources": [
+    "sb_epl",
+    "bein_epl",
+    "espn_epl_real"
+   ],
+   "annuel_calcule_M": 1670,
+   "annuel_EUR_M": 1995.936,
+   "variation_vs_precedent_pct": 3.0
+  },
+  {
+   "id": "bundesliga_dom_2025",
+   "competition": "Bundesliga",
+   "sport": "football",
+   "marche": "Allemagne (domestique)",
+   "acheteurs": "non précisé dans la source",
+   "debut": "2025-26",
+   "fin": "2028-29",
+   "saisons": 4,
+   "total_M": null,
+   "annuel_M": 1121,
+   "devise": "EUR",
+   "precedent_annuel_M": 1100,
+   "statut": "officiel",
+   "note": "+21 M€ par saison (≈ +2 %) ; deuxième contrat domestique d'Europe.",
+   "sources": [
+    "score_bl"
+   ],
+   "annuel_calcule_M": 1121,
+   "annuel_EUR_M": 1121.0,
+   "variation_vs_precedent_pct": 1.9
+  },
+  {
+   "id": "laliga_dom_2027",
+   "competition": "LaLiga",
+   "sport": "football",
+   "marche": "Espagne (domestique, résidentiel)",
+   "acheteurs": "Telefónica (Movistar Plus+) et DAZN, 5 matchs chacun par journée",
+   "debut": "2027-28",
+   "fin": "2031-32",
+   "saisons": 5,
+   "total_M": 5250,
+   "annuel_M": null,
+   "devise": "EUR",
+   "precedent_annuel_M": 990,
+   "statut": "officiel",
+   "note": "Lot résidentiel comparé au lot résidentiel 2022-2027 (4 950 M€, soit 990 M€/an). Total domestique toutes lignes : 6 135 M€ (+9 %).",
+   "sources": [
+    "laliga",
+    "ibc_laliga"
+   ],
+   "annuel_calcule_M": 1050.0,
+   "annuel_EUR_M": 1050.0,
+   "variation_vs_precedent_pct": 6.1
+  },
+  {
+   "id": "seriea_dom_2024",
+   "competition": "Serie A",
+   "sport": "football",
+   "marche": "Italie (domestique)",
+   "acheteurs": "DAZN (700 M€/an, 7 matchs exclusifs) + Sky Italia (200 M€/an, 3 matchs)",
+   "debut": "2024-25",
+   "fin": "2028-29",
+   "saisons": 5,
+   "total_M": 4500,
+   "annuel_M": 900,
+   "devise": "EUR",
+   "precedent_annuel_M": 930,
+   "statut": "officiel",
+   "note": "Baisse nominale ; DAZN partage la moitié des recettes italiennes au-delà de 750 M€ par saison.",
+   "sources": [
+    "sportcal_seriea",
+    "score_seriea"
+   ],
+   "annuel_calcule_M": 900,
+   "annuel_EUR_M": 900.0,
+   "variation_vs_precedent_pct": -3.2
+  },
+  {
+   "id": "ligue1_mediapro_2020",
+   "competition": "Ligue 1",
+   "sport": "football",
+   "marche": "France (domestique)",
+   "acheteurs": "Mediapro",
+   "debut": "2020-21",
+   "fin": "2023-24",
+   "saisons": null,
+   "total_M": null,
+   "annuel_M": 1200,
+   "devise": "EUR",
+   "precedent_annuel_M": null,
+   "statut": "effondré",
+   "note": "Mediapro devait payer ≈ 1,2 Md€ par an et a cessé de payer en 2020.",
+   "sources": [
+    "peinsights_cvc_l1"
+   ],
+   "annuel_calcule_M": 1200,
+   "annuel_EUR_M": 1200.0,
+   "variation_vs_precedent_pct": null
+  },
+  {
+   "id": "ligue1_dazn_2024",
+   "competition": "Ligue 1",
+   "sport": "football",
+   "marche": "France (domestique)",
+   "acheteurs": "DAZN (8 matchs par journée)",
+   "debut": "2024-25",
+   "fin": "2028-29 (prévu)",
+   "saisons": 1,
+   "total_M": null,
+   "annuel_M": 375,
+   "devise": "EUR",
+   "precedent_annuel_M": null,
+   "statut": "rompu après une saison",
+   "note": "Sortie négociée, indemnité d'environ 85 M€ pour solde de tout compte.",
+   "sources": [
+    "ozap_dazn",
+    "goal_dazn"
+   ],
+   "annuel_calcule_M": 375,
+   "annuel_EUR_M": 375.0,
+   "variation_vs_precedent_pct": null
+  },
+  {
+   "id": "ligue1_bein_2024",
+   "competition": "Ligue 1",
+   "sport": "football",
+   "marche": "France (domestique)",
+   "acheteurs": "beIN Sports (1 match par journée)",
+   "debut": "2024-25",
+   "fin": "2025-26",
+   "saisons": 2,
+   "total_M": null,
+   "annuel_M": 78.5,
+   "devise": "EUR",
+   "precedent_annuel_M": null,
+   "statut": "terminé",
+   "note": "Plus 20 M€ de sponsoring prévus, volet jamais réellement exécuté.",
+   "sources": [
+    "medialeader_bein"
+   ],
+   "annuel_calcule_M": 78.5,
+   "annuel_EUR_M": 78.5,
+   "variation_vs_precedent_pct": null
+  },
+  {
+   "id": "ligue1plus_2025",
+   "competition": "Ligue 1 (chaîne Ligue 1+ de la LFP)",
+   "sport": "football",
+   "marche": "France (vente directe)",
+   "acheteurs": "abonnés directs ; distribution Bouygues, Free, Orange, SFR, DAZN",
+   "debut": "2025-26",
+   "fin": "2025-26",
+   "saisons": 1,
+   "total_M": null,
+   "annuel_M": 158,
+   "devise": "EUR",
+   "precedent_annuel_M": null,
+   "statut": "recettes estimées",
+   "note": "1,026 M d'abonnés ; 142 M€ nets après commissions de distribution (commission financière).",
+   "sources": [
+    "maxifoot_l1plus",
+    "sportcal_l1plus_distrib"
+   ],
+   "annuel_calcule_M": 158,
+   "annuel_EUR_M": 158.0,
+   "variation_vs_precedent_pct": null
+  },
+  {
+   "id": "ligue1_bein_2027",
+   "competition": "Ligue 1",
+   "sport": "football",
+   "marche": "France (domestique)",
+   "acheteurs": "beIN Sports (exclusivité intégrale)",
+   "debut": "2027-28",
+   "fin": "2031-32",
+   "saisons": 5,
+   "total_M": null,
+   "annuel_M": 300,
+   "devise": "EUR",
+   "precedent_annuel_M": null,
+   "statut": "attribué le 08/12/2026",
+   "note": "Offre progressive, moyenne ≈ 300 M€ par saison ; concurrent battu : Disney+.",
+   "sources": [
+    "sudradio_bein2027",
+    "maxifoot_bein2027"
+   ],
+   "annuel_calcule_M": 300,
+   "annuel_EUR_M": 300.0,
+   "variation_vs_precedent_pct": null
+  },
+  {
+   "id": "ligue1_intl_2025",
+   "competition": "Ligue 1",
+   "sport": "football",
+   "marche": "International",
+   "acheteurs": "≈ 50 partenaires",
+   "debut": "2025-26",
+   "fin": "",
+   "saisons": null,
+   "total_M": null,
+   "annuel_M": 130,
+   "devise": "EUR",
+   "precedent_annuel_M": null,
+   "statut": "rapporté",
+   "note": "Montant rapporté par la presse, non publié par la LFP.",
+   "sources": [
+    "cbnews_intl"
+   ],
+   "annuel_calcule_M": 130,
+   "annuel_EUR_M": 130.0,
+   "variation_vs_precedent_pct": null
+  },
+  {
+   "id": "uefa_clubs_2024",
+   "competition": "Compétitions de clubs UEFA (C1, C3, C4)",
+   "sport": "football",
+   "marche": "Monde",
+   "acheteurs": "multiples (TNT, Amazon, Canal+, Paramount…)",
+   "debut": "2024-25",
+   "fin": "2026-27",
+   "saisons": 3,
+   "total_M": null,
+   "annuel_M": 2900,
+   "devise": "GBP",
+   "precedent_annuel_M": null,
+   "statut": "rapporté",
+   "note": "≈ 3,8 Md$ par an ; les clubs de C1 reçoivent près de 75 % des recettes.",
+   "sources": [
+    "sportcal_uefa"
+   ],
+   "annuel_calcule_M": 2900,
+   "annuel_EUR_M": 3465.997,
+   "variation_vs_precedent_pct": null
+  },
+  {
+   "id": "uefa_clubs_2027",
+   "competition": "Compétitions de clubs UEFA (vente par Relevent)",
+   "sport": "football",
+   "marche": "Monde",
+   "acheteurs": "Canal+ (France), Paramount (R.-U.), Telefónica (Espagne)…",
+   "debut": "2027-28",
+   "fin": "2032-33",
+   "saisons": 6,
+   "total_M": null,
+   "annuel_M": 5000,
+   "devise": "EUR",
+   "precedent_annuel_M": null,
+   "statut": "objectif (médias + sponsoring + licences)",
+   "note": "Cinq grands marchés : plus de 20 % ; dix autres marchés : ≈ +150 % en moyenne.",
+   "sources": [
+    "gleaner_uefa",
+    "bloomberg_uefa",
+    "sportcal_uefa10"
+   ],
+   "annuel_calcule_M": 5000,
+   "annuel_EUR_M": 5000.0,
+   "variation_vs_precedent_pct": null
+  },
+  {
+   "id": "ucl_paramount_us",
+   "competition": "Compétitions de clubs UEFA",
+   "sport": "football",
+   "marche": "États-Unis",
+   "acheteurs": "Paramount (CBS)",
+   "debut": "2024-25",
+   "fin": "2029-30",
+   "saisons": 6,
+   "total_M": 1500,
+   "annuel_M": null,
+   "devise": "USD",
+   "precedent_annuel_M": null,
+   "statut": "rapporté",
+   "note": "Contrat conclu par Relevent.",
+   "sources": [
+    "sportcal_relevent"
+   ],
+   "annuel_calcule_M": 250.0,
+   "annuel_EUR_M": 230.097,
+   "variation_vs_precedent_pct": null
+  },
+  {
+   "id": "nfl_2023",
+   "competition": "NFL",
+   "sport": "football américain",
+   "marche": "États-Unis",
+   "acheteurs": "Disney/ESPN (≈ 2,7 Md$/an), CBS, Fox, NBC (> 2 Md$/an chacun), Amazon (> 1 Md$/an)",
+   "debut": "2023",
+   "fin": "2033",
+   "saisons": 11,
+   "total_M": 110000,
+   "annuel_M": null,
+   "devise": "USD",
+   "precedent_annuel_M": null,
+   "statut": "rapporté",
+   "note": "Plus du double des contrats précédents ; clauses de sortie en 2029.",
+   "sources": [
+    "spg_nfl"
+   ],
+   "annuel_calcule_M": 10000.0,
+   "annuel_EUR_M": 9203.866,
+   "variation_vs_precedent_pct": null
+  },
+  {
+   "id": "nba_2025",
+   "competition": "NBA",
+   "sport": "basket",
+   "marche": "États-Unis",
+   "acheteurs": "non détaillé dans la source",
+   "debut": "2025-26 (rapporté)",
+   "fin": "2035-36 (rapporté)",
+   "saisons": 11,
+   "total_M": 77000,
+   "annuel_M": 6900,
+   "devise": "USD",
+   "precedent_annuel_M": 2600,
+   "statut": "rapporté",
+   "note": "La valeur des droits des quatre grandes ligues américaines a triplé en dix ans.",
+   "sources": [
+    "spg_teams",
+    "fos_nba77"
+   ],
+   "annuel_calcule_M": 6900,
+   "annuel_EUR_M": 6350.667,
+   "variation_vs_precedent_pct": 165.4
+  },
+  {
+   "id": "f1_us_2026",
+   "competition": "Formule 1",
+   "sport": "automobile",
+   "marche": "États-Unis",
+   "acheteurs": "Apple TV (exclusif)",
+   "debut": "2026",
+   "fin": "2030",
+   "saisons": 5,
+   "total_M": 700,
+   "annuel_M": 140,
+   "devise": "USD",
+   "precedent_annuel_M": 85,
+   "statut": "rapporté",
+   "note": "ESPN 2023-2025 : 255 M$ sur 3 ans. Selon les sources, ESPN payait 80 à 90 M$ par an.",
+   "sources": [
+    "sportcal_f1",
+    "cityam_f1"
+   ],
+   "annuel_calcule_M": 140,
+   "annuel_EUR_M": 128.854,
+   "variation_vs_precedent_pct": 64.7
+  },
+  {
+   "id": "mls_apple_2023",
+   "competition": "MLS",
+   "sport": "football",
+   "marche": "Monde",
+   "acheteurs": "Apple",
+   "debut": "2023",
+   "fin": "2028-29 (révisé)",
+   "saisons": null,
+   "total_M": 2500,
+   "annuel_M": 250,
+   "devise": "USD",
+   "precedent_annuel_M": null,
+   "statut": "contrat de 10 ans écourté",
+   "note": "Prévu sur 10 ans ; révisé, droits quasi exclusifs jusqu'à la fin de 2028-29.",
+   "sources": [
+    "fos_mls",
+    "sportcal_f1"
+   ],
+   "annuel_calcule_M": 250,
+   "annuel_EUR_M": 230.097,
+   "variation_vs_precedent_pct": null
+  },
+  {
+   "id": "ufc_paramount",
+   "competition": "UFC",
+   "sport": "arts martiaux mixtes",
+   "marche": "États-Unis",
+   "acheteurs": "Paramount Skydance",
+   "debut": "2026 (rapporté)",
+   "fin": "",
+   "saisons": 7,
+   "total_M": 7700,
+   "annuel_M": null,
+   "devise": "USD",
+   "precedent_annuel_M": null,
+   "statut": "rapporté",
+   "note": "Un des grands contrats de l'année selon S&P.",
+   "sources": [
+    "spg_rights2026"
+   ],
+   "annuel_calcule_M": 1100.0,
+   "annuel_EUR_M": 1012.425,
+   "variation_vs_precedent_pct": null
+  },
+  {
+   "id": "algerie_eptv_lfp",
+   "competition": "Ligue 1 Mobilis (Algérie)",
+   "sport": "football",
+   "marche": "Algérie",
+   "acheteurs": "EPTV (télévision publique), exclusif",
+   "debut": "date à vérifier",
+   "fin": "",
+   "saisons": 3,
+   "total_M": null,
+   "annuel_M": null,
+   "devise": "DZD",
+   "precedent_annuel_M": null,
+   "statut": "montant non publié",
+   "note": "Diffuseur public unique : pas de marché concurrentiel des droits.",
+   "sources": [
+    "sb_eptv"
+   ],
+   "annuel_calcule_M": null,
+   "annuel_EUR_M": null,
+   "variation_vs_precedent_pct": null
+  },
+  {
+   "id": "algerie_eptv_cdm2026",
+   "competition": "Coupe du monde 2026 (matchs de l'Algérie)",
+   "sport": "football",
+   "marche": "Algérie",
+   "acheteurs": "EPTV",
+   "debut": "2026",
+   "fin": "2026",
+   "saisons": 1,
+   "total_M": null,
+   "annuel_M": null,
+   "devise": "DZD",
+   "precedent_annuel_M": null,
+   "statut": "montant non publié",
+   "note": "",
+   "sources": [
+    "aps_eptv_cdm"
+   ],
+   "annuel_calcule_M": null,
+   "annuel_EUR_M": null,
+   "variation_vs_precedent_pct": null
+  }
+ ],
+ "valorisations": [
+  {
+   "id": "cowboys_forbes",
+   "entite": "Dallas Cowboys",
+   "ligue": "NFL",
+   "pays": "États-Unis",
+   "valeur_Md": 17.0,
+   "devise": "USD",
+   "type": "estimation",
+   "evaluateur": "Forbes",
+   "date": "2026-09",
+   "revenu_Md": 1.28,
+   "resultat_op_Md": 0.677,
+   "variation_pct": 31,
+   "proprietaire": "Jerry Jones (acheté 150 M$ en 1989)",
+   "note": "Équipe la plus rentable du monde.",
+   "sources": [
+    "forbes_nfl",
+    "insider_nfl"
+   ],
+   "valeur_EUR_Md": 15.647,
+   "multiple_CA": 13.3,
+   "rendement_exploitation_pct": 4.0
+  },
+  {
+   "id": "cowboys_cnbc",
+   "entite": "Dallas Cowboys",
+   "ligue": "NFL",
+   "pays": "États-Unis",
+   "valeur_Md": 16.0,
+   "devise": "USD",
+   "type": "estimation",
+   "evaluateur": "CNBC",
+   "date": "2026",
+   "revenu_Md": 1.3,
+   "resultat_op_Md": null,
+   "variation_pct": null,
+   "proprietaire": "Jerry Jones",
+   "note": "",
+   "sources": [
+    "cnbc_nfl"
+   ],
+   "valeur_EUR_Md": 14.726,
+   "multiple_CA": 12.3,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "cowboys_sportico",
+   "entite": "Dallas Cowboys",
+   "ligue": "NFL",
+   "pays": "États-Unis",
+   "valeur_Md": 15.5,
+   "devise": "USD",
+   "type": "estimation",
+   "evaluateur": "Sportico",
+   "date": "2026",
+   "revenu_Md": null,
+   "resultat_op_Md": null,
+   "variation_pct": 21,
+   "proprietaire": "Jerry Jones",
+   "note": "",
+   "sources": [
+    "cbs_sportico"
+   ],
+   "valeur_EUR_Md": 14.266,
+   "multiple_CA": null,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "cowboys_kagan",
+   "entite": "Dallas Cowboys",
+   "ligue": "NFL",
+   "pays": "États-Unis",
+   "valeur_Md": 15.4,
+   "devise": "USD",
+   "type": "estimation",
+   "evaluateur": "S&P Kagan",
+   "date": "2026-09",
+   "revenu_Md": null,
+   "resultat_op_Md": null,
+   "variation_pct": null,
+   "proprietaire": "Jerry Jones",
+   "note": "",
+   "sources": [
+    "spg_kagan"
+   ],
+   "valeur_EUR_Md": 14.174,
+   "multiple_CA": null,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "rams_forbes",
+   "entite": "Los Angeles Rams",
+   "ligue": "NFL",
+   "pays": "États-Unis",
+   "valeur_Md": 13.5,
+   "devise": "USD",
+   "type": "estimation",
+   "evaluateur": "Forbes",
+   "date": "2026-09",
+   "revenu_Md": null,
+   "resultat_op_Md": null,
+   "variation_pct": null,
+   "proprietaire": "",
+   "note": "",
+   "sources": [
+    "br_nfl"
+   ],
+   "valeur_EUR_Md": 12.425,
+   "multiple_CA": null,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "giants_forbes",
+   "entite": "New York Giants",
+   "ligue": "NFL",
+   "pays": "États-Unis",
+   "valeur_Md": 12.0,
+   "devise": "USD",
+   "type": "estimation",
+   "evaluateur": "Forbes",
+   "date": "2026-09",
+   "revenu_Md": null,
+   "resultat_op_Md": null,
+   "variation_pct": null,
+   "proprietaire": "",
+   "note": "",
+   "sources": [
+    "br_nfl"
+   ],
+   "valeur_EUR_Md": 11.045,
+   "multiple_CA": null,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "seahawks_vente",
+   "entite": "Seattle Seahawks",
+   "ligue": "NFL",
+   "pays": "États-Unis",
+   "valeur_Md": 9.6,
+   "devise": "USD",
+   "type": "transaction",
+   "evaluateur": "prix de vente",
+   "date": "2026",
+   "revenu_Md": null,
+   "resultat_op_Md": null,
+   "variation_pct": null,
+   "proprietaire": "famille Khosla",
+   "note": "Plus gros prix jamais payé pour une équipe NFL.",
+   "sources": [
+    "br_seahawks"
+   ],
+   "valeur_EUR_Md": 8.836,
+   "multiple_CA": null,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "lakers_2025",
+   "entite": "Los Angeles Lakers",
+   "ligue": "NBA",
+   "pays": "États-Unis",
+   "valeur_Md": 10.0,
+   "devise": "USD",
+   "type": "transaction",
+   "evaluateur": "prix de vente",
+   "date": "2025-06",
+   "revenu_Md": null,
+   "resultat_op_Md": null,
+   "variation_pct": null,
+   "proprietaire": "Mark Walter",
+   "note": "Famille Buss propriétaire depuis 1979 (achat à 67,5 M$ avec les Kings et le Forum).",
+   "sources": [
+    "espn_lakers2025"
+   ],
+   "valeur_EUR_Md": 9.204,
+   "multiple_CA": null,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "lakers_2026",
+   "entite": "Los Angeles Lakers",
+   "ligue": "NBA",
+   "pays": "États-Unis",
+   "valeur_Md": 12.5,
+   "devise": "USD",
+   "type": "transaction",
+   "evaluateur": "prix de vente",
+   "date": "2026-08",
+   "revenu_Md": null,
+   "resultat_op_Md": null,
+   "variation_pct": null,
+   "proprietaire": "Josh Kushner et Bob Iger",
+   "note": "Record mondial pour une équipe.",
+   "sources": [
+    "espn_lakers"
+   ],
+   "valeur_EUR_Md": 11.505,
+   "multiple_CA": null,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "celtics_vente",
+   "entite": "Boston Celtics",
+   "ligue": "NBA",
+   "pays": "États-Unis",
+   "valeur_Md": 6.1,
+   "devise": "USD",
+   "type": "transaction",
+   "evaluateur": "prix de vente",
+   "date": "2025",
+   "revenu_Md": null,
+   "resultat_op_Md": null,
+   "variation_pct": null,
+   "proprietaire": "consortium",
+   "note": "Montage en plusieurs étapes.",
+   "sources": [
+    "fos_celtics"
+   ],
+   "valeur_EUR_Md": 5.614,
+   "multiple_CA": null,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "realmadrid_forbes",
+   "entite": "Real Madrid",
+   "ligue": "LaLiga",
+   "pays": "Espagne",
+   "valeur_Md": 9.5,
+   "devise": "USD",
+   "type": "estimation",
+   "evaluateur": "Forbes",
+   "date": "2026-05",
+   "revenu_Md": 1.265,
+   "resultat_op_Md": null,
+   "variation_pct": 41,
+   "proprietaire": "socios (membres du club)",
+   "note": "Premier club de football pour la cinquième année.",
+   "sources": [
+    "forbes_soccer_co",
+    "forbes_soccer"
+   ],
+   "valeur_EUR_Md": 8.744,
+   "multiple_CA": 7.5,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "realmadrid_sportico",
+   "entite": "Real Madrid",
+   "ligue": "LaLiga",
+   "pays": "Espagne",
+   "valeur_Md": 7.7,
+   "devise": "USD",
+   "type": "estimation",
+   "evaluateur": "Sportico",
+   "date": "2026-04",
+   "revenu_Md": 1.265,
+   "resultat_op_Md": null,
+   "variation_pct": null,
+   "proprietaire": "socios",
+   "note": "CA repris de Forbes (même saison 2024-25).",
+   "sources": [
+    "br_sportico_soccer",
+    "forbes_soccer_co"
+   ],
+   "valeur_EUR_Md": 7.087,
+   "multiple_CA": 6.1,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "barca_forbes",
+   "entite": "FC Barcelone",
+   "ligue": "LaLiga",
+   "pays": "Espagne",
+   "valeur_Md": 7.5,
+   "devise": "USD",
+   "type": "estimation",
+   "evaluateur": "Forbes",
+   "date": "2026-05",
+   "revenu_Md": null,
+   "resultat_op_Md": null,
+   "variation_pct": null,
+   "proprietaire": "socios",
+   "note": "Sportico : 6,65 Md$.",
+   "sources": [
+    "bein_forbes",
+    "br_sportico_soccer"
+   ],
+   "valeur_EUR_Md": 6.903,
+   "multiple_CA": null,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "manutd_forbes",
+   "entite": "Manchester United",
+   "ligue": "Premier League",
+   "pays": "Royaume-Uni",
+   "valeur_Md": 7.2,
+   "devise": "USD",
+   "type": "estimation",
+   "evaluateur": "Forbes",
+   "date": "2026-05",
+   "revenu_Md": null,
+   "resultat_op_Md": null,
+   "variation_pct": null,
+   "proprietaire": "",
+   "note": "",
+   "sources": [
+    "bein_forbes"
+   ],
+   "valeur_EUR_Md": 6.627,
+   "multiple_CA": null,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "liverpool_forbes",
+   "entite": "Liverpool",
+   "ligue": "Premier League",
+   "pays": "Royaume-Uni",
+   "valeur_Md": 6.2,
+   "devise": "USD",
+   "type": "estimation",
+   "evaluateur": "Forbes",
+   "date": "2026-05",
+   "revenu_Md": null,
+   "resultat_op_Md": null,
+   "variation_pct": null,
+   "proprietaire": "",
+   "note": "",
+   "sources": [
+    "bein_forbes"
+   ],
+   "valeur_EUR_Md": 5.706,
+   "multiple_CA": null,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "psg_forbes",
+   "entite": "Paris Saint-Germain",
+   "ligue": "Ligue 1",
+   "pays": "France",
+   "valeur_Md": 5.8,
+   "devise": "USD",
+   "type": "estimation",
+   "evaluateur": "Forbes",
+   "date": "2026-05",
+   "revenu_Md": null,
+   "resultat_op_Md": null,
+   "variation_pct": null,
+   "proprietaire": "",
+   "note": "",
+   "sources": [
+    "bein_forbes"
+   ],
+   "valeur_EUR_Md": 5.338,
+   "multiple_CA": null,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "forbes30_moyenne",
+   "entite": "Moyenne des 30 clubs Forbes",
+   "ligue": "football (7 ligues)",
+   "pays": "Monde",
+   "valeur_Md": 2.9,
+   "devise": "USD",
+   "type": "estimation",
+   "evaluateur": "Forbes",
+   "date": "2026-05",
+   "revenu_Md": null,
+   "resultat_op_Md": null,
+   "variation_pct": 21,
+   "proprietaire": "",
+   "note": "Total 87 Md$ ; en Premier League, cinq clubs entre 6,0 et 8,3 fois le CA, la plupart sous 4 fois.",
+   "sources": [
+    "forbes_soccer",
+    "forbes_soccer_total"
+   ],
+   "valeur_EUR_Md": 2.669,
+   "multiple_CA": null,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "laliga_cvc_implicite",
+   "entite": "LaLiga (société commerciale Impulso)",
+   "ligue": "LaLiga",
+   "pays": "Espagne",
+   "valeur_Md": 24.32,
+   "devise": "EUR",
+   "type": "implicite",
+   "evaluateur": "calcul R3 : montant ÷ part (voir operations)",
+   "date": "2021-12",
+   "revenu_Md": null,
+   "resultat_op_Md": null,
+   "variation_pct": null,
+   "proprietaire": "LaLiga + CVC (8,2 %)",
+   "note": "LaLiga annonçait 24,25 Md€ (Rothschild, Duff & Phelps).",
+   "sources": [
+    "timeslive_cvc",
+    "dtve_laliga"
+   ],
+   "valeur_EUR_Md": 24.32,
+   "multiple_CA": null,
+   "rendement_exploitation_pct": null
+  },
+  {
+   "id": "lfpmedia_cvc_implicite",
+   "entite": "LFP Media (filiale commerciale de la LFP)",
+   "ligue": "Ligue 1",
+   "pays": "France",
+   "valeur_Md": 11.54,
+   "devise": "EUR",
+   "type": "implicite",
+   "evaluateur": "calcul R3 : montant ÷ part (voir operations)",
+   "date": "2022-04",
+   "revenu_Md": null,
+   "resultat_op_Md": null,
+   "variation_pct": null,
+   "proprietaire": "LFP + CVC (13 %)",
+   "note": "Part cédée sans limitation de durée.",
+   "sources": [
+    "cvc_lfp",
+    "paperjam_cvc"
+   ],
+   "valeur_EUR_Md": 11.54,
+   "multiple_CA": null,
+   "rendement_exploitation_pct": null
+  }
+ ],
+ "operations": [
+  {
+   "id": "cvc_laliga",
+   "date": "2021-12",
+   "acheteur": "CVC (fonds VIII)",
+   "cible": "LaLiga Impulso (droits médias et sponsoring)",
+   "montant_M": 1994,
+   "devise": "EUR",
+   "part_pct": 8.2,
+   "objet": "Part d'une nouvelle société qui perçoit les revenus de droits et de sponsoring",
+   "note": "Real Madrid, Barcelone et deux autres clubs ont refusé ; versements sur trois ans.",
+   "sources": [
+    "timeslive_cvc",
+    "dtve_laliga"
+   ],
+   "valorisation_implicite_M": 24317,
+   "valorisation_implicite_EUR_M": 24317.0
+  },
+  {
+   "id": "cvc_lfp",
+   "date": "2022-04",
+   "acheteur": "CVC",
+   "cible": "LFP Media",
+   "montant_M": 1500,
+   "devise": "EUR",
+   "part_pct": 13.0,
+   "objet": "Part de la filiale qui commercialise les droits de la Ligue 1",
+   "note": "Sans limitation de durée ; deux ans après la défaillance de Mediapro.",
+   "sources": [
+    "cvc_lfp",
+    "peinsights_cvc_l1",
+    "paperjam_cvc"
+   ],
+   "valorisation_implicite_M": 11538,
+   "valorisation_implicite_EUR_M": 11538.0
+  },
+  {
+   "id": "walter_lakers",
+   "date": "2025-06",
+   "acheteur": "Mark Walter",
+   "cible": "Los Angeles Lakers (contrôle)",
+   "montant_M": null,
+   "devise": "USD",
+   "part_pct": null,
+   "objet": "Achat du contrôle sur la base de 10 Md$",
+   "note": "",
+   "sources": [
+    "espn_lakers2025"
+   ],
+   "valorisation_implicite_M": null,
+   "valorisation_implicite_EUR_M": null
+  },
+  {
+   "id": "kushner_iger_lakers",
+   "date": "2026-08",
+   "acheteur": "Josh Kushner et Bob Iger",
+   "cible": "Los Angeles Lakers",
+   "montant_M": 12500,
+   "devise": "USD",
+   "part_pct": 100.0,
+   "objet": "Rachat 14 mois après l'achat de Walter",
+   "note": "",
+   "sources": [
+    "espn_lakers"
+   ],
+   "valorisation_implicite_M": 12500,
+   "valorisation_implicite_EUR_M": 11504.832
+  },
+  {
+   "id": "khosla_seahawks",
+   "date": "2026",
+   "acheteur": "famille Khosla",
+   "cible": "Seattle Seahawks",
+   "montant_M": 9600,
+   "devise": "USD",
+   "part_pct": 100.0,
+   "objet": "Rachat",
+   "note": "",
+   "sources": [
+    "br_seahawks"
+   ],
+   "valorisation_implicite_M": 9600,
+   "valorisation_implicite_EUR_M": 8835.711
+  },
+  {
+   "id": "paramount_ufc",
+   "date": "2025-2026",
+   "acheteur": "Paramount Skydance",
+   "cible": "UFC (droits médias, 7 ans)",
+   "montant_M": 7700,
+   "devise": "USD",
+   "part_pct": null,
+   "objet": "Droits, pas une prise de capital",
+   "note": "",
+   "sources": [
+    "spg_rights2026"
+   ],
+   "valorisation_implicite_M": null,
+   "valorisation_implicite_EUR_M": null
+  },
+  {
+   "id": "tpg_learfield",
+   "date": "2026",
+   "acheteur": "TPG",
+   "cible": "Learfield (services au sport universitaire américain)",
+   "montant_M": 2000,
+   "devise": "USD",
+   "part_pct": null,
+   "objet": "Acquisition",
+   "note": "",
+   "sources": [
+    "spg_amateur"
+   ],
+   "valorisation_implicite_M": null,
+   "valorisation_implicite_EUR_M": null
+  }
+ ],
+ "marche": [
+  {
+   "id": "droits_monde_2026_sb",
+   "indicateur": "Droits médias sportifs mondiaux",
+   "valeur": 65.82,
+   "unite": "Md USD",
+   "periode": "2026",
+   "note": "+15 % sur 2025 ; prévision 2027 : 62,2 Md$ ; 2024 : 62,4 Md$.",
+   "sources": [
+    "reuters_sb2026"
+   ]
+  },
+  {
+   "id": "droits_monde_2026_spg",
+   "indicateur": "Droits médias sportifs mondiaux (S&P)",
+   "valeur": 67.34,
+   "unite": "Md USD",
+   "periode": "2026",
+   "note": "+9,6 % sur 2025 ; Coupe du monde, JO d'hiver, renouvellements nord-américains.",
+   "sources": [
+    "spg_rights2026"
+   ]
+  },
+  {
+   "id": "part_usa",
+   "indicateur": "Part des États-Unis dans les droits mondiaux",
+   "valeur": 53.9,
+   "unite": "%",
+   "periode": "2026",
+   "note": "46 % en 2022 ; les cinq grands marchés européens réunis valent un tiers des États-Unis.",
+   "sources": [
+    "reuters_sb2026"
+   ]
+  },
+  {
+   "id": "droits_usa_2026",
+   "indicateur": "Dépenses de droits sportifs aux États-Unis",
+   "valeur": 32.8,
+   "unite": "Md USD",
+   "periode": "2026",
+   "note": "",
+   "sources": [
+    "insider_rights"
+   ]
+  },
+  {
+   "id": "droits_monde_2030",
+   "indicateur": "Droits sportifs mondiaux (prévision Ampere)",
+   "valeur": 78.0,
+   "unite": "Md USD",
+   "periode": "2030",
+   "note": "+20 % par rapport à 2025.",
+   "sources": [
+    "ampere"
+   ]
+  },
+  {
+   "id": "encherisseurs",
+   "indicateur": "Enchérisseurs actifs sur les droits premium",
+   "valeur": 11,
+   "unite": "acheteurs",
+   "periode": "2026",
+   "note": "5 en 2015 ; arrivée des plateformes et des groupes technologiques.",
+   "sources": [
+    "kkr_arctos"
+   ]
+  },
+  {
+   "id": "pe_sport_2019_2024",
+   "indicateur": "Capital-investissement placé dans des actifs sportifs",
+   "valeur": 55.0,
+   "unite": "Md USD (minimum)",
+   "periode": "2019-2024",
+   "note": "Plus de 74 équipes nord-américaines ont un fonds au capital ; un tiers des équipes MLB.",
+   "sources": [
+    "cfa_pe"
+   ]
+  },
+  {
+   "id": "pe_services_2026",
+   "indicateur": "PE dans les services sportifs",
+   "valeur": 15.51,
+   "unite": "Md USD",
+   "periode": "janv.-sept. 2026",
+   "note": "7,11 Md$ sur toute l'année 2025.",
+   "sources": [
+    "benzinga_pe"
+   ]
+  },
+  {
+   "id": "plafond_pe_mlb",
+   "indicateur": "Plafond de détention d'un fonds dans une équipe (règle MLB, suivie par d'autres ligues)",
+   "valeur": 30,
+   "unite": "%",
+   "periode": "depuis 2019",
+   "note": "La MLB a été la première ligue américaine à ouvrir son capital aux fonds.",
+   "sources": [
+    "spg_teams"
+   ]
+  },
+  {
+   "id": "taille_ligues",
+   "indicateur": "Nombre d'équipes d'une grande ligue nord-américaine",
+   "valeur": 30,
+   "unite": "équipes (environ)",
+   "periode": "2026",
+   "note": "Ligues européennes du big 5 : environ 20 clubs ; toute expansion exige un vote de la ligue.",
+   "sources": [
+    "mofo"
+   ]
+  },
+  {
+   "id": "equipes_deficit",
+   "indicateur": "Équipes masculines sous le seuil de rentabilité (Forbes)",
+   "valeur": 37,
+   "unite": "sur 185",
+   "periode": "2025",
+   "note": "",
+   "sources": [
+    "deseret_forbes"
+   ]
+  },
+  {
+   "id": "laliga_ca_clubs",
+   "indicateur": "Chiffre d'affaires des clubs de LaLiga",
+   "valeur": 4.1,
+   "unite": "Md EUR",
+   "periode": "2024-25",
+   "note": "+9 %.",
+   "sources": [
+    "deloitte"
+   ]
+  },
+  {
+   "id": "bundesliga_resultat",
+   "indicateur": "Résultat d'exploitation des clubs de Bundesliga",
+   "valeur": 0.4,
+   "unite": "Md EUR",
+   "periode": "2024-25",
+   "note": "Record ; CA au-dessus de 4 Md€ pour la première fois.",
+   "sources": [
+    "deloitte_bl"
+   ]
+  },
+  {
+   "id": "l1_champion_droits",
+   "indicateur": "Droits nationaux versés au champion de Ligue 1",
+   "valeur": 4.67,
+   "unite": "M EUR",
+   "periode": "2025-26",
+   "note": "Moins que le dernier de la saison précédente ; 27 fois moins que le dernier de Premier League.",
+   "sources": [
+    "maxifoot_champion"
+   ]
+  },
+  {
+   "id": "l1_part_budget",
+   "indicateur": "Poids des droits TV dans le budget d'un club de L1",
+   "valeur": "17 à 25",
+   "unite": "%",
+   "periode": "2025",
+   "note": "",
+   "sources": [
+    "goal_part_budget"
+   ]
+  },
+  {
+   "id": "yt_versements",
+   "indicateur": "Versements de YouTube aux créateurs, artistes et médias",
+   "valeur": 100.0,
+   "unite": "Md USD (minimum)",
+   "periode": "2022-2025",
+   "note": "70 Md$ de 2021 à 2023.",
+   "sources": [
+    "yt_impact",
+    "yt_uk"
+   ]
+  },
+  {
+   "id": "yt_partage",
+   "indicateur": "Part des revenus publicité et abonnement reversée (programme partenaire)",
+   "valeur": 55,
+   "unite": "%",
+   "periode": "2026",
+   "note": "",
+   "sources": [
+    "yt_report"
+   ]
+  },
+  {
+   "id": "l1plus_prix",
+   "indicateur": "Prix de l'abonnement Ligue 1+",
+   "valeur": 14.99,
+   "unite": "EUR par mois",
+   "periode": "2025-26",
+   "note": "Hausse annoncée avec l'exclusivité.",
+   "sources": [
+    "ozap_prix"
+   ]
+  }
+ ],
+ "algerie": [
+  {
+   "id": "dz_clubs_publics",
+   "theme": "Propriété des clubs",
+   "fait": "La plupart des clubs de l'élite appartiennent à des groupes publics : Sonatrach (MC Alger), Sonelgaz (ES Sétif), Mobilis (JS Kabylie), Madar (CR Belouizdad), Serport (USM Alger).",
+   "valeur_DZD_M": null,
+   "date": "2025-08",
+   "statut": "presse",
+   "sources": [
+    "tsa_clubs"
+   ],
+   "valeur_EUR_M": null
+  },
+  {
+   "id": "dz_10_entreprises",
+   "theme": "Propriété des clubs",
+   "fait": "Dix entreprises publiques mobilisées (Sonatrach, Sonelgaz, Mobilis, Madar, Saidal, Gica, Cosider, Serport, Hyproc, Port de Djendjen) pour plus de 20 clubs.",
+   "valeur_DZD_M": null,
+   "date": "à vérifier",
+   "statut": "presse",
+   "sources": [
+    "me_10ep"
+   ],
+   "valeur_EUR_M": null
+  },
+  {
+   "id": "dz_budget_bas",
+   "theme": "Budgets",
+   "fait": "Charges 2025-2026 d'un grand club (MCA, USMA, CRB, JSK) : borne basse, 110 milliards de centimes.",
+   "valeur_DZD_M": 1100,
+   "date": "2025-26",
+   "statut": "presse",
+   "sources": [
+    "me_budgets"
+   ],
+   "valeur_EUR_M": 7.27
+  },
+  {
+   "id": "dz_budget_haut",
+   "theme": "Budgets",
+   "fait": "Charges 2025-2026 d'un grand club : borne haute, 160 milliards de centimes.",
+   "valeur_DZD_M": 1600,
+   "date": "2025-26",
+   "statut": "presse",
+   "sources": [
+    "me_budgets"
+   ],
+   "valeur_EUR_M": 10.575
+  },
+  {
+   "id": "dz_sonatrach_mca",
+   "theme": "Budgets",
+   "fait": "Sonatrach annonçait au moins 250 milliards de centimes pour le MC Alger en 2024-2025, avant l'injonction de plafonnement.",
+   "valeur_DZD_M": 2500,
+   "date": "2024-25",
+   "statut": "presse",
+   "sources": [
+    "me_1000",
+    "tsa_plafond"
+   ],
+   "valeur_EUR_M": 16.523
+  },
+  {
+   "id": "dz_madar_crb",
+   "theme": "Budgets",
+   "fait": "Madar a dépensé 600 milliards de centimes au CR Belouizdad en quatre ans (moyenne annuelle calculée).",
+   "valeur_DZD_M": 1500,
+   "date": "à vérifier",
+   "statut": "presse (El Khabar via TSA)",
+   "sources": [
+    "tsa_madar"
+   ],
+   "valeur_EUR_M": 9.914,
+   "note_calcul": "6 000 M DZD ÷ 4 ans = 1 500 M DZD par an"
+  },
+  {
+   "id": "dz_crb_resultats",
+   "theme": "Performance",
+   "fait": "Exception sportive : CR Belouizdad (Madar) quatre titres de champion consécutifs, une Coupe d'Algérie, deux quarts de finale de Ligue des champions africaine.",
+   "valeur_DZD_M": null,
+   "date": "2025-26",
+   "statut": "presse",
+   "sources": [
+    "me_budgets"
+   ],
+   "valeur_EUR_M": null
+  },
+  {
+   "id": "dz_pro_2010",
+   "theme": "Cadre",
+   "fait": "Professionnalisme du football lancé en 2010 (FAF de Mohamed Raouraoua).",
+   "valeur_DZD_M": null,
+   "date": "2010",
+   "statut": "presse",
+   "sources": [
+    "tsa_madar"
+   ],
+   "valeur_EUR_M": null
+  },
+  {
+   "id": "dz_plafond",
+   "theme": "Cadre",
+   "fait": "Les entreprises propriétaires appliquent une injonction de plafonnement des dépenses, sous la pression des supporters.",
+   "valeur_DZD_M": null,
+   "date": "2025",
+   "statut": "presse",
+   "sources": [
+    "tsa_plafond"
+   ],
+   "valeur_EUR_M": null
+  },
+  {
+   "id": "dz_loi_2320",
+   "theme": "Audiovisuel",
+   "fait": "Loi 23-20 relative à l'activité audiovisuelle, adoptée en novembre 2023 et publiée au Journal officiel en décembre 2023 ; régulateur : ANIRA.",
+   "valeur_DZD_M": null,
+   "date": "2023-12",
+   "statut": "officiel",
+   "sources": [
+    "radioalg_jo",
+    "a360_loi2320"
+   ],
+   "valeur_EUR_M": null
+  },
+  {
+   "id": "dz_tda",
+   "theme": "Audiovisuel",
+   "fait": "La loi réserve à TDA (Télédiffusion d'Algérie) l'exclusivité de la diffusion des services de communication audiovisuelle.",
+   "valeur_DZD_M": null,
+   "date": "2023-11",
+   "statut": "officiel (déclaration du ministre)",
+   "sources": [
+    "radioalg_tda"
+   ],
+   "valeur_EUR_M": null
+  },
+  {
+   "id": "dz_en_ligne",
+   "theme": "Audiovisuel",
+   "fait": "La création de services de communication audiovisuelle en ligne est soumise à l'autorisation du ministre.",
+   "valeur_DZD_M": null,
+   "date": "2023-11",
+   "statut": "officiel (déclaration du ministre) ; champ exact à vérifier dans la loi",
+   "sources": [
+    "radioalg_tda"
+   ],
+   "valeur_EUR_M": null
+  },
+  {
+   "id": "dz_anira",
+   "theme": "Audiovisuel",
+   "fait": "L'ANIRA contrôle et sanctionne (mise en demeure à Echorouk pour dépassement publicitaire, mars 2026).",
+   "valeur_DZD_M": null,
+   "date": "2026-03",
+   "statut": "officiel",
+   "sources": [
+    "aps_anira"
+   ],
+   "valeur_EUR_M": null
+  },
+  {
+   "id": "dz_droit_etranger",
+   "theme": "Audiovisuel",
+   "fait": "Les chaînes privées algériennes ont longtemps émis depuis l'étranger, sous droit étranger.",
+   "valeur_DZD_M": null,
+   "date": "avant 2023",
+   "statut": "académique",
+   "sources": [
+    "ouargla_droit"
+   ],
+   "valeur_EUR_M": null
+  },
+  {
+   "id": "dz_55_chaines",
+   "theme": "Audiovisuel",
+   "fait": "Le Premier ministre Sellal avait ordonné la fermeture des chaînes non agréées : 55 contre 5 en situation légale.",
+   "valeur_DZD_M": null,
+   "date": "à vérifier (2012-2017)",
+   "statut": "presse",
+   "sources": [
+    "infomediaire_55"
+   ],
+   "valeur_EUR_M": null
+  },
+  {
+   "id": "dz_eptv_droits",
+   "theme": "Droits sportifs",
+   "fait": "EPTV détient en exclusivité les droits de la Ligue 1 Mobilis (accord de trois saisons) et a acheté les matchs de l'Algérie à la Coupe du monde 2026.",
+   "valeur_DZD_M": null,
+   "date": "2026",
+   "statut": "montants non publiés",
+   "sources": [
+    "sb_eptv",
+    "aps_eptv_cdm"
+   ],
+   "valeur_EUR_M": null
+  }
+ ],
+ "chaine_valeur": [
+  {
+   "id": "proprietaire_competition",
+   "maillon": "Propriétaire de la compétition (ligue fermée, fédération, F1, UEFA)",
+   "exemples": "NFL, NBA, F1, UEFA, Premier League",
+   "qui_capte": "droits médias, sponsoring, licences",
+   "famille_R2": "rente indirecte (licence rare : ligue fermée, comme la F1 du radar)",
+   "barriere": "Rareté institutionnelle : environ 30 franchises par ligue américaine, environ 20 clubs par ligue du big 5, expansion soumise au vote.",
+   "preuve": "NBA : 2,6 → 6,9 Md$ par an ; NFL ≈ 10 Md$ par an jusqu'en 2033.",
+   "acces": "Investir : très tard et indirectement. Compétence : travailler pour eux (droits, données, finance).",
+   "sources": [
+    "mofo",
+    "spg_teams",
+    "spg_nfl"
+   ]
+  },
+  {
+   "id": "club",
+   "maillon": "Club ou franchise",
+   "exemples": "Cowboys, Lakers, Real Madrid, MC Alger",
+   "qui_capte": "billetterie, sponsoring, part des droits",
+   "famille_R2": "rente indirecte partagée (ligues fermées américaines) ; faible en Europe (relégation, salaires)",
+   "barriere": "Prix d'entrée de plusieurs milliards ; plafond de 30 % pour un fonds.",
+   "preuve": "37 équipes sur 185 sous l'équilibre ; Cowboys 677 M$ de résultat pour 1,28 Md$ de CA.",
+   "acces": "Investir : seulement par des actifs cotés ou des fonds, en phase investisseur.",
+   "sources": [
+    "deseret_forbes",
+    "insider_nfl",
+    "spg_teams"
+   ]
+  },
+  {
+   "id": "diffuseur_payant",
+   "maillon": "Diffuseur payant",
+   "exemples": "Canal+, beIN, Sky, DAZN",
+   "qui_capte": "abonnements, publicité",
+   "famille_R2": "pas de rente : il paie la rente au propriétaire",
+   "barriere": "Capital et réseau de distribution.",
+   "preuve": "DAZN quitte la Ligue 1 après une saison et paie environ 85 M€ pour sortir.",
+   "acces": "Aucun intérêt d'investir ; intérêt d'analyser.",
+   "sources": [
+    "goal_dazn",
+    "ozap_dazn"
+   ]
+  },
+  {
+   "id": "plateforme_tech",
+   "maillon": "Plateforme technologique",
+   "exemples": "Apple, Amazon, Netflix, YouTube",
+   "qui_capte": "abonnements de l'écosystème ; le sport sert de produit d'appel",
+   "famille_R2": "rente indirecte (écosystème)",
+   "barriere": "Taille mondiale.",
+   "preuve": "Apple paie 140 M$ par an la F1 aux États-Unis contre 85 M$ pour ESPN ; enchérisseurs de 5 à 11.",
+   "acces": "Utiliser leurs outils pour produire.",
+   "sources": [
+    "sportcal_f1",
+    "kkr_arctos"
+   ]
+  },
+  {
+   "id": "distributeur_telecom",
+   "maillon": "Distributeur télécom",
+   "exemples": "Orange, Free, SFR, Bouygues",
+   "qui_capte": "commission sur les abonnements distribués",
+   "famille_R2": "rente indirecte (péage d'infrastructure)",
+   "barriere": "Réseau et base d'abonnés.",
+   "preuve": "Ligue 1+ : 158 M€ bruts, 142 M€ nets, soit environ 10 % pour la distribution.",
+   "acces": "Analyse.",
+   "sources": [
+    "maxifoot_l1plus",
+    "sportcal_l1plus_distrib"
+   ]
+  },
+  {
+   "id": "fonds",
+   "maillon": "Fonds de capital-investissement",
+   "exemples": "CVC, Arctos, TPG",
+   "qui_capte": "une part des flux futurs de droits",
+   "famille_R2": "rente indirecte achetée",
+   "barriere": "Taille des tickets ; règles des ligues.",
+   "preuve": "CVC : 1,5 Md€ pour 13 % de LFP Media en 2022, avant l'effondrement des droits de la Ligue 1.",
+   "acces": "Compétence : métier d'analyste (valorisation, droits) visé par le parcours d'études.",
+   "sources": [
+    "cvc_lfp",
+    "cfa_pe"
+   ]
+  },
+  {
+   "id": "createur",
+   "maillon": "Créateur ou chaîne numérique",
+   "exemples": "chaînes YouTube spécialisées",
+   "qui_capte": "part des revenus publicitaires (55 %), sponsors, produits",
+   "famille_R2": "compétence qui peut devenir rente indirecte (audience = actif)",
+   "barriere": "Temps, régularité, qualité ; en Algérie, autorisation possible pour un service audiovisuel en ligne (à vérifier).",
+   "preuve": "YouTube a versé plus de 100 Md$ de 2022 à 2025.",
+   "acces": "Produire : dès maintenant, coût proche de zéro.",
+   "sources": [
+    "yt_impact",
+    "yt_report",
+    "radioalg_tda"
+   ]
+  },
+  {
+   "id": "etat_algerie",
+   "maillon": "État algérien (diffusion, clubs)",
+   "exemples": "TDA, EPTV, ANIRA, Sonatrach, Madar, Mobilis",
+   "qui_capte": "monopole de diffusion ; redistribution de la rente des hydrocarbures vers les clubs",
+   "famille_R2": "rente indirecte (monopole légal, autorisation) financée par la rente directe des hydrocarbures",
+   "barriere": "Loi 23-20 ; propriété publique des clubs.",
+   "preuve": "Grand club : 1,1 à 1,6 Md DA de charges par saison.",
+   "acces": "Aucun aujourd'hui ; à suivre au radar des rentes.",
+   "sources": [
+    "radioalg_tda",
+    "me_budgets"
+   ]
+  }
+ ],
+ "controles_r3": [
+  {
+   "id": "r3_laliga_cvc",
+   "annonce": "LaLiga vaut 24,25 Md€ (accord CVC)",
+   "calcul": "1 994 M€ ÷ 8,2 %",
+   "resultat": "24 317 M€",
+   "verdict": "cohérent",
+   "note": "Écart de 0,3 % avec le chiffre annoncé : la valorisation n'est que le prix payé divisé par la part.",
+   "outil": "taux_implicite",
+   "sources": [
+    "timeslive_cvc",
+    "dtve_laliga"
+   ]
+  },
+  {
+   "id": "r3_lfp_cvc",
+   "annonce": "LFP Media vaut ≈ 11,5 Md€ (CVC, 2022)",
+   "calcul": "1 500 M€ ÷ 13 % ; puis 13 % × flux estimés 2025-26 (142 + 78,5 + 130 M€) ÷ 1 500 M€",
+   "resultat": "11 538 M€ ; rendement implicite ≈ 3,0 % par an",
+   "verdict": "trompeur",
+   "note": "Prix cohérent avec la part, mais non soutenu par les flux réalisés après l'effondrement des droits : rendement bien inférieur au coût du capital. Flux = estimation à partir de trois sources.",
+   "outil": "taux_implicite",
+   "sources": [
+    "cvc_lfp",
+    "maxifoot_l1plus",
+    "medialeader_bein",
+    "cbnews_intl"
+   ]
+  },
+  {
+   "id": "r3_cowboys",
+   "annonce": "Les Cowboys valent 17 Md$ (Forbes)",
+   "calcul": "Moyenne de quatre évaluateurs ; 17 ÷ 1,28 ; 0,677 ÷ 17",
+   "resultat": "moyenne 16,0 Md$ (fourchette 15,4 à 17) ; 13,3 fois le CA ; rendement d'exploitation 4,0 %",
+   "verdict": "cohérent",
+   "note": "Estimation, pas un prix : l'écart entre évaluateurs dépasse 10 %.",
+   "outil": "taux_implicite",
+   "sources": [
+    "forbes_nfl",
+    "insider_nfl",
+    "cnbc_nfl",
+    "cbs_sportico",
+    "spg_kagan"
+   ]
+  },
+  {
+   "id": "r3_realmadrid",
+   "annonce": "Le Real Madrid vaut 9,5 Md$ (Forbes)",
+   "calcul": "9,5 ÷ 1,265 ; 7,7 ÷ 1,265 (Sportico)",
+   "resultat": "7,5 fois le CA chez Forbes, 6,1 chez Sportico",
+   "verdict": "cohérent",
+   "note": "Deux méthodes, 23 % d'écart ; repère de marché : grands clubs européens ≈ 6 fois le CA.",
+   "outil": "taux_implicite",
+   "sources": [
+    "forbes_soccer_co",
+    "br_sportico_soccer",
+    "spg_multiple"
+   ]
+  },
+  {
+   "id": "r3_lakers",
+   "annonce": "Lakers : 10 Md$ puis 12,5 Md$ en 14 mois",
+   "calcul": "tcac(10 ; 12,5 ; 14/12)",
+   "resultat": "+25 % sur la période, soit ≈ 21,1 % par an",
+   "verdict": "correct",
+   "note": "Prix de transactions réelles ; la rareté (30 équipes) soutient la hausse.",
+   "outil": "tcac",
+   "sources": [
+    "espn_lakers2025",
+    "espn_lakers"
+   ]
+  },
+  {
+   "id": "r3_ligue1plus",
+   "annonce": "Ligue 1+ : 1,026 M d'abonnés et 158 M€ de recettes",
+   "calcul": "158 M€ ÷ 1,026 M ; 142 ÷ 158",
+   "resultat": "154 € par abonné et par an (≈ 12,83 € par mois) ; commission de distribution ≈ 10 %",
+   "verdict": "cohérent",
+   "note": "Inférieur au prix public de 14,99 € : promotions et abonnements via distributeurs.",
+   "outil": "taux_implicite",
+   "sources": [
+    "maxifoot_l1plus",
+    "ozap_prix"
+   ]
+  },
+  {
+   "id": "r3_ligue1_droits",
+   "annonce": "beIN : ≈ 300 M€ par saison pour 2027-2032",
+   "calcul": "300 ÷ (375 + 78,5) ; 300 ÷ 1 200 (Mediapro)",
+   "resultat": "-34 % par rapport à 2024-25 ; -75 % par rapport au contrat Mediapro",
+   "verdict": "correct",
+   "note": "La rente d'un propriétaire de droits peut fondre quand les acheteurs se retirent.",
+   "outil": "taux_implicite",
+   "sources": [
+    "sudradio_bein2027",
+    "ozap_dazn",
+    "medialeader_bein",
+    "peinsights_cvc_l1"
+   ]
+  },
+  {
+   "id": "r3_epl",
+   "annonce": "Premier League : « record » de 6,7 Md£",
+   "calcul": "1 670 ÷ 1 622",
+   "resultat": "+3,0 % nominal par saison",
+   "verdict": "incomplet",
+   "note": "Record nominal, mais baisse en termes réels et par match (plus de matchs diffusés).",
+   "outil": "taux_implicite",
+   "sources": [
+    "sb_epl",
+    "espn_epl_real"
+   ]
+  },
+  {
+   "id": "r3_f1",
+   "annonce": "Apple paie la F1 +75 % plus cher qu'ESPN",
+   "calcul": "140 ÷ 85",
+   "resultat": "+65 % avec 85 M$ pour ESPN (75 % avec 80 M$)",
+   "verdict": "cohérent",
+   "note": "Le pourcentage dépend du montant retenu pour ESPN (80 à 90 M$ selon les sources).",
+   "outil": "taux_implicite",
+   "sources": [
+    "sportcal_f1",
+    "cityam_f1"
+   ]
+  },
+  {
+   "id": "r3_algerie_club",
+   "annonce": "Un grand club algérien coûte 110 à 160 milliards de centimes par saison",
+   "calcul": "1 100 à 1 600 M DZD ÷ 151,3",
+   "resultat": "7,3 à 10,6 M€ par saison, financés par des entreprises publiques",
+   "verdict": "cohérent",
+   "note": "À comparer aux 4,67 M€ de droits nationaux du champion de France 2025-26 : un grand club algérien dépense plus que ce que touche le champion de France en droits TV, sans marché des droits pour le financer.",
+   "outil": "taux_implicite",
+   "sources": [
+    "me_budgets",
+    "maxifoot_champion"
+   ]
+  }
+ ],
+ "a_verifier": [
+  "Montant du contrat EPTV / LFP algérienne et date exacte de l'accord de trois saisons.",
+  "Champ de l'autorisation des « services audiovisuels en ligne » (loi 23-20) : une chaîne YouTube personnelle est-elle concernée ?",
+  "Date exacte de l'ordre de fermeture de 55 chaînes non agréées (période Sellal).",
+  "Dates des articles Maghreb Emergent (dix entreprises publiques) et TSA (dépenses de Madar).",
+  "Acheteurs du contrat Bundesliga 2025-2029 (non nommés dans la source).",
+  "Date de début exacte du contrat NBA (2025-26 rapporté) et répartition par diffuseur.",
+  "Parité DZD/EUR à confirmer par la Banque d'Algérie (151,3 repris de notre tableau PIB)."
+ ],
+ "sources": [
+  {
+   "id": "sb_epl",
+   "titre": "SportBusiness — Premier League, droits domestiques 2025-29",
+   "url": "https://media.sportbusiness.com/2023/12/sky-drives-premier-leagues-marginal-gains-as-competition-fades-away",
+   "date": "2023-12",
+   "qualite": "presse spécialisée"
+  },
+  {
+   "id": "bein_epl",
+   "titre": "beIN Sports — accord Premier League de 6,7 Md£",
+   "url": "https://www.beinsports.com/en-asia/football/articles/premier-league-rights-deal-worth-record-67billion-agreed-from-2025-26-2023-12-04",
+   "date": "2023-12-04",
+   "qualite": "presse"
+  },
+  {
+   "id": "espn_epl_real",
+   "titre": "ESPN — le « record » de la Premier League recule en termes réels",
+   "url": "https://global.espn.com/football/story/_/id/39229682/why-premier-league-new-tv-deal-warning-not-record",
+   "date": "2024-01",
+   "qualite": "presse"
+  },
+  {
+   "id": "score_bl",
+   "titre": "theScore — Bundesliga 1,121 Md€ par saison",
+   "url": "https://www.thescore.com/deu_fed/news/3150714",
+   "date": "2024",
+   "qualite": "presse"
+  },
+  {
+   "id": "laliga",
+   "titre": "LaLiga — 6,135 Md€ de droits domestiques 2027-28 à 2031-32",
+   "url": "https://www.laliga.com/en-NG/news/laliga-secures-over-euro6135-billion-in-domestic-audiovisual-revenue-for-2027-28-2031-32-up-9percent-over-previous-cycle",
+   "date": "2025-11",
+   "qualite": "officiel"
+  },
+  {
+   "id": "ibc_laliga",
+   "titre": "IBC — LaLiga : 5,25 Md€ avec Telefónica et DAZN",
+   "url": "https://ibc.org/monetisation/news/spains-laliga-agrees-5-25bn-football-rights-with-telefonica-and-dazn/22865",
+   "date": "2025-11",
+   "qualite": "presse spécialisée"
+  },
+  {
+   "id": "sportcal_seriea",
+   "titre": "Sportcal — Serie A 2024-29, 900 M€ par saison",
+   "url": "https://www.sportcal.com/?p=88857",
+   "date": "2023-10",
+   "qualite": "presse spécialisée"
+  },
+  {
+   "id": "score_seriea",
+   "titre": "theScore — DAZN 700 M€ + Sky 200 M€ ; partage au-delà de 750 M€",
+   "url": "https://thescore.com/seri/news/2743914",
+   "date": "2023-10",
+   "qualite": "presse"
+  },
+  {
+   "id": "ozap_dazn",
+   "titre": "Ozap — fin du litige LFP / DAZN (≈ 375 M€ par an)",
+   "url": "https://www.ozap.com/actu/droits-de-diffusion-de-la-ligue-1-la-ligue-de-football-professionnel-et-dazn-mettent-fin-a-leur-differend-judiciaire/649769",
+   "date": "2025-05-02",
+   "qualite": "presse"
+  },
+  {
+   "id": "goal_dazn",
+   "titre": "Goal — DAZN sort, indemnité d'environ 85 M€",
+   "url": "https://www.goal.com/fr/listes/droits-tv-ligue-1-les-nouvelles-precisions-cruciales-sur-canal/blt27743e2ec255df0b",
+   "date": "2025",
+   "qualite": "presse"
+  },
+  {
+   "id": "medialeader_bein",
+   "titre": "The Media Leader — beIN : 78,5 M€ par an + 20 M€ de sponsoring",
+   "url": "https://fr.themedialeader.com/?p=208207",
+   "date": "2026",
+   "qualite": "presse"
+  },
+  {
+   "id": "maxifoot_l1plus",
+   "titre": "Maxifoot — Ligue 1+ : 1,026 M d'abonnés, 158 M€ de recettes",
+   "url": "https://m.maxifoot.fr/football/article-62580.htm",
+   "date": "2025-10-01",
+   "qualite": "presse"
+  },
+  {
+   "id": "maxifoot_champion",
+   "titre": "Maxifoot — le champion de L1 touche 4,67 M€ de droits nationaux",
+   "url": "https://m.maxifoot.fr/football/article-62177.htm",
+   "date": "2025-08-20",
+   "qualite": "presse"
+  },
+  {
+   "id": "ozap_prix",
+   "titre": "Ozap — abonnement Ligue 1+ à 14,99 € par mois",
+   "url": "https://www.ozap.com/actu/droits-tv-bein-sports-sommee-de-payer-14-millions-deuros-a-la-ligue-de-football-professionnel-lfp/653439",
+   "date": "2026",
+   "qualite": "presse"
+  },
+  {
+   "id": "sportcal_l1plus_distrib",
+   "titre": "Sportcal — Ligue 1+ distribuée par Bouygues, Free, Orange, SFR et DAZN",
+   "url": "https://www.sportcal.com/?p=143812",
+   "date": "2025",
+   "qualite": "presse spécialisée"
+  },
+  {
+   "id": "sudradio_bein2027",
+   "titre": "Sud Radio / AFP — beIN : droits L1 2027-2032 à ≈ 300 M€ par saison",
+   "url": "https://www.sudradio.fr/sport-rugby/sport/ligue-1-les-droits-tv-2027-2032-attribues-a-bein-sports-pour-300-millions-deuros-par-saison-en-moyenne",
+   "date": "2026-12-08",
+   "qualite": "presse"
+  },
+  {
+   "id": "maxifoot_bein2027",
+   "titre": "Maxifoot — beIN acquiert l'intégralité des droits L1 2027-2032 (officiel)",
+   "url": "https://www.maxifoot.fr/football/article-66801.htm",
+   "date": "2026-12-08",
+   "qualite": "presse"
+  },
+  {
+   "id": "peinsights_cvc_l1",
+   "titre": "PE Insights — CVC 13 % pour 1,5 Md€ ; Mediapro devait payer 1,2 Md€ par an",
+   "url": "https://pe-insights.com/?p=278391",
+   "date": "2022-04",
+   "qualite": "presse spécialisée"
+  },
+  {
+   "id": "cvc_lfp",
+   "titre": "CVC — création de la filiale commerciale de la LFP (1,5 Md€)",
+   "url": "https://www.cvc.com/media/news/2022/2022-04-04-creation-of-the-commercial-subsidiary-of-the-ligue-de-football-professionnel/",
+   "date": "2022-04-04",
+   "qualite": "officiel"
+  },
+  {
+   "id": "paperjam_cvc",
+   "titre": "Paperjam — 13 % cédés sans limitation de durée",
+   "url": "https://paperjam.lu/article/financement-foot-francais-audi",
+   "date": "2024-07",
+   "qualite": "presse"
+  },
+  {
+   "id": "cbnews_intl",
+   "titre": "CB News — droits L1 à l'étranger ≈ 130 M€ par saison",
+   "url": "https://www.cbnews.fr/node/94793",
+   "date": "2025-08",
+   "qualite": "presse"
+  },
+  {
+   "id": "goal_part_budget",
+   "titre": "Goal — droits TV = 17 à 25 % du budget des clubs de L1",
+   "url": "https://www.goal.com/fr/listes/ligue-1-comment-le-retrait-de-canal-met-en-peril-le-plan-a-500-millions-d-euros/bltb17cfb61065e4a57",
+   "date": "2025",
+   "qualite": "presse"
+  },
+  {
+   "id": "sportcal_uefa",
+   "titre": "Sportcal — cycle UEFA actuel ≈ 2,9 Md£ par an",
+   "url": "https://www.sportcal.com/news/uefa-begins-next-ucl-media-rights-tender-cycle-with-key-european-markets/",
+   "date": "2025-10-14",
+   "qualite": "presse spécialisée"
+  },
+  {
+   "id": "gleaner_uefa",
+   "titre": "AP — objectif UEFA / UC3 : plus de 5 Md€ par saison dès 2027-28",
+   "url": "https://jamaica-gleaner.com/article/sports/20251014/champions-league-streaming-deal-feature-opening-game-title-holders",
+   "date": "2025-10-13",
+   "qualite": "presse"
+  },
+  {
+   "id": "bloomberg_uefa",
+   "titre": "Bloomberg — UEFA : plus de 20 % sur ses cinq grands marchés",
+   "url": "https://www.bloomberg.com/news/articles/2025-11-20/paramount-wins-surprise-bid-for-uefa-champions-league-rights",
+   "date": "2025-11-20",
+   "qualite": "presse"
+  },
+  {
+   "id": "sportcal_uefa10",
+   "titre": "Sportcal — dix marchés UEFA, hausse moyenne d'environ 150 %",
+   "url": "https://www.sportcal.com/news/uefa-awards-media-rights-to-club-competitions-in-10-markets/",
+   "date": "2026",
+   "qualite": "presse spécialisée"
+  },
+  {
+   "id": "sportcal_relevent",
+   "titre": "Sportcal — Relevent ; Paramount US 1,5 Md$ (2024-25 à 2029-30)",
+   "url": "https://www.sportcal.com/?p=140391",
+   "date": "2025",
+   "qualite": "presse spécialisée"
+  },
+  {
+   "id": "spg_nfl",
+   "titre": "S&P Global — droits NFL ≈ 110 Md$ jusqu'en 2033",
+   "url": "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/09/nfl-shared-revenue-tops-14b-as-media-opt-out-rumors-global-ambitions-persist",
+   "date": "2026-09-11",
+   "qualite": "analyste"
+  },
+  {
+   "id": "spg_teams",
+   "titre": "S&P Global — NBA 6,9 Md$ par an contre 2,6 ; PE plafonné à 30 % (MLB)",
+   "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2025/9/sports-team-deals-break-records-amid-soaring-valuations-private-equity-interest-92524899",
+   "date": "2025-09",
+   "qualite": "analyste"
+  },
+  {
+   "id": "fos_nba77",
+   "titre": "Front Office Sports — contrat médias NBA de 77 Md$",
+   "url": "https://frontofficesports.com/?p=216958",
+   "date": "2026-12-02",
+   "qualite": "presse spécialisée"
+  },
+  {
+   "id": "sportcal_f1",
+   "titre": "Sportcal — F1 États-Unis : Apple 700 M$ / 5 ans ; ESPN 255 M$ / 3 ans",
+   "url": "https://www.sportcal.com/?p=147078",
+   "date": "2025",
+   "qualite": "presse spécialisée"
+  },
+  {
+   "id": "cityam_f1",
+   "titre": "City AM — Apple / F1 : +75 % par rapport à ESPN",
+   "url": "https://www.cityam.com/?p=2387869",
+   "date": "2026",
+   "qualite": "presse"
+  },
+  {
+   "id": "fos_mls",
+   "titre": "Front Office Sports — Apple / MLS : 2,5 Md$ sur 10 ans",
+   "url": "https://frontofficesports.com/?p=206188",
+   "date": "2025-10",
+   "qualite": "presse spécialisée"
+  },
+  {
+   "id": "spg_rights2026",
+   "titre": "S&P Global — droits sportifs mondiaux 67,34 Md$ en 2026 ; UFC 7,7 Md$",
+   "url": "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/04/global-sports-rights-climb-to-ove-67-billion-in-2026",
+   "date": "2026-04-09",
+   "qualite": "analyste"
+  },
+  {
+   "id": "insider_rights",
+   "titre": "Insider Sport — États-Unis : 32,8 Md$ en 2026",
+   "url": "https://insidersport.com/2026/04/10/sports-rights-surge-masks-media-power/",
+   "date": "2026-04-10",
+   "qualite": "presse spécialisée"
+  },
+  {
+   "id": "reuters_sb2026",
+   "titre": "Reuters / SportBusiness — 65,82 Md$ en 2026",
+   "url": "https://www.thestar.com.my/sport/others/2026/10/15/global-sports-media-rights-value-reaches-record-658-billion-in-2026",
+   "date": "2026-10-14",
+   "qualite": "presse"
+  },
+  {
+   "id": "ampere",
+   "titre": "Streaming Media — Ampere : 78 Md$ en 2030",
+   "url": "https://www.streamingmedia.com/Articles/Editorial/Featured-Articles/The-State-of-Live-Sports-2026-173832.aspx",
+   "date": "2026",
+   "qualite": "presse spécialisée"
+  },
+  {
+   "id": "kkr_arctos",
+   "titre": "KKR / Arctos — 5 enchérisseurs actifs en 2015, 11 en 2026",
+   "url": "https://www.kkr.com/insights/arctos-sports-media-update-2026",
+   "date": "2026",
+   "qualite": "analyste"
+  },
+  {
+   "id": "yt_impact",
+   "titre": "YouTube — plus de 100 Md$ versés aux créateurs, artistes et médias (2022-2025)",
+   "url": "https://www.youtube.com/howyoutubeworks/youtubes-impact/",
+   "date": "2026",
+   "qualite": "officiel"
+  },
+  {
+   "id": "yt_report",
+   "titre": "YouTube — 55 % des revenus publicité et abonnement reversés (YPP)",
+   "url": "https://www.youtube.com/howyoutubeworks/progress-impact/impact/report/",
+   "date": "2026",
+   "qualite": "officiel"
+  },
+  {
+   "id": "yt_uk",
+   "titre": "YouTube — 70 Md$ versés de janvier 2021 à décembre 2023",
+   "url": "https://services.google.com/fh/files/misc/executive-summary-uk.pdf",
+   "date": "2024",
+   "qualite": "officiel"
+  },
+  {
+   "id": "forbes_nfl",
+   "titre": "Forbes — NFL 2026 : Cowboys 17 Md$",
+   "url": "https://www.forbes.com.au/?p=205992",
+   "date": "2026-09",
+   "qualite": "analyste"
+  },
+  {
+   "id": "insider_nfl",
+   "titre": "Insider Sport — Forbes NFL 2026 (CA 1,28 Md$, résultat d'exploitation 677 M$)",
+   "url": "https://insidersport.com/2026/09/10/top-ten-nfl-most-valuable-teams-reveal/",
+   "date": "2026-09-10",
+   "qualite": "presse"
+  },
+  {
+   "id": "br_nfl",
+   "titre": "Bleacher Report — Forbes NFL 2026, quatre premiers",
+   "url": "https://bleacherreport.com/articles/25497830-cowboys-valued-record-17b-forbes-reveals-most-valuable-nfl-teams-2026-list",
+   "date": "2026-09-09",
+   "qualite": "presse"
+  },
+  {
+   "id": "cbs_sportico",
+   "titre": "CBS Sports — Sportico NFL 2026",
+   "url": "https://www.cbssports.com/nfl/news/nfl-team-valuations-for-2026-cowboys/",
+   "date": "2026",
+   "qualite": "presse"
+  },
+  {
+   "id": "spg_kagan",
+   "titre": "S&P Kagan — Cowboys 15,4 Md$",
+   "url": "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/09/dallas-cowboys-top-inaugural-kagan-nfl-valuations-at-dollar154b",
+   "date": "2026-09-15",
+   "qualite": "analyste"
+  },
+  {
+   "id": "cnbc_nfl",
+   "titre": "NBC — classement CNBC NFL 2026 : Cowboys 16 Md$",
+   "url": "https://www.nbcsportsbayarea.com/nfl/cnbc-nfl-franchise-valuations-2026/1960384/",
+   "date": "2026",
+   "qualite": "presse"
+  },
+  {
+   "id": "forbes_soccer",
+   "titre": "Forbes — clubs de football les plus valorisés 2026",
+   "url": "https://www.forbes.com.au/news/sport/ranking-worlds-most-valuable-soccer-teams-2026/",
+   "date": "2026-05",
+   "qualite": "analyste"
+  },
+  {
+   "id": "forbes_soccer_co",
+   "titre": "Forbes Colombia — Real Madrid 9,5 Md$, CA 1,265 Md$",
+   "url": "https://forbes.co/2026/05/29/deportes-2/los-equipos-de-futbol-mas-valiosos-del-mundo-en-2026/",
+   "date": "2026-05-29",
+   "qualite": "analyste"
+  },
+  {
+   "id": "bein_forbes",
+   "titre": "beIN — les cinq premiers du classement Forbes 2026",
+   "url": "https://www.beinsports.com/en-us/soccer/la-liga/articles/forbes-names-real-madrid-the-most-valuable-soccer-team-in-history-2026-05-29",
+   "date": "2026-05-29",
+   "qualite": "presse"
+  },
+  {
+   "id": "forbes_soccer_total",
+   "titre": "Forbes — les 30 clubs valent 87 Md$",
+   "url": "https://www.forbes.com.au/?p=191432",
+   "date": "2026-05",
+   "qualite": "analyste"
+  },
+  {
+   "id": "br_sportico_soccer",
+   "titre": "Bleacher Report — Sportico football 2026",
+   "url": "https://bleacherreport.com/articles/25421067-real-madrid-barcelona-headline-sporticos-list-2026-most-valuable-soccer-teams-top-10-revealed",
+   "date": "2026-04-22",
+   "qualite": "presse"
+  },
+  {
+   "id": "espn_lakers",
+   "titre": "ESPN — Lakers vendus 12,5 Md$",
+   "url": "https://abc7.com/post/sources-josh-kushner-bob-iger-buy-lakers-12b/19668024/",
+   "date": "2026-08-12",
+   "qualite": "presse"
+  },
+  {
+   "id": "espn_lakers2025",
+   "titre": "ESPN — Lakers valorisés 10 Md$ (2025)",
+   "url": "https://abc7.com/post/buss-family-agrees-sell-lakers-mark-walter-sources-say/16783698/",
+   "date": "2025-06-19",
+   "qualite": "presse"
+  },
+  {
+   "id": "br_seahawks",
+   "titre": "Bleacher Report — Seahawks rachetés 9,6 Md$",
+   "url": "https://bleacherreport.com/articles/25470438-lakers-reportedly-sold-record-breaking-125b-valuation-josh-kushner-bob-iger",
+   "date": "2026-08-12",
+   "qualite": "presse"
+  },
+  {
+   "id": "fos_celtics",
+   "titre": "Front Office Sports — Celtics 6,1 Md$",
+   "url": "https://frontofficesports.com/article/lakers-buss-walter-sale-record/",
+   "date": "2025",
+   "qualite": "presse spécialisée"
+  },
+  {
+   "id": "spg_multiple",
+   "titre": "S&P Global — grands clubs européens ≈ 6 fois le CA",
+   "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/8/lakers-record-breaking-sale-pushes-2026-sports-m-a-to-all-time-high-104979357",
+   "date": "2026-08",
+   "qualite": "analyste"
+  },
+  {
+   "id": "timeslive_cvc",
+   "titre": "Reuters — CVC / LaLiga : 1,994 Md€ pour 8,2 %",
+   "url": "https://www.timeslive.co.za/sport/soccer/2021-12-11-spains-laliga-clubs-approve-19bn-capital-injection/",
+   "date": "2021-12-11",
+   "qualite": "presse"
+  },
+  {
+   "id": "dtve_laliga",
+   "titre": "DTVE — valorisation de LaLiga : 24,25 Md€",
+   "url": "https://digitaltveurope.com/2021/12/13/laliga-clubs-endorse-cvc-deal",
+   "date": "2021-12-13",
+   "qualite": "presse spécialisée"
+  },
+  {
+   "id": "cfa_pe",
+   "titre": "CFA Institute — fonds de capital-investissement et sport",
+   "url": "https://www.cfainstitute.org/insights/articles/sports-investment-private-equity",
+   "date": "2025",
+   "qualite": "analyste"
+  },
+  {
+   "id": "benzinga_pe",
+   "titre": "Benzinga / S&P — PE dans les services sportifs : 15,51 Md$ (janv.-sept. 2026)",
+   "url": "https://www.benzinga.com/node/63403542",
+   "date": "2026",
+   "qualite": "presse"
+  },
+  {
+   "id": "spg_amateur",
+   "titre": "S&P Global — TPG / Learfield 2 Md$",
+   "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/6/amateur-sports-sector-sees-more-private-equity-inflows-in-2026-102829216",
+   "date": "2026-06",
+   "qualite": "analyste"
+  },
+  {
+   "id": "mofo",
+   "titre": "Morrison Foerster — ligues fermées d'environ 30 équipes, big 5 d'environ 20 clubs",
+   "url": "https://www.mofo.com/resources/insights/261009-private-equity-in-global-sports",
+   "date": "2026",
+   "qualite": "analyste"
+  },
+  {
+   "id": "deseret_forbes",
+   "titre": "Deseret / Forbes — 37 équipes sur 185 sous l'équilibre (2025)",
+   "url": "https://www.deseret.com/sports/2026/01/26/dallas-cowboys-most-profitable-sports-team-world-super-bowl-patriots-seahawks",
+   "date": "2026-01-26",
+   "qualite": "presse"
+  },
+  {
+   "id": "deloitte",
+   "titre": "Deloitte — Annual Review of Football Finance 2026",
+   "url": "https://www.deloitte.com/uk/en/services/consulting/research/annual-review-of-football-finance-europe-premier-league..html",
+   "date": "2026",
+   "qualite": "analyste"
+  },
+  {
+   "id": "deloitte_bl",
+   "titre": "Deloitte — Bundesliga 2024/25",
+   "url": "https://www.deloitte.com/global/en/industries/telecom-media-entertainment/perspectives/annual-review-of-football-finance-europe-premier-league.html",
+   "date": "2026",
+   "qualite": "analyste"
+  },
+  {
+   "id": "tsa_clubs",
+   "titre": "TSA — clubs détenus par des groupes publics",
+   "url": "https://www.tsa-algerie.com/football-algerien-des-clubs-qui-avalent-des-milliards-sans-contrepartie/",
+   "date": "2025-08",
+   "qualite": "presse"
+  },
+  {
+   "id": "me_10ep",
+   "titre": "Maghreb Emergent — l'État mobilise dix entreprises publiques",
+   "url": "https://maghrebemergent.news/fr/letat-mobilise-une-dizaine-dentreprises-publiques-pour-financer-les-clubs-sportifs-4/",
+   "date": "date à vérifier",
+   "qualite": "presse"
+  },
+  {
+   "id": "me_budgets",
+   "titre": "Maghreb Emergent — charges 2025-2026 des grands clubs : 110 à 160 milliards de centimes",
+   "url": "https://maghrebemergent.news/fr/a-setif-et-tizi-ouzou-les-supporters-ne-veulent-plus-de-sonelgaz-et-mobilis-mais/",
+   "date": "2025-2026",
+   "qualite": "presse"
+  },
+  {
+   "id": "me_1000",
+   "titre": "Maghreb Emergent — Sonatrach : 250 milliards de centimes au MCA (2024-2025)",
+   "url": "https://maghrebemergent.news/fr/les-entreprises-publiques-vont-injecter-plus-de-1-000-milliards-de-centimes-dans-le-football-4/",
+   "date": "2024",
+   "qualite": "presse"
+  },
+  {
+   "id": "tsa_madar",
+   "titre": "TSA — Madar : 600 milliards de centimes au CRB en quatre ans ; professionnalisme lancé en 2010",
+   "url": "https://www.tsa-algerie.com/?p=237130",
+   "date": "date à vérifier",
+   "qualite": "presse"
+  },
+  {
+   "id": "tsa_plafond",
+   "titre": "TSA — injonction de plafonnement des dépenses des clubs",
+   "url": "https://www.tsa-algerie.com/football-algerien-les-patrons-de-sonatrach-madar-mobilis-sous-pression/",
+   "date": "2025",
+   "qualite": "presse"
+  },
+  {
+   "id": "radioalg_tda",
+   "titre": "Radio Algérie — loi audiovisuelle : exclusivité de TDA ; services en ligne soumis à autorisation",
+   "url": "https://news.radioalgerie.dz/fr/node/36012",
+   "date": "2023-11-24",
+   "qualite": "officiel (radio publique)"
+  },
+  {
+   "id": "radioalg_jo",
+   "titre": "Radio Algérie — lois sur la presse et l'audiovisuel publiées au JO",
+   "url": "https://news.radioalgerie.dz/fr/node/36542",
+   "date": "2023-12-03",
+   "qualite": "officiel (radio publique)"
+  },
+  {
+   "id": "a360_loi2320",
+   "titre": "Algérie 360 — mise en conformité avec la loi 23-20",
+   "url": "https://www.algerie360.com/anira-echorouk-tv-sanctionnee-financierement-pour-cette-raison/",
+   "date": "2026",
+   "qualite": "presse"
+  },
+  {
+   "id": "aps_anira",
+   "titre": "APS — ANIRA : mise en demeure pour dépassement publicitaire",
+   "url": "https://www.aps.dz/fr/algerie/actualite-nationale/mm7yg3lu-mise-en-demeure-adressee-a-la-chaine-echourouk-pour-depassement-de-la-duree-autorisee-des-spots-publicitaires-televisuels",
+   "date": "2026-03-01",
+   "qualite": "officiel"
+  },
+  {
+   "id": "ouargla_droit",
+   "titre": "Université de Ouargla — chaînes privées relevant du droit étranger",
+   "url": "https://dspace.univ-ouargla.dz/jspui/bitstream/123456789/10166/1/D1424F.pdf",
+   "date": "s. d.",
+   "qualite": "académique"
+  },
+  {
+   "id": "infomediaire_55",
+   "titre": "Infomédiaire — ordre de fermer 55 chaînes non agréées (5 légales)",
+   "url": "https://www.infomediaire.net/?p=49583",
+   "date": "date à vérifier",
+   "qualite": "presse"
+  },
+  {
+   "id": "sb_eptv",
+   "titre": "SportBusiness — EPTV : accord exclusif de trois saisons avec la LFP algérienne",
+   "url": "https://www.sportbusiness.com/news/state-broadcaster-agrees-new-three-year-algerian-league-rights-deal/",
+   "date": "date à vérifier",
+   "qualite": "presse spécialisée"
+  },
+  {
+   "id": "aps_eptv_cdm",
+   "titre": "APS — EPTV achète les droits des matchs de l'Algérie (Coupe du monde 2026)",
+   "url": "https://www.aps.dz/en/sports/team-sports/mq138wus-eptv-purchases-broadcasting-rights-for-algeria-s-2026-world-cup-matches",
+   "date": "2026-06-05",
+   "qualite": "officiel"
+  },
+  {
+   "id": "bdf_change",
+   "titre": "Banque de France — parités quotidiennes du 07/12/2026",
+   "url": "https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-de-change-parites-quotidiennes-2026-12-07",
+   "date": "2026-12-07",
+   "qualite": "officiel"
+  }
+ ]
+}

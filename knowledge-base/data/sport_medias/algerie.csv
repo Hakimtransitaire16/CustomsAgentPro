@@ -1,0 +1,17 @@
+﻿id,theme,fait,valeur_DZD_M,date,statut,sources,valeur_EUR_M,note_calcul
+dz_clubs_publics,Propriété des clubs,"La plupart des clubs de l'élite appartiennent à des groupes publics : Sonatrach (MC Alger), Sonelgaz (ES Sétif), Mobilis (JS Kabylie), Madar (CR Belouizdad), Serport (USM Alger).",,2025-08,presse,tsa_clubs,,
+dz_10_entreprises,Propriété des clubs,"Dix entreprises publiques mobilisées (Sonatrach, Sonelgaz, Mobilis, Madar, Saidal, Gica, Cosider, Serport, Hyproc, Port de Djendjen) pour plus de 20 clubs.",,à vérifier,presse,me_10ep,,
+dz_budget_bas,Budgets,"Charges 2025-2026 d'un grand club (MCA, USMA, CRB, JSK) : borne basse, 110 milliards de centimes.",1100,2025-26,presse,me_budgets,7.27,
+dz_budget_haut,Budgets,"Charges 2025-2026 d'un grand club : borne haute, 160 milliards de centimes.",1600,2025-26,presse,me_budgets,10.575,
+dz_sonatrach_mca,Budgets,"Sonatrach annonçait au moins 250 milliards de centimes pour le MC Alger en 2024-2025, avant l'injonction de plafonnement.",2500,2024-25,presse,me_1000; tsa_plafond,16.523,
+dz_madar_crb,Budgets,Madar a dépensé 600 milliards de centimes au CR Belouizdad en quatre ans (moyenne annuelle calculée).,1500,à vérifier,presse (El Khabar via TSA),tsa_madar,9.914,6 000 M DZD ÷ 4 ans = 1 500 M DZD par an
+dz_crb_resultats,Performance,"Exception sportive : CR Belouizdad (Madar) quatre titres de champion consécutifs, une Coupe d'Algérie, deux quarts de finale de Ligue des champions africaine.",,2025-26,presse,me_budgets,,
+dz_pro_2010,Cadre,Professionnalisme du football lancé en 2010 (FAF de Mohamed Raouraoua).,,2010,presse,tsa_madar,,
+dz_plafond,Cadre,"Les entreprises propriétaires appliquent une injonction de plafonnement des dépenses, sous la pression des supporters.",,2025,presse,tsa_plafond,,
+dz_loi_2320,Audiovisuel,"Loi 23-20 relative à l'activité audiovisuelle, adoptée en novembre 2023 et publiée au Journal officiel en décembre 2023 ; régulateur : ANIRA.",,2023-12,officiel,radioalg_jo; a360_loi2320,,
+dz_tda,Audiovisuel,La loi réserve à TDA (Télédiffusion d'Algérie) l'exclusivité de la diffusion des services de communication audiovisuelle.,,2023-11,officiel (déclaration du ministre),radioalg_tda,,
+dz_en_ligne,Audiovisuel,La création de services de communication audiovisuelle en ligne est soumise à l'autorisation du ministre.,,2023-11,officiel (déclaration du ministre) ; champ exact à vérifier dans la loi,radioalg_tda,,
+dz_anira,Audiovisuel,"L'ANIRA contrôle et sanctionne (mise en demeure à Echorouk pour dépassement publicitaire, mars 2026).",,2026-03,officiel,aps_anira,,
+dz_droit_etranger,Audiovisuel,"Les chaînes privées algériennes ont longtemps émis depuis l'étranger, sous droit étranger.",,avant 2023,académique,ouargla_droit,,
+dz_55_chaines,Audiovisuel,Le Premier ministre Sellal avait ordonné la fermeture des chaînes non agréées : 55 contre 5 en situation légale.,,à vérifier (2012-2017),presse,infomediaire_55,,
+dz_eptv_droits,Droits sportifs,EPTV détient en exclusivité les droits de la Ligue 1 Mobilis (accord de trois saisons) et a acheté les matchs de l'Algérie à la Coupe du monde 2026.,,2026,montants non publiés,sb_eptv; aps_eptv_cdm,,

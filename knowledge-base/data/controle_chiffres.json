@@ -1,0 +1,453 @@
+{
+ "_notice": "Registre R3 : chaque chiffre important d'une étude, d'une vidéo ou d'une capture, ramené à sa base (taux implicite) ou recalculé par visite/gestion.py. Verdicts : correct, cohérent, incomplet, non vérifié, trompeur, ancien. Les faits de référence sont dans veille_secondaire.json.",
+ "regle": "R3 — contrôler tout chiffre important par son taux implicite (radar_rentes.json)",
+ "lots": [
+  {
+   "id": "2026-12-07-captures",
+   "date": "2026-12-07",
+   "objet": "55 captures : Instagram (Toto Wolff, Pieter Slegers, Ryan Blair, adelevalmont, chase_enloe, racheltongng) et livre How to Multiply Money (M K Devidasan)",
+   "analyse": "knowledge-base/cours/VEILLE_FINANCE_2026-12-07.md",
+   "chiffres": [
+    {
+     "n": 1,
+     "annonce": "Équipe Mercedes F1 : 9,2 Md$",
+     "source": "skyboxhq (Forbes)",
+     "controle": "Forbes 2026 : 9,2 Md$ pour un CA 2025 de 855 M$, soit 10,8 fois le CA ; Sportico : 7,75 Md$",
+     "outil": "taux_implicite",
+     "verdict": "correct",
+     "note": "Estimation de valeur d'entreprise ; fourchette 7,75 à 9,2 Md$."
+    },
+    {
+     "n": 2,
+     "annonce": "Part de Toto Wolff ≈ 2,6 Md$ (28,3 %)",
+     "source": "skyboxhq",
+     "controle": "9,2 × 28,33 % = 2,61 Md$ ; au prix payé par Kurtz : 6,0 × 28,33 % = 1,70 Md$",
+     "outil": "taux_implicite",
+     "verdict": "correct",
+     "note": "Correct comme estimation ; trompeur si lu comme prix payé."
+    },
+    {
+     "n": 3,
+     "annonce": "Vente à George Kurtz : 300 M$ pour 15 % de sa part",
+     "source": "skyboxhq",
+     "controle": "300 ÷ (15 % × 1/3) = 6,0 Md$, la valeur annoncée par la presse (BBC, Reuters, Sky Sports)",
+     "outil": "taux_implicite",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "n": 4,
+     "annonce": "Mise de 2013 ≈ 50 M$ devenue 2,6 Md$ (≈ 52 fois)",
+     "source": "skyboxhq (estimation Forbes)",
+     "controle": "TCAC 13 ans 35,5 % ; avec 300 M$ encaissés et 199 M$ de dividendes : 62 fois, 37,4 % par an ; implicite 2013 : équipe à 167 M$ (50 ÷ 30 %)",
+     "outil": "tcac",
+     "verdict": "non vérifié",
+     "note": "Plausible."
+    },
+    {
+     "n": 5,
+     "annonce": "Dividendes ≈ 199 M$ (2022 à 2026)",
+     "source": "skyboxhq, barres « EST. »",
+     "controle": "23 + 31 + 43 + 56 + 46 = 199 ; en 2025, 56 M$ pour un tiers : ≈ 168 M$ distribués, 75 % du résultat d'exploitation",
+     "outil": "",
+     "verdict": "cohérent",
+     "note": "Estimation non vérifiée."
+    },
+    {
+     "n": 6,
+     "annonce": "CA ≈ 850 M$, résultat d'exploitation ≈ 225 M$",
+     "source": "skyboxhq (Forbes)",
+     "controle": "Forbes : 855 M$ ; ≈ 227 M$ (PlanetF1) ; marge 26,5 %",
+     "outil": "",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "n": 7,
+     "annonce": "Fortune nette de Toto Wolff : 3,4 Md$",
+     "source": "skyboxhq (Forbes)",
+     "controle": "2,6 + 0,3 + 0,2 = 3,1 Md$ avant ses autres participations",
+     "outil": "",
+     "verdict": "cohérent",
+     "note": ""
+    },
+    {
+     "n": 8,
+     "annonce": "« $2B in Revenue » (Ryan Blair)",
+     "source": "realryanblair",
+     "controle": "Ni période ni source ; ViSalus, société privée de vente multiniveau, en perte en 2013 et au 1er semestre 2014 ; actions collectives (2014, 2017) l'accusant de vente pyramidale ; ordre de cessation du Michigan (2018) sur une offre de titres non enregistrés",
+     "outil": "",
+     "verdict": "trompeur",
+     "note": "Autorité non démontrée ; le principe « bâtir des systèmes » reste juste."
+    },
+    {
+     "n": 9,
+     "annonce": "Épargne rémunérée de 3 à 6 %",
+     "source": "M K Devidasan, How to Multiply Money",
+     "controle": "Taux indiens ; le rendement réel dépend de l'inflation locale",
+     "outil": "rendement_reel",
+     "verdict": "correct",
+     "note": "Hors sujet pour l'Algérie (taux non vérifiés)."
+    },
+    {
+     "n": 10,
+     "annonce": "La plupart des gérants actifs ne battent pas l'indice",
+     "source": "M K Devidasan",
+     "controle": "SPIVA fin 2025 : 79 % des fonds actifs américains de grandes capitalisations sous l'indice en 2025 ; 97 % sur 15 ans (large-cap core, avant impôt, fin 2024)",
+     "outil": "",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "n": 11,
+     "annonce": "Le versement programmé (SIP) équilibre le coût moyen",
+     "source": "M K Devidasan",
+     "controle": "100 par période aux prix 10, 5, 8 : coût moyen 7,06 contre prix moyen 7,67",
+     "outil": "cout_moyen_periodique",
+     "verdict": "incomplet",
+     "note": "N'augmente pas le rendement attendu."
+    },
+    {
+     "n": 12,
+     "annonce": "Peter Thiel : 500 000 $ dans Facebook en 2004, devenus des milliards",
+     "source": "M K Devidasan",
+     "controle": "Un seul exemple choisi après coup",
+     "outil": "proba_au_moins_un",
+     "verdict": "non vérifié",
+     "note": "Biais du survivant."
+    },
+    {
+     "n": 13,
+     "annonce": "500 actions achetées 100 ₹ revendues 110 ₹ : +5 000 ₹",
+     "source": "M K Devidasan",
+     "controle": "500 × 10 = 5 000 ; +10 % en deux semaines, avant frais et impôts",
+     "outil": "",
+     "verdict": "incomplet",
+     "note": "Arithmétique correcte."
+    },
+    {
+     "n": 14,
+     "annonce": "Nominal 10 %, inflation 6 %, réel ≈ 4 %",
+     "source": "M K Devidasan",
+     "controle": "Fisher exact : 1,10 ÷ 1,06 − 1 = 3,77 %",
+     "outil": "rendement_reel",
+     "verdict": "correct",
+     "note": "Approximation ; exact 3,77 %."
+    },
+    {
+     "n": 15,
+     "annonce": "50 000 ₹ par an à 12 % (tableau coupé sur la capture)",
+     "source": "M K Devidasan",
+     "controle": "10 ans : 877 437 ₹ (fin d'année) ou 982 729 ₹ (début d'année)",
+     "outil": "valeur_future_versements",
+     "verdict": "non vérifié",
+     "note": "Chiffre coupé ; la convention change le résultat de 12 %."
+    },
+    {
+     "n": 16,
+     "annonce": "Part internationale de 5–10, 15–20 ou 25–30 % selon le profil",
+     "source": "M K Devidasan",
+     "controle": "Règle d'usage sans source",
+     "outil": "",
+     "verdict": "non vérifié",
+     "note": "Inapplicable sans accès légal aux marchés étrangers."
+    },
+    {
+     "n": 17,
+     "annonce": "Dette / fonds propres > 2,0 ; liquidité générale < 1,0",
+     "source": "Pieter Slegers (Compounding Quality)",
+     "controle": "Seuils d'usage ; une banque ou une grande surface (BFR négatif) les franchit normalement",
+     "outil": "ratios_alerte",
+     "verdict": "incomplet",
+     "note": "Correct comme alerte, faux comme règle universelle."
+    },
+    {
+     "n": 18,
+     "annonce": "« Les diplômes de gestion ne rendent pas riche »",
+     "source": "racheltongng",
+     "controle": "Cinq cas choisis, aucun échantillon",
+     "outil": "",
+     "verdict": "trompeur",
+     "note": "Biais du survivant."
+    },
+    {
+     "n": 19,
+     "annonce": "Abonnés YouTube (1,37 M ; 1,23 M ; 1,03 M ; 372 k ; 186 k)",
+     "source": "chase_enloe",
+     "controle": "Lus sur les captures",
+     "outil": "",
+     "verdict": "non vérifié",
+     "note": "Sans incidence."
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-sport-medias",
+   "date": "2026-12-11",
+   "objet": "Base Sport & médias : droits de diffusion, valorisations de clubs, opérations de fonds, Algérie",
+   "analyse": "knowledge-base/cours/SPORT_MEDIAS_2026-12-11.md ; données : knowledge-base/data/sport_medias.json",
+   "chiffres": [
+    {
+     "n": 1,
+     "annonce": "LaLiga vaut 24,25 Md€ (accord CVC)",
+     "source": "Reuters ; DTVE",
+     "controle": "1 994 M€ ÷ 8,2 % → 24 317 M€",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": "Écart de 0,3 % avec le chiffre annoncé : la valorisation n'est que le prix payé divisé par la part."
+    },
+    {
+     "n": 2,
+     "annonce": "LFP Media vaut ≈ 11,5 Md€ (CVC, 2022)",
+     "source": "CVC ; Maxifoot ; The Media Leader ; CB News",
+     "controle": "1 500 M€ ÷ 13 % ; puis 13 % × flux estimés 2025-26 (142 + 78,5 + 130 M€) ÷ 1 500 M€ → 11 538 M€ ; rendement implicite ≈ 3,0 % par an",
+     "outil": "taux_implicite",
+     "verdict": "trompeur",
+     "note": "Prix cohérent avec la part, mais non soutenu par les flux réalisés après l'effondrement des droits : rendement bien inférieur au coût du capital. Flux = estimation à partir de trois sources."
+    },
+    {
+     "n": 3,
+     "annonce": "Les Cowboys valent 17 Md$ (Forbes)",
+     "source": "Forbes ; Insider Sport ; NBC ; CBS Sports ; S&P Kagan",
+     "controle": "Moyenne de quatre évaluateurs ; 17 ÷ 1,28 ; 0,677 ÷ 17 → moyenne 16,0 Md$ (fourchette 15,4 à 17) ; 13,3 fois le CA ; rendement d'exploitation 4,0 %",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": "Estimation, pas un prix : l'écart entre évaluateurs dépasse 10 %."
+    },
+    {
+     "n": 4,
+     "annonce": "Le Real Madrid vaut 9,5 Md$ (Forbes)",
+     "source": "Forbes Colombia ; Bleacher Report ; S&P Global",
+     "controle": "9,5 ÷ 1,265 ; 7,7 ÷ 1,265 (Sportico) → 7,5 fois le CA chez Forbes, 6,1 chez Sportico",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": "Deux méthodes, 23 % d'écart ; repère de marché : grands clubs européens ≈ 6 fois le CA."
+    },
+    {
+     "n": 5,
+     "annonce": "Lakers : 10 Md$ puis 12,5 Md$ en 14 mois",
+     "source": "ESPN ; ESPN",
+     "controle": "tcac(10 ; 12,5 ; 14/12) → +25 % sur la période, soit ≈ 21,1 % par an",
+     "outil": "tcac",
+     "verdict": "correct",
+     "note": "Prix de transactions réelles ; la rareté (30 équipes) soutient la hausse."
+    },
+    {
+     "n": 6,
+     "annonce": "Ligue 1+ : 1,026 M d'abonnés et 158 M€ de recettes",
+     "source": "Maxifoot ; Ozap",
+     "controle": "158 M€ ÷ 1,026 M ; 142 ÷ 158 → 154 € par abonné et par an (≈ 12,83 € par mois) ; commission de distribution ≈ 10 %",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": "Inférieur au prix public de 14,99 € : promotions et abonnements via distributeurs."
+    },
+    {
+     "n": 7,
+     "annonce": "beIN : ≈ 300 M€ par saison pour 2027-2032",
+     "source": "Sud Radio / AFP ; Ozap ; The Media Leader ; PE Insights",
+     "controle": "300 ÷ (375 + 78,5) ; 300 ÷ 1 200 (Mediapro) → -34 % par rapport à 2024-25 ; -75 % par rapport au contrat Mediapro",
+     "outil": "taux_implicite",
+     "verdict": "correct",
+     "note": "La rente d'un propriétaire de droits peut fondre quand les acheteurs se retirent."
+    },
+    {
+     "n": 8,
+     "annonce": "Premier League : « record » de 6,7 Md£",
+     "source": "SportBusiness ; ESPN",
+     "controle": "1 670 ÷ 1 622 → +3,0 % nominal par saison",
+     "outil": "taux_implicite",
+     "verdict": "incomplet",
+     "note": "Record nominal, mais baisse en termes réels et par match (plus de matchs diffusés)."
+    },
+    {
+     "n": 9,
+     "annonce": "Apple paie la F1 +75 % plus cher qu'ESPN",
+     "source": "Sportcal ; City AM",
+     "controle": "140 ÷ 85 → +65 % avec 85 M$ pour ESPN (75 % avec 80 M$)",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": "Le pourcentage dépend du montant retenu pour ESPN (80 à 90 M$ selon les sources)."
+    },
+    {
+     "n": 10,
+     "annonce": "Un grand club algérien coûte 110 à 160 milliards de centimes par saison",
+     "source": "Maghreb Emergent ; Maxifoot",
+     "controle": "1 100 à 1 600 M DZD ÷ 151,3 → 7,3 à 10,6 M€ par saison, financés par des entreprises publiques",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": "À comparer aux 4,67 M€ de droits nationaux du champion de France 2025-26 : un grand club algérien dépense plus que ce que touche le champion de France en droits TV, sans marché des droits pour le financer."
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-captures",
+   "date": "2026-12-11",
+   "objet": "20 captures : organigramme Bolloré, fintechs « Go European », supply chain, HSBC 2027, baisses d'impôts, Slegers, conducteurs, chant de placage",
+   "analyse": "knowledge-base/cours/VEILLE_CAPTURES_2026-12-11.md",
+   "chiffres": [
+    {
+     "n": 1,
+     "annonce": "Bolloré détient 29,9 % de Vivendi",
+     "source": "Organigramme Bolloré au 31/12/2023",
+     "controle": "Intérêt intégré famille : 13,5 % de Bolloré SE, donc ≈ 4,0 % de Vivendi ; produit simple de la chaîne : 1,44 %",
+     "outil": "interet_integre",
+     "verdict": "incomplet",
+     "note": "Capital du groupe ≠ intérêt du propriétaire final ; hypothèses : sociétés ** assimilées à Bolloré SE."
+    },
+    {
+     "n": 2,
+     "annonce": "Organigramme de l'actionnariat du Groupe",
+     "source": "Bolloré, situation au 31/12/2023",
+     "controle": "Vivendi scindée le 16/12/2024 (Canal+, Havas, Louis Hachette Group) ; Bolloré Logistics vendue le 29/02/2024",
+     "outil": "",
+     "verdict": "ancien",
+     "note": "Structure de contrôle toujours utile ; périmètre changé."
+    },
+    {
+     "n": 3,
+     "annonce": "Bolloré Logistics cédée à CMA CGM pour 4,85 Md€",
+     "source": "Communiqué AMF du 29/02/2024",
+     "controle": "4,85 ÷ 7,1 (CA 2022) = 0,68 fois le CA",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": "Le CA d'un logisticien inclut le fret refacturé : multiple bas."
+    },
+    {
+     "n": 4,
+     "annonce": "Prévision 1 000, demande réelle 1 400",
+     "source": "Supply Chain Gals",
+     "controle": "Biais +40 % de la prévision ; erreur 28,6 % du réel",
+     "outil": "erreur_prevision",
+     "verdict": "correct",
+     "note": "Toujours dire la base du pourcentage."
+    },
+    {
+     "n": 5,
+     "annonce": "Même moyenne, stratégie de stock différente",
+     "source": "Supply Chain Gals",
+     "controle": "A : σ = 0 ; B (20/180) : σ = 80 ; stock de sécurité 2 semaines à 95 % ≈ 187 (≈ 204 avec σ délai 0,5)",
+     "outil": "stock_securite",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "n": 6,
+     "annonce": "Doubler la section divise la résistance par deux",
+     "source": "batwatt (Instagram)",
+     "controle": "Al 1 km : 0,235 Ω → 0,1175 Ω ; pertes à 300 A et 75 °C : 25,8 → 12,9 kW",
+     "outil": "resistance_conducteur",
+     "verdict": "correct",
+     "note": "À métal, longueur et température égaux."
+    },
+    {
+     "n": 7,
+     "annonce": "PayPal 42 Md€",
+     "source": "sinc.europaea",
+     "controle": "47,5 Md$ le 09/10/2026 ≈ 43,7 Md€",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": "Date du cours non indiquée."
+    },
+    {
+     "n": 8,
+     "annonce": "Adyen 28 Md€",
+     "source": "sinc.europaea",
+     "controle": "855,6 € × 31,55 M d'actions ≈ 27,0 Md€ (oct. 2026)",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": ""
+    },
+    {
+     "n": 9,
+     "annonce": "Western Union 1,9 Md€, « IPO » septembre 2006",
+     "source": "sinc.europaea",
+     "controle": "2,3 Md$ le 31/07/2026 ≈ 2,1 Md€ ; −85 % depuis 2006 (15,15 Md$)",
+     "outil": "tcac",
+     "verdict": "trompeur",
+     "note": "2006 = scission de First Data, pas une introduction en bourse."
+    },
+    {
+     "n": 10,
+     "annonce": "Wise 9,4 Md€, cotation Nasdaq en mai 2026",
+     "source": "sinc.europaea",
+     "controle": "10,3 Md$ le 30/10/2026 ≈ 9,5 Md€ ; Nasdaq le 11/05/2026, Londres maintenu",
+     "outil": "taux_implicite",
+     "verdict": "correct",
+     "note": ""
+    },
+    {
+     "n": 11,
+     "annonce": "Affirm 15,7 Md€",
+     "source": "sinc.europaea",
+     "controle": "24,1 Md$ le 25/09/2026 ≈ 22,2 Md€ ; 15,4 Md$ le 02/04/2026",
+     "outil": "taux_implicite",
+     "verdict": "ancien",
+     "note": "Valeur du printemps 2026."
+    },
+    {
+     "n": 12,
+     "annonce": "Klarna 4,5 Md€",
+     "source": "sinc.europaea",
+     "controle": "14,22 $ × 377,3 M d'actions = 5,36 Md$ ≈ 4,9 Md€ (04/12/2026) ; −64,5 % depuis l'IPO",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": "Cotée à New York, holding à Londres."
+    },
+    {
+     "n": 13,
+     "annonce": "Robinhood 52 Md€",
+     "source": "sinc.europaea",
+     "controle": "61,1 Md$ le 20/11/2026 ≈ 56,2 Md€",
+     "outil": "taux_implicite",
+     "verdict": "cohérent",
+     "note": ""
+    },
+    {
+     "n": 14,
+     "annonce": "Trade Republic 12,5 Md€ (décembre 2025)",
+     "source": "sinc.europaea",
+     "controle": "Secondaire de 1,2 Md€ à 12,5 Md€ le 17/12/2025",
+     "outil": "",
+     "verdict": "correct",
+     "note": "Valorisation privée, sans argent neuf ; ne se compare pas à une capitalisation."
+    },
+    {
+     "n": 15,
+     "annonce": "Les baisses d'impôts pour les plus riches n'ont pas d'effet significatif sur croissance et chômage",
+     "source": "editionspoints, d'après Hope et Limberg (2022)",
+     "controle": "Étude : 18 pays de l'OCDE, 50 ans ; top 1 % +0,8 point par réforme",
+     "outil": "",
+     "verdict": "correct",
+     "note": "Fidèle à l'étude ; effet moyen de réformes passées dans des pays riches ; sujet débattu."
+    },
+    {
+     "n": 16,
+     "annonce": "Les PER mondiaux sont bon marché",
+     "source": "HSBC Private Bank via dc_economics",
+     "controle": "PER ≈ 20,5 (É.-U.) → 4,9 % ; ≈ 16 (monde) → 6,25 % ; ≈ 10,5 (Asie émergente) → 9,5 % (lecture du graphique)",
+     "outil": "rendement_benefices",
+     "verdict": "incomplet",
+     "note": "Vrai pour l'Asie émergente, pas pour les États-Unis face à un taux sans risque proche de 5 %."
+    },
+    {
+     "n": 17,
+     "annonce": "Résultat avant impôt = résultat d'exploitation − produits et charges hors exploitation",
+     "source": "Pieter Slegers (Compounding Quality)",
+     "controle": "Exact : + produits − charges hors exploitation",
+     "outil": "",
+     "verdict": "trompeur",
+     "note": "Erreur de signe."
+    },
+    {
+     "n": 18,
+     "annonce": "Le 10-K a toujours la même structure : activité, risques, états financiers, MD&A",
+     "source": "Pieter Slegers (Compounding Quality)",
+     "controle": "Le MD&A (Item 7) précède les états financiers (Item 8)",
+     "outil": "",
+     "verdict": "incomplet",
+     "note": "Simplification ; ordre inexact."
+    }
+   ]
+  }
+ ]
+}

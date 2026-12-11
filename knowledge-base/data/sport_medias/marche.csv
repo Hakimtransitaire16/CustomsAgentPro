@@ -1,0 +1,19 @@
+﻿id,indicateur,valeur,unite,periode,note,sources
+droits_monde_2026_sb,Droits médias sportifs mondiaux,65.82,Md USD,2026,"+15 % sur 2025 ; prévision 2027 : 62,2 Md$ ; 2024 : 62,4 Md$.",reuters_sb2026
+droits_monde_2026_spg,Droits médias sportifs mondiaux (S&P),67.34,Md USD,2026,"+9,6 % sur 2025 ; Coupe du monde, JO d'hiver, renouvellements nord-américains.",spg_rights2026
+part_usa,Part des États-Unis dans les droits mondiaux,53.9,%,2026,46 % en 2022 ; les cinq grands marchés européens réunis valent un tiers des États-Unis.,reuters_sb2026
+droits_usa_2026,Dépenses de droits sportifs aux États-Unis,32.8,Md USD,2026,,insider_rights
+droits_monde_2030,Droits sportifs mondiaux (prévision Ampere),78.0,Md USD,2030,+20 % par rapport à 2025.,ampere
+encherisseurs,Enchérisseurs actifs sur les droits premium,11,acheteurs,2026,5 en 2015 ; arrivée des plateformes et des groupes technologiques.,kkr_arctos
+pe_sport_2019_2024,Capital-investissement placé dans des actifs sportifs,55.0,Md USD (minimum),2019-2024,Plus de 74 équipes nord-américaines ont un fonds au capital ; un tiers des équipes MLB.,cfa_pe
+pe_services_2026,PE dans les services sportifs,15.51,Md USD,janv.-sept. 2026,"7,11 Md$ sur toute l'année 2025.",benzinga_pe
+plafond_pe_mlb,"Plafond de détention d'un fonds dans une équipe (règle MLB, suivie par d'autres ligues)",30,%,depuis 2019,La MLB a été la première ligue américaine à ouvrir son capital aux fonds.,spg_teams
+taille_ligues,Nombre d'équipes d'une grande ligue nord-américaine,30,équipes (environ),2026,Ligues européennes du big 5 : environ 20 clubs ; toute expansion exige un vote de la ligue.,mofo
+equipes_deficit,Équipes masculines sous le seuil de rentabilité (Forbes),37,sur 185,2025,,deseret_forbes
+laliga_ca_clubs,Chiffre d'affaires des clubs de LaLiga,4.1,Md EUR,2024-25,+9 %.,deloitte
+bundesliga_resultat,Résultat d'exploitation des clubs de Bundesliga,0.4,Md EUR,2024-25,Record ; CA au-dessus de 4 Md€ pour la première fois.,deloitte_bl
+l1_champion_droits,Droits nationaux versés au champion de Ligue 1,4.67,M EUR,2025-26,Moins que le dernier de la saison précédente ; 27 fois moins que le dernier de Premier League.,maxifoot_champion
+l1_part_budget,Poids des droits TV dans le budget d'un club de L1,17 à 25,%,2025,,goal_part_budget
+yt_versements,"Versements de YouTube aux créateurs, artistes et médias",100.0,Md USD (minimum),2022-2025,70 Md$ de 2021 à 2023.,yt_impact; yt_uk
+yt_partage,Part des revenus publicité et abonnement reversée (programme partenaire),55,%,2026,,yt_report
+l1plus_prix,Prix de l'abonnement Ligue 1+,14.99,EUR par mois,2025-26,Hausse annoncée avec l'exclusivité.,ozap_prix

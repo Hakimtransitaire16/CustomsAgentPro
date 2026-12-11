@@ -1,0 +1,8 @@
+﻿id,date,acheteur,cible,montant_M,devise,part_pct,objet,note,sources,valorisation_implicite_M,valorisation_implicite_EUR_M
+cvc_laliga,2021-12,CVC (fonds VIII),LaLiga Impulso (droits médias et sponsoring),1994,EUR,8.2,Part d'une nouvelle société qui perçoit les revenus de droits et de sponsoring,"Real Madrid, Barcelone et deux autres clubs ont refusé ; versements sur trois ans.",timeslive_cvc; dtve_laliga,24317,24317.0
+cvc_lfp,2022-04,CVC,LFP Media,1500,EUR,13.0,Part de la filiale qui commercialise les droits de la Ligue 1,Sans limitation de durée ; deux ans après la défaillance de Mediapro.,cvc_lfp; peinsights_cvc_l1; paperjam_cvc,11538,11538.0
+walter_lakers,2025-06,Mark Walter,Los Angeles Lakers (contrôle),,USD,,Achat du contrôle sur la base de 10 Md$,,espn_lakers2025,,
+kushner_iger_lakers,2026-08,Josh Kushner et Bob Iger,Los Angeles Lakers,12500,USD,100.0,Rachat 14 mois après l'achat de Walter,,espn_lakers,12500,11504.832
+khosla_seahawks,2026,famille Khosla,Seattle Seahawks,9600,USD,100.0,Rachat,,br_seahawks,9600,8835.711
+paramount_ufc,2025-2026,Paramount Skydance,"UFC (droits médias, 7 ans)",7700,USD,,"Droits, pas une prise de capital",,spg_rights2026,,
+tpg_learfield,2026,TPG,Learfield (services au sport universitaire américain),2000,USD,,Acquisition,,spg_amateur,,
